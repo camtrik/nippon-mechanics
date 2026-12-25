@@ -1,0 +1,91 @@
+:root{--title:#f2e8d2;--text:#ddd3bc;--muted:#a39b88;--green:#a8e66a;--g2:#e9d58c;--yellow:#e8c46a;--red:#e8534a;--head:"Noto Serif SC","STZhongsong","SimSun",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+body{position:relative;font-family:"Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--text);user-select:none}
+img{display:block} i,em,u{font-style:normal;text-decoration:none}
+body>div{position:absolute}
+#map{inset:0;background:url(../../shared/campaign_hud.webp) center/cover;filter:brightness(.45)}
+#pane{left:26px;top:22px;width:1868px;height:1036px;overflow:hidden;background:#050807}
+#night,#day{position:absolute;left:-62px;top:-6px;width:1920px;height:1080px;background:center/100% 100%;opacity:0;transition:opacity .7s}
+#night{background-image:url(own/bg_night.webp)} #day{background-image:url(own/bg_day.webp)}
+#night.on,#day.on{opacity:1}
+#shade{position:absolute;left:0;top:0;width:560px;height:1036px;background:#040706;opacity:.8;-webkit-mask-image:linear-gradient(90deg,#000 60%,transparent);mask-image:linear-gradient(90deg,#000 60%,transparent)}
+#frame{left:26px;top:22px;width:1868px;height:1036px;pointer-events:none;border:14px solid transparent;border-image:url(../../shared/ui/skins/default/panel_back_border.webp) 14/14px stretch}
+#plate{left:548px;top:2px;width:824px;height:84px;background:url(own/plate.webp) center/100% 100%}
+#title{left:760px;top:32px;width:400px;text-align:center;font:600 27px/42px var(--head);color:var(--title);letter-spacing:8px;padding-left:8px;text-shadow:0 1px 3px #000}
+.res{left:52px;top:44px;height:36px;display:flex;align-items:center;gap:7px;padding:0 16px 0 10px;font-size:17px;color:var(--title);border:10px solid transparent;border-width:8px 14px;border-image:url(../../shared/comp/num_holder.webp) 10 14 fill/10px 14px stretch}
+.res img{width:32px;height:32px;object-fit:contain;margin-left:-8px} .res .g{color:var(--green)}
+#back-corner{left:26px;top:1018px;width:72px;height:40px;background:url(../../shared/ui/skins/default/button_back_frame_corner.webp)}
+#back{left:32px;top:994px;width:56px;height:56px;cursor:pointer;background:url(../../shared/ui/skins/default/icon_home.webp) center/100%,url(../../shared/ui/skins/default/button_round_medium_active.webp) center/100%}
+#help{left:1844px;top:36px;width:38px;height:38px;background:url(../../shared/ui/skins/default/icon_question_mark.webp) center/100%,url(../../shared/ui/skins/default/button_round_small_active.webp) center/100%}
+
+/* 左：神镜里的御子 + 当前状态 */
+#mirror{left:92px;top:74px;width:300px;height:310px}
+#mirror>img{position:absolute;inset:0;width:100%;height:100%}
+#miko{position:absolute;left:54px;top:57px;width:194px;height:194px;background:url(own/miko.webp) center/100%;-webkit-mask-image:radial-gradient(circle,#000 69%,transparent 70.5%);mask-image:radial-gradient(circle,#000 69%,transparent 70.5%)}
+#state,#gname{filter:hue-rotate(-28deg) saturate(.62)}
+#state{left:62px;top:352px;width:364px;height:50px;background:url(../../shared/ui/skins/wh3_main_theme_nagash_turquoise/hist_objective_frame.webp) center/100% 100%;text-align:center;font:600 25px/50px var(--head);letter-spacing:3px;color:#fff6e2;text-shadow:0 2px 4px #000}
+#sub{left:62px;top:404px;width:364px;height:26px;display:flex;justify-content:center;align-items:center;gap:7px;font-size:16px;color:var(--title)}
+#sub img{width:13px;height:19px}
+#list{left:62px;top:434px;width:380px}
+.gap{height:4px}
+.hd{position:relative;height:38px;margin:4px 0 3px -8px;}
+.hd::before{content:'';position:absolute;inset:0;background:url(own/ribbon.webp) left center/300px 38px no-repeat;filter:brightness(.78) saturate(.85)}
+.hd span{position:absolute;left:52px;top:0;font:600 18px/37px var(--head);letter-spacing:3px;color:#fbf3df;text-shadow:0 1px 2px #000}
+.fx{display:flex;gap:9px;align-items:flex-start;font-size:16px;line-height:25px}
+.fx img{width:22px;height:22px;margin-top:1px;flex:none}
+.fx.g{color:var(--green)}.fx.g2{color:var(--g2)}.fx.r{color:var(--red)}.fx.y{color:var(--yellow)}.fx.m{color:var(--muted)}
+.obj{display:flex;gap:9px;align-items:center;font-size:16px;line-height:30px;color:var(--title)}
+.obj i{width:32px;height:32px;margin-left:-5px;flex:none;background:url(../../shared/ui/skins/default/dlc29_nag_mortarchs/objective_slot.webp) center/100%;display:grid;place-items:center}
+.obj i img{width:19px;height:19px}.obj b{font-weight:400;color:var(--yellow);margin-left:6px}.obj.done b{color:var(--green)}
+
+/* 中：灯、席 */
+.lamp{position:absolute;width:96px;text-align:center}
+.l1{left:620px;top:274px}.l2{left:750px;top:292px}.l3{left:880px;top:298px}.l4{left:1010px;top:292px}.l5{left:1140px;top:274px}
+.lamp img{width:96px;height:140px;object-fit:contain}
+.lamp b{display:block;margin-top:2px;font:600 16px/20px var(--head);color:#938d7c;text-shadow:0 1px 3px #000,0 0 6px #000}
+#lamps.day b{visibility:hidden}
+.lamp.lit b{color:#e9d9a8}.lamp.cur b{color:#fff3c8}
+.seat{position:absolute;width:190px;height:240px;cursor:pointer}
+.s0{left:460px;top:640px}.s1{left:648px;top:676px}.s2{left:836px;top:690px}.s3{left:1024px;top:676px}.s4{left:1212px;top:640px}
+.seat .mat{position:absolute;left:0;bottom:20px;width:190px;filter:brightness(.72) saturate(.8)}
+.seat .who{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);height:190px;max-width:none}
+.seat .crow{height:158px}.seat .fox{height:166px}.seat .koma{height:172px}.seat .kirin{height:186px}.seat .tsuku{height:170px}.seat .neko{height:158px}.seat .tengu{height:214px}.seat .oni{height:196px}
+.seat .ghost{opacity:.42}
+.seat em{position:absolute;left:0;bottom:0;width:190px;text-align:center;font:600 16px/22px var(--head);color:var(--title);text-shadow:0 1px 3px #000,0 0 6px #000}
+.seat em b{font-weight:400;font-size:16px;color:var(--yellow);margin-left:6px}
+.seat.lock .mat{filter:grayscale(.8) brightness(.45)}.seat.lock em{color:#cfc6b0;font:15px/22px "Microsoft YaHei"}
+.seat .lk{position:absolute;left:83px;bottom:52px;width:24px}
+.seat:hover .mat{filter:brightness(.95) saturate(.85)}.seat.lock:hover .mat{filter:grayscale(.8) brightness(.5)}
+.btn{width:339px;height:51px;background:url(../../shared/ui/skins/default/button_square_large_text_active.webp);text-align:center;font:19px/50px "Microsoft YaHei";color:#f6ead2;text-shadow:0 1px 2px #000;cursor:pointer}
+.btn:hover{background-image:url(../../shared/ui/skins/default/button_square_large_text_hover.webp)}
+.btn:active{background-image:url(../../shared/ui/skins/default/button_square_large_text_pressed.webp)}
+.btn.off{background-image:url(../../shared/ui/skins/default/button_square_large_text_inactive.webp);color:#9b9384;cursor:default}
+#main{left:762px;top:970px}
+#note{left:681px;top:938px;width:500px;text-align:center;font-size:17px;line-height:30px;color:var(--yellow);text-shadow:0 1px 3px #000,0 0 6px #000}
+
+/* 右：垂幕 */
+#cloth{position:absolute;left:1350px;top:44px;width:562px;height:984px;background:url(own/cloth.webp) center/100% 100%}
+#panel{left:1457px;top:134px;width:378px;height:880px}
+#panel>div{position:absolute}
+#panel .hd{position:relative;margin:0}
+#panel .row{position:relative;height:122px;display:flex;justify-content:space-between}
+.pt{position:relative;width:88px;height:117px;cursor:pointer}
+.pt img{position:absolute}.pt .face{left:5px;top:5px;width:78px;height:107px}.pt .fr{inset:0;width:88px;height:117px}
+.pt .sl{left:5px;top:5px;width:78px;height:107px}.pt.lock .face{filter:grayscale(1) brightness(.5)}
+.pt .lk{left:34px;top:46px;width:20px}.pt .ck{right:5px;bottom:7px;width:22px}
+#gname{left:0;top:338px;width:378px;height:48px;background:url(../../shared/ui/skins/wh3_main_theme_nagash_turquoise/hist_objective_frame.webp) center/100% 100%;text-align:center;font:600 23px/48px var(--head);letter-spacing:4px;color:#fff6e2;text-shadow:0 2px 4px #000}
+#glore{left:0;top:388px;width:378px;text-align:center;font-size:15px;line-height:24px;color:var(--muted)}
+#gcard{left:0;top:424px;width:140px;height:303px}#gcard img{width:140px;height:303px}#gcard.off img{filter:grayscale(1) brightness(.55)}
+#gfx{left:154px;top:420px;width:226px}
+#gfx h4{font:600 16px/28px "Microsoft YaHei";color:var(--title);letter-spacing:1px;margin-top:6px}
+#gfx .fx{line-height:23px;margin-bottom:4px}
+#invite{left:20px;top:752px}
+.num{height:34px;display:flex;align-items:center;gap:5px;font-size:17px;color:var(--title);border:8px solid transparent;border-width:8px 13px;border-image:url(../../shared/comp/num_holder.webp) 10 14 fill/10px 14px stretch}
+#price{left:274px;top:790px}#due{left:1018px;top:1012px}
+.num img{width:28px;height:28px;object-fit:contain;margin-left:-6px}.num.bad{color:var(--red)}
+
+#tip{display:none;z-index:99;max-width:420px;padding:4px 8px;pointer-events:none;border:12px solid transparent;border-image:url(../../shared/ui/skins/default/tooltip_frame.webp) 12 fill/12px stretch}
+#tip h5{font:600 17px/26px "Microsoft YaHei";color:var(--title)}#tip p{font-size:15px;line-height:23px;color:var(--text)}#tip .r{color:var(--red)}
+#demo{right:30px;top:1058px;height:22px;display:flex;gap:16px;font-size:14px;line-height:21px;color:#8d8a80}
+#demo b{font-weight:400;color:#6d6a62}#demo a,#demo u{color:#c9c2ae;cursor:pointer;text-decoration:none}#demo a.on{color:var(--yellow)}

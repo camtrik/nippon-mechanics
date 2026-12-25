@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>背日而战 · 御子 F</title><meta name="description" content="太阳每 2 回合转一面，绕到太阳那一侧再开战；天黑以后换妖怪走在前面。"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../site.css"></head><body class="miko">
+<header class="top"><div class="in"><nav><a href="../index.html#miko">← 全部提案</a><span><a href="maou_k.html">上一版</a><a href="miko_g.html">下一版</a></span></nav>
+<h1>背日而战<small>御子 F</small></h1><div class="lead"><p>太阳每 2 回合转一面，绕到太阳那一侧再开战；天黑以后，换妖怪走在前面。</p>
+</div></div></header>
+<div class="play"><div class="bar"><div class="seg" role="group" aria-label="局面"><button data-h="early">开局</button><button data-h="mid" class="on">中期</button><button data-h="late">统一后</button></div>
+<p><b>先试试</b>点「引路」，把军队送到太阳那一侧。</p><span class="r"><button id="full">全屏</button><a href="../p/miko/f/index.html#mid" target="_blank" rel="noopener">单独打开</a></span></div>
+<div class="stage" id="stage" style="background-image:url(../img/miko_f_mid.webp)"><iframe id="f" src="../p/miko/f/index.html#mid" title="背日而战可操作预览" allow="fullscreen"></iframe></div></div>
+<main class="in"><blockquote><p>京都从西边打不动，神乌带全军翻过东山，第二天清早从太阳里冲下来，城头守军睁不开眼。</p>
+</blockquote><div class="figs"><figure><a href="../img/miko_f_1.webp"><img src="../img/miko_f_1.webp" width="1600" height="900" alt="神乌引路，选落在哪一面" loading="lazy"></a><figcaption>神乌引路，选落在哪一面</figcaption></figure><figure><a href="../img/miko_f_2.webp"><img src="../img/miko_f_2.webp" width="1600" height="900" alt="落到东面，背日开战" loading="lazy"></a><figcaption>落到东面，背日开战</figcaption></figure><figure><a href="../img/miko_f_3.webp"><img src="../img/miko_f_3.webp" width="1600" height="900" alt="背日得胜" loading="lazy"></a><figcaption>背日得胜</figcaption></figure><figure><a href="../img/miko_f_4.webp"><img src="../img/miko_f_4.webp" width="1600" height="900" alt="入夜，换妖怪上" loading="lazy"></a><figcaption>入夜，换妖怪上</figcaption></figure></div>
+<div class="doc"><nav class="toc"><a href="#s0">怎么玩</a><a href="#s1">打法有什么不同</a><a href="#s2">为什么是御子</a><a href="#s3">数值</a><a href="#s4">参照了哪个原版机制</a><a href="#s5">怎么做进游戏</a><a href="#s6">不足</a><a href="#s7">还没定的</a></nav><article><section id="s0"><h2>怎么玩</h2><ol>
+<li>太阳按东（朝）、南（昼）、西（夕）、夜的次序走，每面 2 回合，8 回合一轮。</li>
+<li>开战时比方位。我军和太阳在敌人的同一侧是「背日」，正对面是「逆日」，其余是「侧日」。攻城、野战、守城都算。</li>
+<li>背日得胜掉神羽。神羽只能换位置和时间：引路、驻日、唤夜，不换百分比。</li>
+<li>夜里不分方向。妖怪够 8 队的军队打「夜战」，双方援军都不能到场。</li>
+</ol>
+</section><section id="s1"><h2>打法有什么不同</h2><p>平时走最近的路打最近的城。这里先看太阳在哪边、几回合后到哪边，再决定绕山、等两回合，还是分兵守在另一面。同一座城，隔两回合打是两场仗。人与妖各半的军队昼夜都能打，纯人或纯妖的只能打一半时辰。</p>
+</section><section id="s2"><h2>为什么是御子</h2><p>圣日一脉；神乌引路东征的主君，迎着太阳先败一阵，绕到东面背着太阳再打才赢。主画面的圆盘是神镜，算作她出逃那夜带走的神器之一。三件本事对应神乌三足。夜归妖怪、昼归日裔，两边合起来才是她要的天下。</p>
+</section><section id="s3"><h2>数值</h2><div class="scroll"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>提案值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>背日</td>
+<td>敌军远程命中 -30%、近战攻击 -8、士气 -8；我军冲锋加成 +20%</td>
+</tr>
+<tr>
+<td>逆日</td>
+<td>我军远程命中 -20%、士气 -6</td>
+</tr>
+<tr>
+<td>侧日</td>
+<td>无增减</td>
+</tr>
+<tr>
+<td>夜战（妖怪 ≥ 8 队）</td>
+<td>双方援军不能到场；妖怪部队先锋部署</td>
+</tr>
+<tr>
+<td>神羽</td>
+<td>背日得胜 +2，夜战得胜 +1，上限 12，开局 3</td>
+</tr>
+<tr>
+<td>引路（开局）</td>
+<td>3 羽。一支军队落到两回合行军内敌城的任意一面，仍可进攻；每军每回合一次</td>
+</tr>
+<tr>
+<td>驻日（背日得胜 3 场）</td>
+<td>4 羽。太阳多停 2 回合，歇 8 回合</td>
+</tr>
+<tr>
+<td>唤夜（拿下京都）</td>
+<td>5 羽。立刻入夜 2 回合，随后天亮，歇 8 回合</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="s4"><h2>参照了哪个原版机制</h2><p>震旦的五行罗盘，都是圆盘加方位。差别是罗盘在面板里选方向换加成；这里方向自己在走，要在大地图上把军队走到位。</p>
+</section><section id="s5"><h2>怎么做进游戏</h2><ul>
+<li>方位判定：<code>PendingBattle</code> 时用双方坐标算夹角，给两边军队挂效果包，再 <code>cm:update_pending_battle()</code>。原版阿尔巴尔就是这样做的（<code>wh3_dlc26_arbaal_wrath_of_khorne.lua</code>）。自动战斗也吃这份属性。</li>
+<li>夜战：原版闪击战的效果 key 就叫 <code>wh_main_effect_conquest_enable_night_battles</code>。它会让我军初始体力偏低，要不要抵消待定。</li>
+<li>引路：<code>cm:teleport_to</code> 加找落脚点的原版函数。太阳、神羽走回合事件和仪式，联机同步没有特殊难处。</li>
+<li>没把握：城防军能否同样挂上效果包；战场里的日光能否跟着朝昼夕夜换；镜里的城景只能按大类备图，不能每座城一套；某一面是海或山崖时找不到落脚点，需要提示。以上都没有实测。</li>
+</ul>
+</section><section id="s6"><h2>不足</h2><ul>
+<li>AI 不懂看太阳，敌人不会主动抢背日位，只会碰巧占到。</li>
+<li>预览里的胜负是写死的演示：逆日必败、其余必胜，实际只是增减属性。</li>
+<li>行军按「绕一面 1 回合」演示，没有真实路程。镜中目标固定，游戏里应能切换敌城和敌军。</li>
+<li>国崩众的兵牌、妖怪兵种沿用现有兵牌，风格不完全统一。</li>
+</ul>
+</section><section id="s7"><h2>还没定的</h2><ol>
+<li>逆日要不要罚。罚了更像出处，但开局可能憋屈；不罚就只剩好处。</li>
+<li>太阳 2 回合一面是否合适。3 回合更好绕，但等得久。</li>
+<li>夜战门槛 8 队妖怪，是否接受她的军队因此必须人妖混编。</li>
+<li>设定没写她带走了哪几件神器，这版假定其中有镜。</li>
+</ol>
+</section></article></div>
+<nav class="more"><a href="maou_k.html"><small>上一版 · 魔王 K</small>神前誓书</a><a href="miko_g.html"><small>下一版 · 御子 G</small>祟神</a></nav></main>
+<script>{const f=document.getElementById('f'),b=[...document.querySelectorAll('[data-h]')];
+b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.classList.toggle('on',y===x));f.contentWindow.location.replace(f.src.split('#')[0]+'?'+Date.now()+'#'+x.dataset.h)});
+const s=document.getElementById('stage'),u=document.getElementById('full');if(s.requestFullscreen)u.onclick=()=>s.requestFullscreen();else u.hidden=true}</script>
+<footer><p>尼朋种族 Mod 的机制提案，只用来讨论。数值都没平衡过，也没有进游戏验证。</p><p>界面用《全面战争：战锤3》原版贴图和生成图拼成，原版素材归 Creative Assembly 与 Games Workshop 所有。</p></footer>
+</body></html>

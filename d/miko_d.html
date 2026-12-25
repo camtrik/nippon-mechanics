@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>神议 · 御子 D</title><meta name="description" content="摇铃召诸神上山议事：神在席时赐福全派系，它镇守的省却成了神无之地"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../site.css"></head><body class="miko">
+<header class="top"><div class="in"><nav><a href="../index.html#miko">← 全部提案</a><span><a href="miko_c.html">上一版</a><a href="miko_e.html">下一版</a></span></nav>
+<h1>神议<small>御子 D</small></h1><div class="lead"><p>御子摇铃，请各省的神上山入席。神在席时赐福整个派系，它镇守的省却没有神了。坐满一殿可作一次决议，随后众神归社。</p>
+</div></div></header>
+<div class="play"><div class="bar"><div class="seg" role="group" aria-label="局面"><button data-h="early">开局</button><button data-h="mid" class="on">中期</button><button data-h="late">统一后</button></div>
+<p><b>先试试</b>讨伐殿已经坐满，点「决议」。</p><span class="r"><button id="full">全屏</button><a href="../p/miko/d/index.html#mid" target="_blank" rel="noopener">单独打开</a></span></div>
+<div class="stage" id="stage" style="background-image:url(../img/miko_d_mid.webp)"><iframe id="f" src="../p/miko/d/index.html#mid" title="神议可操作预览" allow="fullscreen"></iframe></div></div>
+<main class="in"><div class="figs"><figure><a href="../img/miko_d_1.webp"><img src="../img/miko_d_1.webp" width="1600" height="900" alt="讨伐殿决议前的确认" loading="lazy"></a><figcaption>讨伐殿决议前的确认</figcaption></figure></div>
+<div class="doc"><nav class="toc"><a href="#s0">怎么玩</a><a href="#s1">为什么是御子</a><a href="#s2">数值</a><a href="#s3">参照了哪个原版机制</a><a href="#s4">怎么做进游戏</a><a href="#s5">不足和待定</a></nav><article><section id="s0"><h2>怎么玩</h2><ul>
+<li><strong>得到</strong>：每座神还在的省每回合出 5 铃音，故隠里固定出 5，御子每胜一仗得 15。收复一省，就多一位可请的神。</li>
+<li><strong>决定</strong>：花铃音请哪位神，坐哪一殿哪一层。神给自己的效果，殿按席数给另一份效果。</li>
+<li><strong>后果</strong>：那个省变成神无之省，掉增长和治安，也不再出铃音。离社满 8 回合，该省作祟，妖怪起兵。</li>
+<li><strong>收场</strong>：一殿坐满并议事几回合后可决议，得一次大效果，众神归社。归途之省得「神归」，离开多久就持续多久，其间不能再请。也可以不决议，一直占着席位吃常驻效果，代价是那几个省越来越糟。</li>
+</ul>
+<p>面板上每次都在问：现在就决议散会，还是再留几回合；下一位该让哪个省没有神。</p>
+</section><section id="s1"><h2>为什么是御子</h2><ul>
+<li>御子是最高祭主，能召集诸神的只有这个身份。神议取自日本民俗：十月诸神齐聚出云议事，别处都叫「神无月」。</li>
+<li>背景写「山中铃声再起」，铃音就是这个资源。故隠里是地图上真有的地名，正好作隐里。</li>
+<li>「受祀则是神，遭嫌则是妖」直接变成规则：没人祭祀的省会作祟。</li>
+<li>大鬼、猫又、付丧神是无社之妖，离席不害任何省，但尼朋诸家会因此疏远御子。开局只有两省，最先赴会的就是它们，凑满一殿正好是「夜行之议」。</li>
+<li>京都的镇守是麒麟，收复京都（故廷州）才请得动，也才开奥宫。</li>
+</ul>
+</section><section id="s2"><h2>数值</h2><div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>山麓</th>
+<th>中腹</th>
+<th>奥宫</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每殿席数 / 每席铃音</td>
+<td>3 / 30</td>
+<td>2 / 60</td>
+<td>1 / 120</td>
+</tr>
+<tr>
+<td>满席后议事 / 决议后散会</td>
+<td>2 / 4 回合</td>
+<td>3 / 6 回合</td>
+<td>4 / 8 回合</td>
+</tr>
+<tr>
+<td>开启条件</td>
+<td>无</td>
+<td>山麓决议 2 次，控制 4 省</td>
+<td>中腹决议 2 次，收复京都</td>
+</tr>
+<tr>
+<td>丰穰殿 每席 → 决议</td>
+<td>收入 +2% → 国库 +3000、增长 +30（5 回合）</td>
+<td>增长 +15 → 尼朋外交 +40（10 回合）</td>
+<td>收入 +12% → 建造花费 -40%（8 回合）</td>
+</tr>
+<tr>
+<td>讨伐殿 每席 → 决议</td>
+<td>领导力 +2 → 移动距离 +20%（5 回合）</td>
+<td>武器威力 +5% → 尼朋境内敌军损耗 10%（4 回合）</td>
+<td>物理抗性 +8% → 武器威力 +20%（8 回合）</td>
+</tr>
+<tr>
+<td>幽明殿 每席 → 决议</td>
+<td>神使与妖怪维持费 -4% → 3 队妖怪部队</td>
+<td>其招募等级 +1 → 神在之省间传送（6 回合）</td>
+<td>其招募容量 +2 → 免疫海上损耗、神使可在外海招募（10 回合）</td>
+</tr>
+</tbody>
+</table></div>
+<p>神无之省：增长 -30，治安 -4，铃音 -5。神归：增长 +40，治安 +4，最多 8 回合。每位在席的妖怪：尼朋外交 -15，全省治安 -1，归隐后歇 5 回合。中途送归：没有神归，歇 2 回合。</p>
+<p>不会滚雪球：请的神越多，铃音越少，坏掉的省越多。统一后十省全在手，奥宫的决议转为支持出海。</p>
+</section><section id="s3"><h2>参照了哪个原版机制</h2><p>参照的是扎尔之塔（混沌矮人）。</p>
+<ul>
+<li><strong>照了</strong>：全屏三列殿（原三区）、每列标题牌加席数、错落的席位、每席标价、左侧竖排分层导航、换层时画面上下滚动、右侧栏加圆钮分页、下层达标才开上层、右侧和殿头的分隔线与计数框直接用原版件。</li>
+<li><strong>改了</strong>：
+<ul>
+<li>席位不再和别的派系抢，也没有加价夺席。对手换成自己的省，占席的代价由那个省承担。</li>
+<li>扎尔之塔占了就一直占，层层填满；这里坐满要散，席位反复使用。</li>
+<li>扎尔之塔的席位都一样；这里来坐的是 13 位各有效果的神和妖。</li>
+<li>新增了神无、作祟、神归、决议。</li>
+<li>四层改三层，席数改为 9 / 6 / 3。</li>
+</ul>
+</li>
+<li>美术全换：夜山三重殿、13 位神妖、御子、牌匾、坐席、绸带都是新画的。</li>
+</ul>
+</section><section id="s4"><h2>怎么做进游戏</h2><ul>
+<li>铃音是派系级 pooled resource，入席、送归、决议用仪式加脚本，效果用派系和省份效果包。这部分有原版先例。</li>
+<li>作祟用流寇军队（rogue army）生成。</li>
+<li>界面以 <code>tower_of_zharr.twui.xml</code> 复制改名。</li>
+<li>没把握：扎尔之塔的席位数据绑在专用的 cco 上，能不能换成自己的数据没验证，不行就全用脚本填。隐路传送要核对 IEE 的航路网络。所有写入须走同步事件。</li>
+</ul>
+</section><section id="s5"><h2>不足和待定</h2><ul>
+<li>御子立绘是这版自己出的占位。她只作主持，不可点。</li>
+<li>数值没有实机平衡过。妖怪只有三位，可能会一直固定用在同一殿。</li>
+<li>预览里没有失去省份的情况：在席的神丢了家怎么办还没定，倾向于立刻离席。</li>
+<li>「每省一位镇守神」和种族蓝图里奥本氏的提案重叠，两家只能留一家。</li>
+<li>待定：十省的镇守神这样配是否合适；京都是否就放在故廷州；大鬼、猫又、付丧神算不算可用的妖怪；名字用「神议」还是别的。</li>
+</ul>
+</section></article></div>
+<nav class="more"><a href="miko_c.html"><small>上一版 · 御子 C</small>天岩户</a><a href="miko_e.html"><small>下一版 · 御子 E</small>迁宫</a></nav></main>
+<script>{const f=document.getElementById('f'),b=[...document.querySelectorAll('[data-h]')];
+b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.classList.toggle('on',y===x));f.contentWindow.location.replace(f.src.split('#')[0]+'?'+Date.now()+'#'+x.dataset.h)});
+const s=document.getElementById('stage'),u=document.getElementById('full');if(s.requestFullscreen)u.onclick=()=>s.requestFullscreen();else u.hidden=true}</script>
+<footer><p>尼朋种族 Mod 的机制提案，只用来讨论。数值都没平衡过，也没有进游戏验证。</p><p>界面用《全面战争：战锤3》原版贴图和生成图拼成，原版素材归 Creative Assembly 与 Games Workshop 所有。</p></footer>
+</body></html>

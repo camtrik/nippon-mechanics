@@ -1,0 +1,70 @@
+:root{--title:#f2e8d2;--text:#ddd3bc;--muted:#a39b88;--green:#a8e66a;--yellow:#e8c46a;--red:#e8534a;--lock:#8a8f93;--head:"Noto Serif SC","STZhongsong","SimSun",serif;--ui:url(../../shared/ui/skins/default/)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+body{position:relative;font:17px/24px "Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--text);user-select:none}
+img{display:block}
+#map{position:absolute;inset:0;background:url(../../shared/campaign_hud.webp) center/cover;filter:brightness(.4)}
+#win{position:absolute;left:26px;top:14px;width:1868px;height:990px;overflow:hidden;background:#07080a}
+#hall{position:absolute;inset:0;background:url(own/hall_empty.webp) 0 0/100% 100%}
+#frame{position:absolute;left:26px;top:14px;width:1868px;height:990px;pointer-events:none;border:14px solid transparent;border-image:url(../../shared/ui/skins/default/panel_back_border.webp) 14/14px stretch}
+#plate{position:absolute;left:570px;top:0;width:780px;height:92px;background:url(own/plate.webp) center/100% 100%}
+#title{position:absolute;left:760px;top:33px;width:400px;text-align:center;font:600 27px/42px var(--head);color:var(--title);letter-spacing:5px;text-shadow:0 1px 3px #000}
+#back-corner{position:absolute;left:26px;top:964px;width:72px;height:40px;background:url(../../shared/ui/skins/default/button_back_frame_corner.webp)}
+#back{position:absolute;left:32px;top:940px;width:56px;height:56px;background:url(../../shared/ui/skins/default/icon_home.webp) center/100%,url(../../shared/ui/skins/default/button_round_medium_active.webp) center/100%;cursor:pointer}
+#back:hover{background-image:url(../../shared/ui/skins/default/icon_home.webp),url(../../shared/ui/skins/default/button_round_medium_hover.webp)}
+#help{position:absolute;left:1840px;top:28px;width:38px;height:38px;background:url(../../shared/ui/skins/default/icon_question_mark.webp) center/100%,url(../../shared/ui/skins/default/button_round_small_active.webp) center/100%;cursor:pointer}
+/* 左上资源条：原版小底框 */
+.chip{position:absolute;top:30px;height:36px;padding:0 14px;display:flex;align-items:center;border:9px solid transparent;border-image:url(../../shared/ui/skins/default/dlc26_wrath_of_khorne/sub_title.webp) 9 fill/9px stretch;font-size:19px;color:var(--title)}
+#res{left:58px;padding-left:34px}#res img{position:absolute;left:-10px;top:-14px;height:44px}#res b{font-weight:400;color:var(--green);margin-left:7px;font-size:17px}
+#count{left:228px}#count em{font-style:normal;color:var(--muted);font-size:17px;margin-right:9px}
+/* 器物、名牌 */
+.it{position:absolute;pointer-events:none}.it.sel{filter:brightness(1.4)}
+.hot{position:absolute;cursor:pointer}
+.tag{position:absolute;width:172px;height:28px;display:flex;align-items:center;justify-content:center;gap:8px;border:8px solid transparent;border-image:url(../../shared/ui/skins/default/dlc26_wrath_of_khorne/sub_title.webp) 9 fill/8px stretch;cursor:pointer;white-space:nowrap}
+.tag b{font:600 17px/20px var(--head);color:var(--title)}.tag span{font-size:15px;color:var(--muted);display:flex}
+.tag.away b,.tag.lord b,.tag.coming b{color:#b9b09c}.tag.lord span{color:var(--yellow)}.tag.coming span{color:var(--green)}
+.tag.lock{filter:brightness(.6)}
+.tag.sel{border-image-source:url(../../shared/ui/skins/default/dlc25_gunnery_school/frame_unit_card_selected.webp);border-image-slice:14;border-image-width:10px;border-image-outset:4px;filter:none;background:url(../../shared/ui/skins/default/panel_back_tile.webp)}
+.tag.sel b{color:var(--title)}.tag.sel.away span{color:var(--text)}.tag img:not(.gem){width:24px;height:24px;margin:0 -4px 0 -6px}
+.pic{position:absolute;left:73px;top:0;width:300px;height:210px;display:flex;align-items:center;justify-content:center}.pic img{max-width:300px;max-height:210px}.pic.away{filter:saturate(.35) brightness(.6)}
+.tag.hov{filter:brightness(1.35)}
+.gem{width:15px;height:15px;display:inline-block}
+/* 将领 */
+#strip{position:absolute;left:60px;top:772px;width:1290px;height:12px;background:url(../../shared/ui/skins/default/cp1_cth_shang_yang/units_holder.webp) 0 0/100% auto no-repeat}
+.gen{position:absolute;top:788px;width:236px;height:194px;cursor:pointer}
+.card{position:absolute;left:8px;top:6px;width:84px;height:182px;background:center/100% 100%;filter:brightness(.8)}
+.gen:hover .card,.gen.sel .card{filter:none}
+.gen.sel .cf{position:absolute;left:2px;top:0;width:96px;height:194px;border:14px solid transparent;border-image:url(../../shared/ui/skins/default/dlc25_gunnery_school/frame_unit_card_selected.webp) 14/14px stretch}
+.ln{position:absolute;left:104px;top:14px;font:600 19px/24px var(--head);color:var(--title);white-space:nowrap}
+.lr{position:absolute;left:104px;top:38px;font-size:15px;color:var(--muted)}
+.slot{position:absolute;left:101px;top:66px;width:92px;height:92px;border:12px solid transparent;border-image:url(../../shared/ui/skins/default/dlc29_nag_mortarchs/portrait_frame.webp) 14 fill/12px stretch;background:url(../../shared/ui/skins/default/panel_back_tile.webp) padding-box}
+.slot img{position:absolute;left:-6px;top:-6px;width:80px;height:80px}
+.lh{position:absolute;left:101px;top:161px;width:92px;text-align:center;font-size:16px;color:var(--lock)}.lh.g{color:var(--yellow)}
+/* 右侧说明 */
+#detail{position:absolute;left:1392px;top:78px;width:446px;height:890px}
+.rib{position:absolute;left:-14px;top:4px;width:474px;height:56px;background:url(../../shared/ui/skins/wh3_main_theme_nagash_turquoise/hist_objective_frame.webp) center/100% 100%}
+.dn{position:relative;padding-top:8px;text-align:center;font:600 30px/46px var(--head);color:var(--title);letter-spacing:4px;text-shadow:0 1px 3px #000}
+.dk{margin-top:12px;display:flex;justify-content:center;align-items:center;color:var(--yellow);font-size:17px;white-space:pre}
+.q{margin:8px 14px 0;text-align:center;color:var(--muted);font-size:16px;line-height:25px}
+.sec{position:relative;margin-top:18px;height:36px;padding-left:16px;background:url(../../shared/ui/skins/default/tooltip_title_common.webp) 0 0/100% 100%;display:flex;align-items:center;justify-content:space-between}
+.sec span{font:600 18px/34px var(--head);color:var(--title);padding-left:22px}.sec s{text-decoration:none;color:var(--muted);font-size:15px;padding-right:14px}
+.eff,.cond{display:flex;align-items:flex-start;margin:9px 0 0 14px;color:var(--green);font-size:17px;line-height:24px}
+.eff img,.cond img{width:24px;height:24px;margin-right:9px;object-fit:contain;flex:none}
+.eff.dim{color:#93a07e}.eff.dim img{filter:saturate(.5) brightness(.75)}.eff.bad{color:var(--red)}.eff i{font-style:normal;color:var(--yellow)}
+.cond{color:var(--text)}.cond b{font-weight:400;color:var(--yellow)}.cond.ok,.cond.ok b{color:var(--green)}
+.or{margin:9px 0 0 47px;color:var(--muted);font-size:16px}
+.act{position:absolute;left:0;right:0;bottom:6px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.bw{position:relative}
+.btn{width:339px;height:51px;background:url(../../shared/ui/skins/default/button_square_large_text_active.webp);text-align:center;font-size:19px;line-height:51px;color:#f6ead2;text-shadow:0 1px 2px #000;cursor:pointer}
+.btn:hover{background-image:url(../../shared/ui/skins/default/button_square_large_text_hover.webp)}
+.btn:active{background-image:url(../../shared/ui/skins/default/button_square_large_text_pressed.webp)}
+.btn.off{background-image:url(../../shared/ui/skins/default/button_square_large_text_inactive.webp);color:#9b9384;cursor:default}
+.cost{position:absolute;right:-24px;top:24px;height:34px;padding:0 6px 0 20px;display:flex;align-items:center;border:8px solid transparent;border-image:url(../../shared/ui/skins/default/dlc26_wrath_of_khorne/sub_title.webp) 9 fill/8px stretch;font-size:18px;color:var(--title);pointer-events:none}
+.cost img{position:absolute;left:-16px;top:-12px;height:36px}.cost.r{color:var(--red)}
+#detail .pic{top:auto;bottom:96px}
+/* 提示框 */
+#tip{position:absolute;display:none;width:max-content;max-width:430px;min-width:240px;padding:8px 12px 12px;border:8px solid transparent;border-image:url(../../shared/ui/skins/default/tooltip_frame.webp) 8 fill/8px stretch;pointer-events:none;z-index:9}
+#tip h4{font:600 19px/28px var(--head);color:var(--title)}#tip p{margin-top:5px;font-size:16px;color:var(--text)}#tip .eff{margin-left:0;font-size:16px}#tip .r{color:var(--red)}
+/* 面板外的演示条 */
+#demo{position:absolute;left:40px;right:40px;top:1022px;height:40px;display:flex;align-items:center;gap:22px;font-size:17px;color:var(--muted)}
+#demo em{font-style:normal}#demo .r{margin-left:26px;color:var(--text)}#demo a{color:var(--yellow);cursor:pointer}#demo a:hover{color:#fff}#demo a.on{color:var(--title)}#demo u{text-decoration:none;color:var(--green);margin-left:auto}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天岩户 · 御子 A</title><meta name="description" content="藏镜入夜，妖怪助战；开门天明，只照一位成神"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../site.css"></head><body class="miko">
+<header class="top"><div class="in"><nav><a href="../index.html#miko">← 全部提案</a><span><a href="maou_e.html">上一版</a><a href="miko_b.html">下一版</a></span></nav>
+<h1>天岩户<small>御子 A</small></h1><div class="lead"><p>御子把神镜藏进岩户，尼朋便入夜，妖怪下山助战。每次开门，日光只照一位，受日者由妖成神。</p>
+</div></div></header>
+<div class="play"><div class="bar"><div class="seg" role="group" aria-label="局面"><button data-h="early">开局</button><button data-h="mid" class="on">中期</button><button data-h="late">统一后</button></div>
+<p><b>先试试</b>点「开门 · 照见狛犬」。</p><span class="r"><button id="full">全屏</button><a href="../p/miko/a/index.html#mid" target="_blank" rel="noopener">单独打开</a></span></div>
+<div class="stage" id="stage" style="background-image:url(../img/miko_a_mid.webp)"><iframe id="f" src="../p/miko/a/index.html#mid" title="天岩户可操作预览" allow="fullscreen"></iframe></div></div>
+<main class="in"><div class="figs"><figure><a href="../img/miko_a_1.webp"><img src="../img/miko_a_1.webp" width="1600" height="900" alt="开门天明，日光照在狛犬身上" loading="lazy"></a><figcaption>开门天明，日光照在狛犬身上</figcaption></figure></div>
+<div class="doc"><nav class="toc"><a href="#s0">怎么玩</a><a href="#s1">为什么是御子</a><a href="#s2">数值</a><a href="#s3">参照了哪个原版机制</a><a href="#s4">怎么做进游戏</a><a href="#s5">不足和待定</a></nav><article><section id="s0"><h2>怎么玩</h2><ol>
+<li><strong>天明攒日辉。</strong> 御子持镜、神社和胜仗每回合积累日辉（上限 100）。</li>
+<li><strong>闭门入夜。</strong> 常夜按己方省份数消耗日辉。妖怪便宜、到处可招募，敌军士气下降；百姓的治安、收入和人类外交逐回合恶化。常夜每过一回合、每打赢一仗，聚神增加，够数的神就来到门前。</li>
+<li><strong>决定何时开门、照见谁。</strong> 只有受日的一位晋升神格，效果永久。其余的神散去，聚神清空，5 回合内不能再闭门。</li>
+<li>拖到日辉耗尽，石门自开，谁也没照到，还要扣治安。</li>
+</ol>
+<p>难处：再等一回合，国崩巨鬼就来，但治安再掉一级，日辉也可能撑不到。</p>
+</section><section id="s1"><h2>为什么是御子</h2><ul>
+<li>圣日一脉带走了神器。镜在谁手里，日就在谁手里，把持京都的家臣做不到。</li>
+<li>「受祀则是神，遭嫌则是妖」：天明时只有受过日光的神留在场上，没受祀的只剩暗影。</li>
+<li>世人说御子率百鬼夜行、是妖邪，因为夜确实是御子招来的。</li>
+<li>夺回京都后在京都开门，就是还京：上限 +50，每次可照两位。</li>
+</ul>
+</section><section id="s2"><h2>数值</h2><div class="scroll"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日辉</td>
+<td>天明每回合 +4，每座神社 +1（至多 +8），天明时获胜 +5</td>
+</tr>
+<tr>
+<td>闭门</td>
+<td>20 日辉，之后每回合 8 + 己方省份数</td>
+</tr>
+<tr>
+<td>聚神</td>
+<td>每回合 +1；常夜中获胜 +1（每回合至多 +2）</td>
+</tr>
+<tr>
+<td>到场要求</td>
+<td>御先乌 2、稻荷灵狐 3、付丧铠 4、狛犬 5、国崩巨鬼 7、麒麟 9；每升一阶 +2</td>
+</tr>
+<tr>
+<td>神格</td>
+<td>受祀、明神、大明神三阶，每阶给兵种上限和一项永久效果</td>
+</tr>
+<tr>
+<td>常夜增益</td>
+<td>妖怪维持费 -40%，任意己方省份可招募妖怪，伏击 +25%，敌军士气 -6</td>
+</tr>
+<tr>
+<td>常夜代价</td>
+<td>治安每回合再 -1；定居点收入每回合再 -5%（至多 -40%）；人类好感每回合再 -4</td>
+</tr>
+<tr>
+<td>天明</td>
+<td>治安 +2、增长 +15、人类好感 +10；妖怪维持费 +15%、补员 -50%</td>
+</tr>
+<tr>
+<td>余晖</td>
+<td>开门后 5 回合：治安 + 本次聚神数，不能闭门</td>
+</tr>
+<tr>
+<td>失日</td>
+<td>治安 -8，8 回合不能闭门</td>
+</tr>
+</tbody>
+</table></div>
+<p>各期的作用：早期 1 省，每回合耗 9，夜长但请不来大神。统一后 14 省，每回合耗 22，满日辉也只有 5 回合，要靠夜里连胜凑聚神。六神三阶共需受日 18 次，预计一局很难照满；照满后闭门只剩作战用途。出海后，夜幕也盖住御子所到之地。</p>
+</section><section id="s3"><h2>参照了哪个原版机制</h2><p>最像绿皮 Waaagh!（攒资源、爆发一段时间、结算）。差在：时长由玩家自己掐，爆发期间全境付代价，结算是在到场的神里永久选一位。和震旦阴阳也不同，这里没有要维持的平衡点。</p>
+</section><section id="s4"><h2>怎么做进游戏</h2><ul>
+<li>日辉、聚神：两条派系级 pooled resource，聚神只作进度。</li>
+<li>闭门、开门：仪式。六位神各一条「照见」仪式，聚神作门槛，日辉作花费。</li>
+<li>天明 / 常夜 / 余晖：派系效果包，逐回合代价用分级效果包替换。</li>
+<li>每回合结算、胜仗加数、失日：Lua 同步回合事件和战斗结束事件。</li>
+<li>面板：自制全屏 twui，三张背景切换，六个站位是按钮。</li>
+<li>没把握：战役地图整片变暗。退路是只换天空特效和战斗天气。</li>
+</ul>
+</section><section id="s5"><h2>不足和待定</h2><ul>
+<li>御子的长相、神器定为镜，都是预览占位。</li>
+<li>付丧铠、狛犬是新兵种，兵牌是本次新出的，没有模型。</li>
+<li>御子画在背景里，换人设要重出三张背景。诸神是单独的件，可单换。</li>
+<li>数值没有实机平衡过。</li>
+<li>联机时常夜会不会影响其他玩家的画面，没有定；提案是只影响数值。</li>
+<li>待定：「天岩户」直接用神话原名行不行；鬼能不能受祀成神；敌军士气是否也罩魔王。</li>
+</ul>
+</section></article></div>
+<nav class="more"><a href="maou_e.html"><small>上一版 · 魔王 E</small>天守再起</a><a href="miko_b.html"><small>下一版 · 御子 B</small>百面神乐</a></nav></main>
+<script>{const f=document.getElementById('f'),b=[...document.querySelectorAll('[data-h]')];
+b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.classList.toggle('on',y===x));f.contentWindow.location.replace(f.src.split('#')[0]+'?'+Date.now()+'#'+x.dataset.h)});
+const s=document.getElementById('stage'),u=document.getElementById('full');if(s.requestFullscreen)u.onclick=()=>s.requestFullscreen();else u.hidden=true}</script>
+<footer><p>尼朋种族 Mod 的机制提案，只用来讨论。数值都没平衡过，也没有进游戏验证。</p><p>界面用《全面战争：战锤3》原版贴图和生成图拼成，原版素材归 Creative Assembly 与 Games Workshop 所有。</p></footer>
+</body></html>

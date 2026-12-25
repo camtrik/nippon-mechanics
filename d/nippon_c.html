@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一夜城 · 种族 C</title><meta name="description" content="围城时躲在树林后造一座城，一夜伐尽山林亮出来：吓得住就开城投降，吓不住他就得出来攻你的城；墙可以真造，也可以糊白纸充数。"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../site.css"></head><body class="nippon">
+<header class="top"><div class="in"><nav><a href="../index.html#nippon">← 全部提案</a><span><a href="nippon_b.html">上一版</a><a href="maou_i.html">下一版</a></span></nav>
+<h1>一夜城<small>种族 C</small></h1><div class="lead"><p>围城时躲在树林后造一座城，一夜把树砍光：吓得住，守军开城；吓不住，他就得出来攻你的城。墙可以真造，也可以糊白纸充数。</p>
+</div></div></header>
+<div class="play"><div class="bar"><div class="seg" role="group" aria-label="局面"><button data-h="early">开局</button><button data-h="mid" class="on">中期</button><button data-h="late">统一后</button></div>
+<p><b>先试试</b>给天守选「糊纸」，再点「伐木亮城」，看守军信不信。</p><span class="r"><button id="full">全屏</button><a href="../p/nippon/c/index.html#mid" target="_blank" rel="noopener">单独打开</a></span></div>
+<div class="stage" id="stage" style="background-image:url(../img/nippon_c_mid.webp)"><iframe id="f" src="../p/nippon/c/index.html#mid" title="一夜城可操作预览" allow="fullscreen"></iframe></div></div>
+<main class="in"><blockquote><p>四千鼠人早上推开窗，对面山上多了一座天守，开城投降。那天守是纸糊的。</p>
+</blockquote><div class="figs"><figure><a href="../img/nippon_c_1.webp"><img src="../img/nippon_c_1.webp" width="1600" height="900" alt="天守糊纸，城势立刻上去，被看破的可能也上去" loading="lazy"></a><figcaption>天守糊纸，城势立刻上去，被看破的可能也上去</figcaption></figure><figure><a href="../img/nippon_c_2.webp"><img src="../img/nippon_c_2.webp" width="1600" height="900" alt="一夜伐尽树林，城露出来" loading="lazy"></a><figcaption>一夜伐尽树林，城露出来</figcaption></figure><figure><a href="../img/nippon_c_3.webp"><img src="../img/nippon_c_3.webp" width="1600" height="900" alt="吓住了，守军开城" loading="lazy"></a><figcaption>吓住了，守军开城</figcaption></figure><figure><a href="../img/nippon_c_4.webp"><img src="../img/nippon_c_4.webp" width="1600" height="900" alt="没吓住，纸城被看破" loading="lazy"></a><figcaption>没吓住，纸城被看破</figcaption></figure></div>
+<div class="doc"><nav class="toc"><a href="#s0">怎么玩</a><a href="#s1">打法有什么不同</a><a href="#s2">为什么是尼朋</a><a href="#s3">数值</a><a href="#s4">参照了哪个原版机制</a><a href="#s5">怎么做进游戏</a><a href="#s6">不足</a><a href="#s7">还没定的</a></nav><article><section id="s0"><h2>怎么玩</h2><p>攒木料 → 围城 → 五处工事逐个选「实造」或「糊纸」→ 伐木亮城 → 开城，或守城战 → 木料拆回来，去下一座城。</p>
+</section><section id="s1"><h2>打法有什么不同</h2><ul>
+<li>攻城变守城。玩家不再爬别人的墙，而是把仗引到自己选的地方打：带铁炮、弓和长枪，不带攻城器械。</li>
+<li>每处都是同一个选择。实造费料、每回合只能造一处，守城战里真有用；糊纸 10 木料立刻就有，会被看破，打起来不存在。</li>
+<li>敌方援军在路上。再等一回合更稳，还是今晚就亮？</li>
+<li>看人下菜。鼠人胆小，适合骗；恶魔不降，就全部实造，引它们撞墙。</li>
+</ul>
+</section><section id="s2"><h2>为什么是尼朋</h2><p>取自战国「一夜城」传说（墨俣、石垣山）：木料预先切好顺河漂下，白纸糊墙充灰泥，城成之后才伐树。魔王的铁炮配马防栅正好用，御子兵少可以靠城势不战而下，机制不替他们选。</p>
+</section><section id="s3"><h2>数值</h2><div class="scroll"><table>
+<thead>
+<tr>
+<th>工事</th>
+<th>城势</th>
+<th>实造木料</th>
+<th>解锁</th>
+<th>守城战（仅实造）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>马防栅</td>
+<td>10</td>
+<td>30</td>
+<td>开局</td>
+<td>敌军冲锋加成 -30%</td>
+</tr>
+<tr>
+<td>石垣</td>
+<td>15</td>
+<td>40</td>
+<td>开局</td>
+<td>我军远程抗性 +20%</td>
+</tr>
+<tr>
+<td>大手门</td>
+<td>15</td>
+<td>40</td>
+<td>开局</td>
+<td>我军近战防御 +8</td>
+</tr>
+<tr>
+<td>隅橹</td>
+<td>20</td>
+<td>50</td>
+<td>陷 1 城</td>
+<td>箭塔 +2</td>
+</tr>
+<tr>
+<td>天守</td>
+<td>35</td>
+<td>90</td>
+<td>陷 3 城</td>
+<td>我军领导力 +12</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>城势 = 工事之和 + 每陷一城 5（最多 25）。守军胆气 = 每队 3 + 城墙每级 10 + 领主 20 ± 种族 - 断粮每回合 5。</li>
+<li>城势不低于胆气才可能开城。<strong>纸糊的城势有多少，被看破的可能就是百分之多少。</strong> 恶魔与不死者从不投降。</li>
+<li>开城：城与建筑完好，实造木料全退。守城战胜：退一半。战败：全失，围城解除。看破：敌军领导力 +10。</li>
+<li>木料：领内林地每回合给；军队在林地扎营 +20；攻陷后「拆屋取材」+80；上限 400。</li>
+</ul>
+</section><section id="s4"><h2>参照了哪个原版机制</h2><p>原版围城的「劝降」。差在劝降只看兵力对比，这里由玩家造出威势，还能造假；谈不拢时攻守互换。</p>
+</section><section id="s5"><h2>怎么做进游戏</h2><ul>
+<li>木料和陷城数用派系资源，造工事用仪式，和已有面板同路。</li>
+<li>开城用 <code>transfer_region_to_faction</code>。大地图上的城用 <code>add_scripted_composite_scene_to_logical_position</code> 摆出来，原版脚本都在用。</li>
+<li>守城战换图用 <code>set_battle_details_override_for_region</code>，原版混沌入侵用它把战场换成要塞地图。</li>
+<li>没把握一：怎样让守军主动出城攻打。驻军不能自己移动，可能要生成一支等量的军队再下令攻击。</li>
+<li>没把握二：按实造的五处逐件摆战场，可能要做多张地图；保底是一张阵城图加效果包。</li>
+</ul>
+</section><section id="s6"><h2>不足</h2><p>只管攻城，不管野战；AI 尼朋派系怎么用没有设计；数值没进游戏试过，后期威名 +25 时小城可能太好骗；面板里的守城战用演示钮代替。</p>
+</section><section id="s7"><h2>还没定的</h2><ol>
+<li>守城战必做，还是第一版先只做「开城 / 普通出击战」。</li>
+<li>糊纸要不要限次。</li>
+<li>敌对的尼朋派系能不能反过来对玩家用。</li>
+</ol>
+</section></article></div>
+<nav class="more"><a href="nippon_b.html"><small>上一版 · 种族 B</small>御灵社</a><a href="maou_i.html"><small>下一版 · 魔王 I</small>魔王已死</a></nav></main>
+<script>{const f=document.getElementById('f'),b=[...document.querySelectorAll('[data-h]')];
+b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.classList.toggle('on',y===x));f.contentWindow.location.replace(f.src.split('#')[0]+'?'+Date.now()+'#'+x.dataset.h)});
+const s=document.getElementById('stage'),u=document.getElementById('full');if(s.requestFullscreen)u.onclick=()=>s.requestFullscreen();else u.hidden=true}</script>
+<footer><p>尼朋种族 Mod 的机制提案，只用来讨论。数值都没平衡过，也没有进游戏验证。</p><p>界面用《全面战争：战锤3》原版贴图和生成图拼成，原版素材归 Creative Assembly 与 Games Workshop 所有。</p></footer>
+</body></html>

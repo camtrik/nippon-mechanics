@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天岩户 · 御子 C</title><meta name="description" content="闭上岩户让尼朋入夜，请神使与妖怪入席；夜越深越强也越苦，开门时把整夜换成一段白昼。"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../site.css"></head><body class="miko">
+<header class="top"><div class="in"><nav><a href="../index.html#miko">← 全部提案</a><span><a href="miko_b.html">上一版</a><a href="miko_d.html">下一版</a></span></nav>
+<h1>天岩户<small>御子 C</small></h1><div class="lead"><p>御子闭上岩户，尼朋入夜，神使与妖怪前来入席。夜越深越强，也越苦。开门那一刻，整夜换成一段白昼。</p>
+</div></div></header>
+<div class="play"><div class="bar"><div class="seg" role="group" aria-label="局面"><button data-h="early">开局</button><button data-h="mid" class="on">中期</button><button data-h="late">统一后</button></div>
+<p><b>先试试</b>点「开岩户」，让天亮起来。</p><span class="r"><button id="full">全屏</button><a href="../p/miko/c/index.html#mid" target="_blank" rel="noopener">单独打开</a></span></div>
+<div class="stage" id="stage" style="background-image:url(../img/miko_c_mid.webp)"><iframe id="f" src="../p/miko/c/index.html#mid" title="天岩户可操作预览" allow="fullscreen"></iframe></div></div>
+<main class="in"><div class="figs"><figure><a href="../img/miko_c_1.webp"><img src="../img/miko_c_1.webp" width="1600" height="900" alt="岩户打开，夜里攒下的换成白昼" loading="lazy"></a><figcaption>岩户打开，夜里攒下的换成白昼</figcaption></figure></div>
+<div class="doc"><nav class="toc"><a href="#s0">怎么玩</a><a href="#s1">为什么是御子</a><a href="#s2">数值</a><a href="#s3">参照了哪个原版机制</a><a href="#s4">怎么做进游戏</a><a href="#s5">不足和待定</a></nav><article><section id="s0"><h2>怎么玩</h2><ul>
+<li><strong>得到</strong>：神社每回合产出神乐，夜战获胜再得一笔。</li>
+<li><strong>决定</strong>：夜里用神乐请来客入席。席位只有 3 到 5 个。请谁，几时请，什么时候开门。</li>
+<li><strong>后果</strong>：来客在席每满一更，效果和馈赠各加一档。夜每深一更，己方行省的发展、收入和外交也更差一档。开门后席位清空，每位来客留下馈赠，持续回合数等于夜长。白昼没过完就闭门，馈赠立刻失效，每欠一回合还要付 10 神乐。</li>
+</ul>
+<p>两难在于：神使夜里弱、馈赠强，妖怪夜里强、馈赠弱。早开门则白昼短、馈赠薄。拖到四更以后，妖怪会离席成寇。五更熬过头，门自开，妖怪全部散为寇军，只留下神使的馈赠。</p>
+</section><section id="s1"><h2>为什么是御子</h2><ul>
+<li>御子出自圣日一脉。她隐入岩户，日就不出；她走出来，天就亮。化用天照隐于岩户、八百万神聚在门前的神话。</li>
+<li>妖怪长得像恶魔，白天见了人就被杀，只有夜里能走动。昼归人，夜归妖，就是她要的「人与神、妖共处」。</li>
+<li>她敌得过把持京都的家臣，靠的不是兵多。夜幕每更外扩一省，盖住京都后，守方掌控力会一直掉。</li>
+</ul>
+</section><section id="s2"><h2>数值</h2><div class="scroll"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>夜</td>
+<td>最长 10 回合，每 2 回合深一更，共五更</td>
+</tr>
+<tr>
+<td>夜间固定效果，每更</td>
+<td>妖怪与神使领导力 +2，夜幕下敌省掌控力 -2，夜幕外扩 1 省（初更为 0）</td>
+</tr>
+<tr>
+<td>夜间代价，每更</td>
+<td>己方发展 -6，收入 -4%，人类派系外交 -6</td>
+</tr>
+<tr>
+<td>离席概率</td>
+<td>四更 15%，五更 30%，每位在席神使 -5%</td>
+</tr>
+<tr>
+<td>白昼</td>
+<td>长度等于夜长，妖怪部队领导力 -4</td>
+</tr>
+<tr>
+<td>神乐</td>
+<td>每回合 +6（开局）到 +22（后期），夜战 +10，上限 150</td>
+</tr>
+<tr>
+<td>请客花费</td>
+<td>15 到 45，入席那一更算第一更</td>
+</tr>
+<tr>
+<td>提前闭门</td>
+<td>白昼每欠一回合付 10 神乐</td>
+</tr>
+<tr>
+<td>席位</td>
+<td>3 个，收回京都 +1，统一尼朋 +1</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>来客</th>
+<th>花费</th>
+<th>在席，每更</th>
+<th>馈赠，每更</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>御先烏</td>
+<td>15</td>
+<td>移动距离 +1%</td>
+<td>移动距离 +4%</td>
+</tr>
+<tr>
+<td>稻荷灵狐</td>
+<td>20</td>
+<td>伏击概率 +2%</td>
+<td>建筑收入 +5%</td>
+</tr>
+<tr>
+<td>狛犬（神社 3）</td>
+<td>25</td>
+<td>驻军近战防御 +1</td>
+<td>掌控力 +2</td>
+</tr>
+<tr>
+<td>麒麟（收回京都）</td>
+<td>45</td>
+<td>法术抗性 +2%</td>
+<td>尼朋外交 +8</td>
+</tr>
+<tr>
+<td>付丧神</td>
+<td>15</td>
+<td>敌军补员 -4%</td>
+<td>建筑成本 -2%</td>
+</tr>
+<tr>
+<td>猫又</td>
+<td>20</td>
+<td>敌军领导力 -2</td>
+<td>英雄行动成功率 +1%</td>
+</tr>
+<tr>
+<td>天狗（夜战 3 胜）</td>
+<td>30</td>
+<td>妖怪移动速度 +3%</td>
+<td>领主经验 +3%</td>
+</tr>
+<tr>
+<td>鬼（夜战 8 胜）</td>
+<td>40</td>
+<td>妖怪武器威力 +5%</td>
+<td>战后掳掠 +4%</td>
+</tr>
+</tbody>
+</table></div>
+<p>来客在席时另加对应兵种的部队容量 1 到 3 队。</p>
+<p><strong>统一之后</strong>：全岛都是自己的行省，夜的代价也由全岛承担。夜幕改为越海，配合外海远征。神乐上限 150，五席全请贵客要花 160，仍要取舍。</p>
+</section><section id="s3"><h2>参照了哪个原版机制</h2><p>绿皮 Waaagh!：攒势头，再一次放掉。差别是这里蓄的过程本身有收益也有代价，放掉之后要还同样长的白昼，内容由入席的来客决定。席位的表达参考扎尔之塔。</p>
+</section><section id="s4"><h2>怎么做进游戏</h2><ul>
+<li>神乐、夜深各一条派系资源（<code>pooled_resources</code>）。闭门、开门、请客用仪式（<code>rituals</code>）。</li>
+<li>效果用脚本生成的效果包，按更数写入数值。招募走部队容量效果。</li>
+<li>寇军用脚本在己方行省生成。离席判定走同步事件里的随机数。</li>
+<li>没把握：大地图整片变成夜景能不能按派系做；「夜幕外扩」要自己算相邻行省，AI 使用这套机制要另写简单规则。</li>
+</ul>
+</section><section id="s5"><h2>不足和待定</h2><ul>
+<li>数值没有在战役里试过。只请神使、整夜熬满几乎没有风险，要靠发展、收入和外交的损失压住，可能要再加重。</li>
+<li>后期神乐每回合 +22，四更前后就会到上限，产出可能偏多。</li>
+<li>预览里收回京都、统一尼朋不会随回合发生，只能切预设看。席上的来客是单张立绘，没有动画。</li>
+<li>狛犬、付丧神、猫又、天狗四个兵种还不存在，兵牌是预览用图。</li>
+<li>待定：来客能不能换成已有的具名角色（如伊吹）；魔王领地被夜幕盖住时要不要有专门的反应；京都离开局位置几省。</li>
+</ul>
+</section></article></div>
+<nav class="more"><a href="miko_b.html"><small>上一版 · 御子 B</small>百面神乐</a><a href="miko_d.html"><small>下一版 · 御子 D</small>神议</a></nav></main>
+<script>{const f=document.getElementById('f'),b=[...document.querySelectorAll('[data-h]')];
+b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.classList.toggle('on',y===x));f.contentWindow.location.replace(f.src.split('#')[0]+'?'+Date.now()+'#'+x.dataset.h)});
+const s=document.getElementById('stage'),u=document.getElementById('full');if(s.requestFullscreen)u.onclick=()=>s.requestFullscreen();else u.hidden=true}</script>
+<footer><p>尼朋种族 Mod 的机制提案，只用来讨论。数值都没平衡过，也没有进游戏验证。</p><p>界面用《全面战争：战锤3》原版贴图和生成图拼成，原版素材归 Creative Assembly 与 Games Workshop 所有。</p></footer>
+</body></html>

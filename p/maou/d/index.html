@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>火中天守</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<!-- 左：天守外景。三张同构图叠放，火线用蒙版推 -->
+<div id="keep"><div class="k" id="k-ruin"></div><div class="k" id="k-built"></div><div class="k" id="k-burn"></div></div>
+<!-- 中：当前层内景 -->
+<div id="room">
+  <div class="bg" data-k="ruin" style="background-image:url(own/room_ruin.webp)"></div>
+  <div class="bg" data-k="n1" style="background-image:url(own/room_n1.webp)"></div><div class="bg" data-k="b1" style="background-image:url(own/room_b1.webp)"></div>
+  <div class="bg" data-k="n2" style="background-image:url(own/room_n2.webp)"></div><div class="bg" data-k="b2" style="background-image:url(own/room_b2.webp)"></div>
+  <div class="bg" data-k="n3" style="background-image:url(own/room_n3.webp)"></div><div class="bg" data-k="b3" style="background-image:url(own/room_b3.webp)"></div>
+  <div class="bg" data-k="n4" style="background-image:url(own/room_n4.webp)"></div><div class="bg" data-k="b4" style="background-image:url(own/room_b4.webp)"></div>
+</div>
+<div id="head"></div><div id="bays"></div>
+<div id="nav"></div><div id="fline"></div>
+<!-- 右：侧板 -->
+<div id="side">
+  <div class="tb" data-t="seat" style="left:44px"><i style="background-image:url(own/i_seat.webp)"></i><span>席位</span></div>
+  <div class="tb" data-t="keep" style="left:162px"><i style="background-image:url(own/i_keep.webp)"></i><span>天守</span></div>
+  <div class="tb" data-t="help" style="left:280px"><i style="background-image:url(../../shared/ui/skins/default/dlc23_tower_of_zharr/icon_button_help.webp)"></i><span>说明</span></div>
+  <div id="side-body"></div>
+  <div id="ops"><div class="rule"></div>
+    <div class="act"><div class="btn" id="b-dowse">泼水</div><div class="cost"></div></div>
+    <div class="act"><div class="btn" id="b-burn">焚城</div><div class="cost"></div></div></div>
+</div>
+<div id="plate"></div><div id="title">火中天守</div>
+<div id="res"><div class="res" id="pay"></div><div class="res" id="fire"></div></div>
+<div id="help"></div><div id="back-corner"></div><div id="back"></div>
+<div id="demo"><img src="../../shared/ui/skins/default/icon_hourglass.webp">演示：结束回合　<b></b></div>
+<div id="veil"><div id="dlg"></div></div>
+<div id="tip"></div>
+<script>
+/* 与 own/ 图对位：天守图各层下沿 y（末项是屋脊），每层三扇窗的 x 与 y，内景三间的中心 x */
+window.KEEP = { y: [918, 736, 566, 401, 129], win: [[132, 207, 281, 864], [138, 207, 276, 689], [140, 207, 271, 521], [144, 207, 269, 355]] };
+window.ROOM = { x: [603, 958, 1313] };
+</script>
+<script src="script.js"></script></body></html>

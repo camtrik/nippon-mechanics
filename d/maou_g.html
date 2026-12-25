@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天下棋局 · 魔王 G</title><meta name="description" content="打赢一仗，俘获一枚棋子；把棋子推到敌王面前，逼对方整家归你"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../site.css"></head><body class="maou">
+<header class="top"><div class="in"><nav><a href="../index.html#maou">← 全部提案</a><span><a href="maou_f.html">上一版</a><a href="maou_h.html">下一版</a></span></nav>
+<h1>天下棋局<small>魔王 G</small></h1><div class="lead"><p>打赢一仗，俘获一枚棋子；把棋子推到敌王面前，逼对方整家归你。</p>
+</div></div></header>
+<div class="play"><div class="bar"><div class="seg" role="group" aria-label="局面"><button data-h="early">开局</button><button data-h="mid" class="on">中期</button><button data-h="late">统一后</button></div>
+<p><b>先试试</b>把逆臣那一路的棋子推到「王手」。</p><span class="r"><button id="full">全屏</button><a href="../p/maou/g/index.html#mid" target="_blank" rel="noopener">单独打开</a></span></div>
+<div class="stage" id="stage" style="background-image:url(../img/maou_g_mid.webp)"><iframe id="f" src="../p/maou/g/index.html#mid" title="天下棋局可操作预览" allow="fullscreen"></iframe></div></div>
+<main class="in"><div class="figs"><figure><a href="../img/maou_g_1.webp"><img src="../img/maou_g_1.webp" width="1600" height="900" alt="推进到王手" loading="lazy"></a><figcaption>推进到王手</figcaption></figure></div>
+<div class="doc"><nav class="toc"><a href="#s0">怎么玩</a><a href="#s1">为什么是魔王</a><a href="#s2">数值</a><a href="#s3">参照了哪个原版机制</a><a href="#s4">怎么做进游戏</a><a href="#s5">不足</a><a href="#s6">还没定的</a></nav><article><section id="s0"><h2>怎么玩</h2><ol>
+<li><strong>俘获</strong>：打败一支军队，得一枚棋子。种类看对方以什么兵为主。</li>
+<li><strong>落子</strong>：花先手，把棋子放进五路中的一路。一路对应一个势力，棋子只压制这一家。</li>
+<li><strong>推进</strong>：越深入压制越重，进敌阵时棋子翻成红面，抵到敌王面前就是「王手」。</li>
+<li><strong>擒王</strong>：王手，再拿下对方都城，该势力直接合邦。敌王翻面归你，这一路的棋子全部收回，投入下一路。</li>
+<li><strong>代价</strong>：败给这个势力，此路最前的棋子被夺走。</li>
+</ol>
+<p>五路全部擒王即统一尼朋，换成「外海之局」，对手变成玉海舰队、卫北列省、卫西列省、神佑恶党、艾辛氏族，擒王改为收为仆从国。</p>
+</section><section id="s1"><h2>为什么是魔王</h2><ul>
+<li>将棋的规矩是俘获的棋子归自己用。他用人也是这样，敌人的枪队、铁炮和鬼，赢过来就是他的。</li>
+<li>他不信神，只信棋盘上算得清的东西。</li>
+<li>正中一路是占着京都的逆臣，开局就摆在眼前。</li>
+<li>火器和混沌是两种地位相同的棋子（铳、鬼），用哪种都行。</li>
+</ul>
+</section><section id="s2"><h2>数值</h2><div class="scroll"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>先手（唯一资源）</td>
+<td>每回合 +1，胜一场 +1，存满 9；擒下逆臣后每回合再 +1</td>
+</tr>
+<tr>
+<td>消耗</td>
+<td>落子 1，进敌阵 2，王手 3</td>
+</tr>
+<tr>
+<td>枪</td>
+<td>敌军近战防御 -3 / -6 / -9</td>
+</tr>
+<tr>
+<td>骑</td>
+<td>敌军战略地图移动距离 -8% / -16% / -24%</td>
+</tr>
+<tr>
+<td>铳</td>
+<td>敌方城镇坚持时间 -1 / -2 / -3 回合</td>
+</tr>
+<tr>
+<td>鬼</td>
+<td>敌军领导力 -3 / -6 / -9</td>
+</tr>
+<tr>
+<td>王手</td>
+<td>攻城时立即破墙；宣战无外交代价</td>
+</tr>
+<tr>
+<td>擒王所得</td>
+<td>合邦（外海为仆从国）+ 一条全派系加成 + 解锁一种兵</td>
+</tr>
+</tbody>
+</table></div>
+<p>一路三格，最多三枚棋子，效果相加。一枚棋子走到王手共 6 先手，约 3 到 4 回合。</p>
+</section><section id="s3"><h2>参照了哪个原版机制</h2><p>最像纳迦什的死亡统帅，都是收服对手。差别是这里先在战役里削弱对方，削弱多少、先削谁由玩家决定，打输会倒退。</p>
+</section><section id="s4"><h2>怎么做进游戏</h2><ul>
+<li>先手用 pooled resource。棋子存量和棋盘状态存脚本变量。</li>
+<li>棋子效果是 4 种 × 3 排共 12 个 effect bundle，由脚本挂在对方派系上。</li>
+<li>俘获与丢子听战斗结束事件，按对方军队的兵种类别计数。</li>
+<li>合邦、仆从国走脚本接口。点击走同步事件，保证联机一致。</li>
+<li><strong>没把握（都没有实测）</strong>：效果挂在敌方派系上是否全部生效，尤其是城镇坚持时间和破墙；宣战免外交代价可能要靠脚本补回评价；跨文化强制成为仆从国的表现；棋盘透视要在 TWUI 里按格摆固定坐标，不能像网页那样变形。</li>
+</ul>
+</section><section id="s5"><h2>不足</h2><ul>
+<li>对方不会自己走棋，只有打输才丢子。</li>
+<li>御子、山陽氏等都城的名字未定，面板上写「本城」。五家各送什么兵是按现有兵牌配的，有的兵种归属没定。</li>
+<li>外海五家是按地图位置挑的，没核对开局距离。</li>
+</ul>
+</section><section id="s6"><h2>还没定的</h2><ol>
+<li>逆臣擒下后是留用（现在这样，直接合邦）还是处死。</li>
+<li>御子也是可玩领主，能不能被合邦。</li>
+<li>棋子用图案不用汉字，可以吗。「王手」是日文将棋说法，要不要换成「将军」。</li>
+<li>外海五路选哪五家。</li>
+</ol>
+</section></article></div>
+<nav class="more"><a href="maou_f.html"><small>上一版 · 魔王 F</small>天下名物</a><a href="maou_h.html"><small>下一版 · 魔王 H</small>天下名物</a></nav></main>
+<script>{const f=document.getElementById('f'),b=[...document.querySelectorAll('[data-h]')];
+b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.classList.toggle('on',y===x));f.contentWindow.location.replace(f.src.split('#')[0]+'?'+Date.now()+'#'+x.dataset.h)});
+const s=document.getElementById('stage'),u=document.getElementById('full');if(s.requestFullscreen)u.onclick=()=>s.requestFullscreen();else u.hidden=true}</script>
+<footer><p>尼朋种族 Mod 的机制提案，只用来讨论。数值都没平衡过，也没有进游戏验证。</p><p>界面用《全面战争：战锤3》原版贴图和生成图拼成，原版素材归 Creative Assembly 与 Games Workshop 所有。</p></footer>
+</body></html>

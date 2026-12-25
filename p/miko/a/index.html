@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>天岩户 · 御子派系机制</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="map"></div>
+<div id="win">
+  <img class="scene" id="sc-day" src="own/scene_day.webp"><img class="scene" id="sc-night" src="own/scene_night.webp"><img class="scene" id="sc-dawn" src="own/scene_dawn.webp">
+  <img class="side" id="side" src="own/scene_day.webp"><img class="side" id="side2" src="own/scene_dawn.webp">
+</div>
+<div id="field"></div>
+<div id="frame"></div><div id="plate"></div><div id="title">天岩户</div>
+
+<div class="res" id="res-light" data-tip="light"><img src="own/icon_sun.webp"><span id="v-light"></span><em id="v-delta"></em></div>
+<div class="res" id="res-g" data-tip="gather"><img src="own/icon_bell.webp" style="width:20px;height:28px"><span id="v-g"></span><em id="v-gd"></em></div>
+<div id="help" data-tip="help"></div>
+
+<div id="sky"><div class="hd"><span id="sky-name"></span></div><div class="st" id="sky-sub"></div><div id="sky-fx"></div>
+  <div class="hd two"><span>还京</span></div><div id="goal"></div></div>
+
+<div id="god"><div id="rib"><span id="g-name"></span></div><div class="st" id="g-sub"></div>
+  <div id="g-ranks"></div><div id="g-unit"><img id="g-art"><div id="g-cap"></div></div></div>
+
+<div id="gauge" data-tip="gauge"><div id="g-frame"></div><div id="g-fill"><i></i></div><div id="g-hub"></div><div id="g-num"></div></div>
+<div id="g-l"></div><div id="g-r"></div>
+<div id="act" class="btn"><span id="act-t"></span></div><div id="act-cost"></div>
+
+<div id="back-corner"></div><div id="back" data-tip="back"></div>
+<div id="tip"><div id="tip-t"></div><div id="tip-b"></div></div>
+<div id="demo">预览演示：<a id="d-end">结束回合</a><a id="d-win">打赢一场战斗</a><a id="d-kyo">夺回京都</a><b>　状态</b><a href="#early">开局</a><a href="#mid">中期</a><a href="#late">统一后</a></div>
+<script src="script.js"></script></body></html>

@@ -1,0 +1,87 @@
+:root{--title:#f2e8d2;--text:#ddd3bc;--muted:#a39b88;--green:#a8e66a;--yellow:#e8c46a;--red:#f0665a;--lock:#8a8f93;--head:"Noto Serif SC","STZhongsong","SimSun",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+body{position:relative;font:16px/23px "Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--text);user-select:none}
+img{display:block}
+#map{position:absolute;inset:0;background:url(../../shared/campaign_hud.webp) center/cover;filter:brightness(.45)}
+#win{position:absolute;left:26px;top:16px;width:1868px;height:972px;overflow:hidden;background:#05070b}
+#scene,.lay,#ui{position:absolute;inset:0}
+.lay img{position:absolute}
+.lay .full{left:0;top:-45px;width:1868px;height:1051px}
+#dawn{opacity:0;transition:opacity 1.8s}
+.dawn #dawn{opacity:1}
+.sp{opacity:0;transition:opacity .45s}
+.sp.on{opacity:1}
+#ui{transition:opacity .4s}
+.dawn #ui{opacity:0;pointer-events:none}
+#frame{position:absolute;left:26px;top:16px;width:1868px;height:972px;pointer-events:none;border:14px solid transparent;border-image:url(../../shared/ui/skins/default/panel_back_border.webp) 14/14px stretch}
+#plate{position:absolute;left:600px;top:0;width:720px;height:77px;background:url(own/plaque.webp) center/100% 100%}
+#title{position:absolute;left:760px;top:39px;width:400px;text-align:center;font:600 27px/36px var(--head);color:var(--title);letter-spacing:8px;text-indent:8px;text-shadow:0 1px 3px #000}
+#back-corner{position:absolute;left:26px;top:948px;width:72px;height:40px;background:url(../../shared/ui/skins/default/button_back_frame_corner.webp)}
+#back{position:absolute;left:32px;top:924px;width:56px;height:56px;background:url(../../shared/ui/skins/default/icon_home.webp) center/100%,url(../../shared/ui/skins/default/button_round_medium_active.webp) center/100%}
+#back:hover{background-image:url(../../shared/ui/skins/default/icon_home.webp),url(../../shared/ui/skins/default/button_round_medium_hover.webp)}
+#help{position:absolute;left:1840px;top:32px;width:38px;height:38px;background:url(../../shared/ui/skins/default/icon_question_mark.webp) center/100%,url(../../shared/ui/skins/default/button_round_small_active.webp) center/100%}
+.num{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 16px 4px 10px;margin-right:12px;color:var(--title);font-size:17px;border:9px solid transparent;border-width:0;background:url(../../shared/ui/skins/default/cp1_cth_shang_yang/army_cap_holder.webp) center/100% 100%}
+.num img{width:24px;height:24px}.num em{font-style:normal;color:var(--green)}
+#res{position:absolute;left:28px;top:22px;display:flex}
+.g{color:var(--green)}.r{color:var(--red)}.y{color:var(--yellow)}.m{color:var(--muted)}
+/* 小标题：原版毛笔条 */
+.hd{position:relative;height:44px;font:600 21px/42px var(--head);color:#fff6e2;letter-spacing:2px;padding-left:20px;text-shadow:0 1px 3px #000;background:url(../../shared/ui/skins/default/hist_objective_frame.webp) center/100% 100%}
+.hd b{position:absolute;right:24px;top:0;font:600 23px/42px var(--head);letter-spacing:0}
+.hd.cool{background-image:url(../../shared/ui/skins/wh3_main_theme_caledor_sky/hist_objective_frame.webp)}
+.fx{display:flex;gap:10px;margin:5px 0 0 14px;line-height:24px;text-shadow:0 1px 2px #000}
+.fx img{width:24px;height:24px;flex:none}
+.fx.off{color:var(--lock)}.fx.off img{filter:grayscale(1) brightness(.65)}
+/* 左：被围的城 */
+#town{position:absolute;left:28px;top:78px;width:372px}
+#town .sub{margin:4px 0 8px 14px;color:var(--text);text-shadow:0 1px 2px #000}
+#town .cards{display:flex;gap:8px;margin:0 0 8px 14px}
+#town .cards img{width:60px;height:130px}
+/* 工事牌 */
+.tag{position:absolute;width:190px;margin-left:-95px;text-align:center}
+.tag .nm{position:relative;height:38px;font:600 18px/44px var(--head);letter-spacing:2px;color:var(--title);text-shadow:0 1px 2px #000;background:url(../../shared/ui/skins/default/dlc24_mattetrs_of_state/title_side_panel_bottom.webp) center/100% 100%}
+.tag .st{display:flex;justify-content:center;align-items:center;gap:6px;font-size:16px;line-height:24px;text-shadow:0 1px 3px #000,0 0 5px #000}
+.tag .st img{height:20px}
+.tag .bs{display:flex;justify-content:center;gap:4px;margin-top:2px}
+.rb{position:relative;width:92px;height:88px;cursor:pointer}
+.rb i{position:absolute;left:15px;top:0;width:62px;height:62px;background:url(../../shared/ui/skins/default/button_round_medium_active.webp) center/100%}
+.rb:hover i{background-image:url(../../shared/ui/skins/default/button_round_medium_hover.webp)}
+.rb:active i{background-image:url(../../shared/ui/skins/default/button_round_medium_pressed.webp)}
+.rb.sel i{background-image:url(../../shared/ui/skins/default/button_round_medium_selected.webp)}
+.rb.off{cursor:default}.rb.off i{background-image:url(../../shared/ui/skins/default/button_round_medium_inactive.webp)}
+.rb img{position:absolute;left:26px;top:11px;width:40px;height:40px;object-fit:contain}
+.rb.off img{filter:grayscale(.8) brightness(.6)}
+.rb s{position:absolute;left:0;top:56px;width:92px;height:29px;text-decoration:none;font-size:16px;line-height:25px;color:var(--title);background:url(../../shared/ui/skins/default/cp1_cth_shang_yang/army_cap_holder.webp) center/100% 100%}
+.rb s b{font-weight:400}.rb s b.r{color:var(--red)}.rb.off s{color:var(--muted)}
+/* 右：结果 */
+#verdict{position:absolute;left:1464px;top:78px;width:384px;height:880px}
+.bar{position:relative;width:360px;height:26px;margin:2px 0 0 12px;background:url(../../shared/ui/skins/wh3_main_cth_cathay/compass_power_bar_back.webp) center/100% 100%}
+.bar i{position:absolute;top:6px;height:14px;background-size:100% 100%;transition:width .4s,left .4s}
+.bar::after{content:"";position:absolute;inset:0;background:url(../../shared/ui/skins/wh3_main_cth_cathay/compass_power_bar_frame.webp) center/100% 100%}
+.bl{display:flex;justify-content:space-between;align-items:baseline;margin:0 14px;font:600 19px/32px var(--head);color:var(--title);text-shadow:0 1px 2px #000}
+.bl b{font-size:25px}
+.sec{margin-top:20px}
+#go{position:absolute;left:22px;top:640px}
+.why{position:absolute;left:0;top:696px;width:384px;text-align:center;color:var(--muted);text-shadow:0 1px 2px #000}
+.btn{width:339px;height:51px;background:url(../../shared/ui/skins/default/button_square_large_text_active.webp) center/100% 100%;text-align:center;font:19px/50px "Microsoft YaHei";color:#f6ead2;text-shadow:0 1px 2px #000;cursor:pointer}
+.btn:hover{background-image:url(../../shared/ui/skins/default/button_square_large_text_hover.webp)}
+.btn:active{background-image:url(../../shared/ui/skins/default/button_square_large_text_pressed.webp)}
+.btn.off{background-image:url(../../shared/ui/skins/default/button_square_large_text_inactive.webp);color:#9b9384;cursor:default}
+/* 面板外演示钮 */
+#demo{position:absolute;left:0;top:1008px;width:1920px;display:flex;justify-content:center;align-items:center;gap:14px;color:var(--title);text-shadow:0 1px 2px #000}
+#demo .btn{width:236px;height:44px;font-size:16px;line-height:43px}
+/* 原版提示框 */
+#tip{position:absolute;display:none;width:380px;padding:10px 14px 12px;pointer-events:none;border:8px solid transparent;border-image:url(../../shared/ui/skins/default/tooltip_frame.webp) 12 fill/12px stretch;z-index:20}
+#tip h4{font:600 18px/28px var(--head);color:var(--title);margin-bottom:3px}
+#tip p{margin-top:3px}
+#tip .fx{margin-left:0}
+/* 事件弹窗 */
+#event{position:absolute;left:510px;top:120px;width:900px;height:816px;display:none;z-index:10}
+#event.on{display:block}
+#event .bd{position:absolute;inset:0;border:14px solid transparent;border-image:url(../../shared/ui/skins/default/tooltip_frame.webp) 12 fill/14px stretch}
+#event .pic{position:absolute;left:18px;top:18px;width:864px;height:486px}
+#event h3{position:absolute;left:200px;top:462px;width:500px;height:58px;text-align:center;font:600 25px/56px var(--head);color:#fff6e2;letter-spacing:5px;text-shadow:0 1px 3px #000;background:url(../../shared/ui/skins/default/hist_objective_frame.webp) center/100% 100%}
+#event.good h3{background-image:url(../../shared/ui/skins/wh3_main_theme_caledor_sky/hist_objective_frame.webp)}
+#event .tx{position:absolute;left:60px;top:532px;width:780px;text-align:center;font-size:17px;line-height:27px;color:var(--title)}
+#event .ef{position:absolute;left:290px;top:574px;width:560px}
+#event .btn{position:absolute;left:280px;top:746px}

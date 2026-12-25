@@ -1,0 +1,82 @@
+:root{--title:#f2e8d2;--text:#ddd3bc;--muted:#a9a190;--green:#a8e66a;--yellow:#e8c46a;--red:#f0675c;--lock:#8f9395;--head:"Noto Serif SC","STZhongsong","SimSun",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+body{position:relative;font-family:"Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--text);user-select:none}
+img{display:block}
+#map{position:absolute;inset:0;background:url(../../shared/campaign_hud.webp) center/cover;filter:brightness(.4)}
+#win{position:absolute;left:26px;top:22px;width:1868px;height:972px;overflow:hidden;background:#0b0c0e}
+#bg{position:absolute;inset:0;background:url(own/bg.webp) center/100% 100%}
+/* 右侧压暗：原版黑底片 + 渐隐遮罩 */
+#shade{position:absolute;right:0;top:0;width:760px;height:972px;background:url(../../shared/ui/skins/default/panel_back_tile.webp) center/1600px 1900px;opacity:.84;-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);mask-image:linear-gradient(90deg,transparent,#000 32%)}
+#frame{position:absolute;left:26px;top:22px;width:1868px;height:972px;pointer-events:none;border:14px solid transparent;border-image:url(../../shared/ui/skins/default/panel_back_border.webp) 14/14px stretch}
+#plate{position:absolute;left:530px;top:6px;width:860px;height:71px;background:url(own/plate.webp) center/100% 100% no-repeat}
+#title{position:absolute;left:760px;top:29px;width:400px;text-align:center;font:600 27px/40px var(--head);color:var(--title);letter-spacing:6px;text-shadow:0 1px 3px #000}
+#back-corner{position:absolute;left:26px;top:954px;width:72px;height:40px;background:url(../../shared/ui/skins/default/button_back_frame_corner.webp)}
+#back{position:absolute;left:32px;top:930px;width:56px;height:56px;background:url(../../shared/ui/skins/default/icon_home.webp) center/100%,url(../../shared/ui/skins/default/button_round_medium_active.webp) center/100%;cursor:pointer}
+#back:hover{background-image:url(../../shared/ui/skins/default/icon_home.webp),url(../../shared/ui/skins/default/button_round_medium_hover.webp)}
+#help{position:absolute;left:1844px;top:36px;width:38px;height:38px;background:url(../../shared/ui/skins/default/icon_question_mark.webp) center/100%,url(../../shared/ui/skins/default/button_round_small_active.webp) center/100%;cursor:help}
+#help:hover{background-image:url(../../shared/ui/skins/default/icon_question_mark.webp),url(../../shared/ui/skins/default/button_round_small_hover.webp)}
+.btn{width:339px;height:51px;background:url(../../shared/ui/skins/default/button_square_large_text_active.webp);text-align:center;font:19px/50px "Microsoft YaHei";color:#f6ead2;text-shadow:0 1px 2px #000;cursor:pointer}
+.btn:hover{background-image:url(../../shared/ui/skins/default/button_square_large_text_hover.webp)}
+.btn:active{background-image:url(../../shared/ui/skins/default/button_square_large_text_pressed.webp)}
+.btn.off{background-image:url(../../shared/ui/skins/default/button_square_large_text_inactive.webp);color:#9b9384;cursor:default}
+.g{color:var(--green)}.r{color:var(--red)}.y{color:var(--yellow)}.m{color:var(--muted)}
+
+#chips{position:absolute;left:46px;top:40px;display:flex;gap:12px}
+.chip{height:34px;padding:0 18px 4px 12px;display:flex;align-items:center;gap:8px;font-size:16px;color:var(--title);background:url(../../shared/comp/num_holder.webp) center/100% 100%}
+.chip img{width:22px;height:22px;object-fit:contain}
+#log{position:absolute;left:46px;top:88px;width:1230px;text-align:center;font:600 19px/30px var(--head);color:var(--title);text-shadow:0 1px 3px #000,0 0 8px #000}
+
+/* 场景 */
+#stage>*{position:absolute}
+.flag{cursor:pointer;transform-origin:50% 100%;transition:transform .5s,filter .3s;filter:brightness(.72) saturate(.85)}
+.flag img{width:100%;height:100%}
+.flag:hover{filter:brightness(.95)}
+.flag.sel{filter:brightness(1.12)}
+.lab{width:220px;text-align:center;cursor:pointer;text-shadow:0 1px 2px #000,0 0 6px #000}
+.lab .n{height:38px;font:600 20px/36px var(--head);color:var(--title);letter-spacing:2px}
+.lab.sel .n{background:url(../../shared/ui/skins/default/hist_objective_frame.webp) center/100% 100%}
+.lab .c{display:flex;justify-content:center;align-items:center;gap:6px;font-size:16px;line-height:24px;color:var(--title)}
+.lab .c img{width:22px;height:22px;object-fit:contain}.lab .c img+span{margin-right:8px}
+.lab .s{font-size:15px;line-height:22px;display:flex;justify-content:center;align-items:center;gap:4px}
+.lab .s img{width:20px;height:20px}
+#helmet{transition:left .9s ease-in-out,top .9s ease-in-out;pointer-events:none;z-index:3}
+#helmet img,#seat img{width:100%}
+#helmet img,#seat img{filter:drop-shadow(3px 7px 5px rgba(0,0,0,.85))}
+.crow{pointer-events:none;z-index:2;filter:brightness(.8)}
+#pole{cursor:help;z-index:2}
+
+/* 右栏 */
+#side{position:absolute;left:1328px;top:84px;width:540px;height:890px}
+.rib{height:60px;background:url(../../shared/ui/skins/default/hist_objective_frame.webp) center/100% 100%;text-align:center;font:600 28px/58px var(--head);color:#fff6e2;letter-spacing:5px;text-shadow:0 2px 4px #000}
+.sub{margin-top:2px;text-align:center;font-size:16px;line-height:26px;color:var(--muted)}
+.hd{margin-top:20px;height:36px;padding-left:22px;font:600 19px/33px var(--head);color:#fbf3df;letter-spacing:3px;text-shadow:0 1px 2px #000;background:url(own/strip.webp) left center/300px 36px no-repeat}
+.row{display:flex;align-items:flex-start;gap:12px;margin:8px 0 0 10px;font-size:17px;line-height:25px}
+.row img{flex:none;width:24px;height:24px;object-fit:contain}
+.row .v{margin-left:8px}
+.fx{color:var(--green)}.fx.bad{color:var(--red)}.fx.warn{color:var(--yellow)}.fx.dim{color:var(--lock)}.fx.dim img{filter:grayscale(1) brightness(.7)}
+.ob .slot{flex:none;width:34px;height:34px;margin:-4px -4px -4px -5px;background:url(../../shared/ui/skins/default/dlc29_nag_mortarchs/objective_slot.webp) center/100%;display:grid;place-items:center}
+.ob .slot img{width:20px;height:20px}
+.ob .tx{color:var(--title)}.ob .v{color:var(--yellow)}.ob.done .v{color:var(--green)}
+.route{position:relative;width:540px;height:66px;margin-top:8px;background:url(../../shared/ui/skins/default/dlc26_greenskins_da_plan/entry_bg_active.webp) center/100% 100%;cursor:pointer;filter:brightness(.62) saturate(.25)}
+.route:hover{filter:brightness(.9) saturate(.35)}
+.route.on{filter:brightness(1.15) saturate(1.15)}
+.route .ic{position:absolute;left:18px;top:15px;width:36px;height:36px;object-fit:contain}
+.route .a{position:absolute;left:72px;top:8px;font:600 19px/26px var(--head);color:#fff3dc;letter-spacing:1px}
+.route .b{position:absolute;left:72px;top:34px;font-size:15px;line-height:22px;color:#ddd3bc}
+.route .ck{position:absolute;right:24px;top:20px;width:26px;height:26px;object-fit:contain}
+.cards{display:flex;gap:4px;margin-top:10px}
+.cards img{width:64px;height:139px}
+.cards .wait{filter:grayscale(1) brightness(.38)}
+.act{position:absolute;left:100px}
+.half{position:absolute;display:flex;left:8px;gap:12px}
+.half .btn{width:256px;background-size:100% 100%;font-size:18px}
+
+/* 面板外的演示钮 */
+#demo{position:absolute;left:26px;top:1008px;width:1868px;height:56px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;color:var(--muted)}
+#demo .btn{width:226px;height:44px;background-size:100% 100%;font-size:16px;line-height:43px}
+#demo .btn.sm{width:92px}#demo .on{color:var(--yellow)}
+
+#tip{position:absolute;z-index:50;max-width:430px;padding:12px 16px;display:none;border:6px solid transparent;border-image:url(../../shared/ui/skins/default/tooltip_frame.webp) 6 fill/6px stretch;font-size:16px;line-height:25px;color:var(--text);pointer-events:none}
+#tip b{display:block;font:600 18px/28px var(--head);color:var(--title)}
+.flag img{-webkit-mask-image:linear-gradient(#000 93%,transparent 97%);mask-image:linear-gradient(#000 93%,transparent 97%)}

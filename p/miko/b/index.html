@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>百面神乐</title><link rel="stylesheet" href="style.css"></head><body>
+<div id="map"></div>
+<div id="win">
+ <div id="bg"></div><div id="bg2"></div>
+ <img id="miko" src="own/miko.webp">
+ <div id="stage"><div id="fig"></div></div>
+</div>
+<div id="frame"></div><div id="plate"></div><div id="title">百面神乐</div>
+<div id="wood" class="hold"></div><div id="seat" class="hold"></div>
+<div id="turn"></div>
+
+<div id="name"><b id="yname"></b><div id="ystate"></div></div>
+<div id="gems"></div><div id="gtext"></div>
+
+<div id="rows">
+ <div class="row" id="row_g"><img class="rm"><div class="rh"></div><div class="rc0"></div><div class="re"></div></div>
+ <div class="row" id="row_o"><img class="rm"><div class="rh"></div><div class="rc0"></div><div class="re"></div></div>
+ <div class="row" id="row_m"><img class="rm"><div class="rh"></div><div class="rc0"></div><div class="re"></div></div>
+</div>
+<div id="place"><div id="al" class="arr l"></div><div id="pbox"><span id="plab"></span><b id="pval"></b></div><div id="ar" class="arr"></div></div>
+<div id="go" class="btn"></div>
+
+<div id="fin">
+ <div class="rib">岩户神乐</div>
+ <div id="tl"></div>
+ <div id="cond"></div>
+ <div id="rn"></div><div id="reff"></div>
+ <div id="show" class="btn"></div>
+</div>
+<div id="list"></div>
+<div id="note"></div>
+<div id="back-corner"></div><div id="back"></div>
+<div id="help" data-tip="百面神乐|妖怪因长相遭人嫌弃。御子赐下面具，决定他们以何种身份行走于世。<br>面戴满 10 回合便生根，不可再摘。"></div>
+<div id="demobar"><span>演示用：</span><a class="demo" id="d1">结束回合</a><a class="demo" id="d2">攻下一省</a><span>　预设：</span><a class="demo" href="#early">开局</a><a class="demo" href="#mid">中期</a><a class="demo" href="#late">统一尼朋后</a></div>
+<div id="tip"></div>
+<script src="own/roots.js"></script><script src="script.js"></script>
+<script>
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);document.body.style.transformOrigin='0 0';document.body.style.transform=Math.abs(k-1)>.001?`scale(${k})`:''}
+addEventListener('resize',fit);fit();boot();
+</script></body></html>

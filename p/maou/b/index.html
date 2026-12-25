@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>魔王 · 烬中评定</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="map"></div>
+<div id="win"><div id="scene"><img id="hall" src="own/hall.webp"></div><img id="board" src="own/board.webp"></div>
+<div id="frame"></div><div id="plate"></div><div id="title">烬中评定</div>
+<div id="fire" class="res" data-tk="fire"><img src="own/ic_fire.webp"><b></b><i>/ 300</i></div>
+<div id="prov" class="res" data-tk="prov"><img src="../../shared/ui/campaign_ui/effect_bundles/settlement.webp"><b></b><i>省</i></div>
+<div id="realm"></div><div id="full" class="obj" data-tk="full"></div>
+
+<!-- 左：在世 -->
+<div id="lh" class="rib live"></div><div id="lcard" class="card"><img class="art"><p></p></div><div id="lfx" class="fxs"></div><div id="lb" class="btn"></div>
+<!-- 右：入火 -->
+<div id="rh" class="rib dead"></div><div id="rcard" class="card"><img class="art"><p></p></div><div id="rfx" class="fxs"></div><div id="rb" class="btn"></div>
+<!-- 中：人与刀 -->
+<div id="sname"></div><div id="who"></div>
+<div id="gauge" data-tk="gauge"><div id="blade"><div id="kat"><img src="own/katana.webp"></div><img id="ash" src="own/katana_hot.webp"><div id="hot"><img src="own/katana_hot.webp"></div><img id="saya" src="own/saya.webp"></div>
+  <div id="ticks"><span style="left:326px">二档</span><span style="left:447px">三档</span><span class="r" id="tk" style="left:506px">谋反</span></div></div>
+<div id="merit"></div><div id="line"></div>
+
+<div id="back-corner"></div><div id="back" data-tk="back"></div><div id="help" data-tk="help"></div>
+
+<div id="pop"><div id="dim"></div><div id="box"><img id="pi"><div id="pbar"></div><h4 id="pt"></h4><p id="px"></p><div id="pf"></div><div id="py" class="btn"></div><div id="pn" class="btn"><span>取消</span></div></div></div>
+<div id="tip"></div>
+<div id="demo"><span id="turn"></span>（演示）<a id="d_end">结束回合</a><a id="d_prov">占领一省</a><a id="d_temple">焚毁一处寺社</a><a data-go="early">开局</a><a data-go="mid">中期</a><a data-go="late">统一尼朋后</a></div>
+<script src="own/geo.js"></script><script src="script.js"></script>
+</body></html>

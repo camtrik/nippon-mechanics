@@ -1,0 +1,114 @@
+:root{--title:#f2e8d2;--text:#ddd3bc;--muted:#a39b88;--green:#a8e66a;--yellow:#e8c46a;--red:#e8534a;--lock:#8a8f93;--head:"Noto Serif SC","STZhongsong","SimSun",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+body{position:relative;font-family:"Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--text);user-select:none}
+img{display:block}
+#map{position:absolute;inset:0;background:url(../../shared/campaign_hud.webp) center/cover;filter:brightness(.4)}
+/* 面板 1868×948，下缘以外留给演示钮 */
+#win{position:absolute;left:33px;top:29px;width:1854px;height:934px;overflow:hidden;background:#0a0a0b}
+#art,#art2{position:absolute;left:-7px;top:-37px;width:1868px;height:1051px;background:center top/100% 100% no-repeat}
+#art2{opacity:0;transition:opacity .45s}
+#art2.on{opacity:1}
+#art.off{filter:grayscale(.85) brightness(.55)}
+#shadeR{position:absolute;right:0;top:0;width:900px;height:948px;background:url(../../shared/ui/skins/default/dlc29_great_temple_of_ulric/panel_gradient_frame.webp) right top/100% 100%}
+#shadeB{position:absolute;left:0;bottom:0;width:1868px;height:380px;background:url(../../shared/ui/skins/default/gradient_tile.webp) center/100% 100%;transform:scaleY(-1)}
+#frame{position:absolute;left:26px;top:22px;width:1868px;height:948px;pointer-events:none;border:14px solid transparent;border-image:url(../../shared/ui/skins/default/panel_back_border.webp) 14/14px stretch}
+#plate{position:absolute;left:560px;top:0;width:800px;height:90px;background:url(own/plate.webp) center/contain no-repeat}
+#title{position:absolute;left:760px;top:22px;width:400px;text-align:center;font:600 26px/40px var(--head);color:var(--title);letter-spacing:6px;padding-left:6px;text-shadow:0 1px 3px #000}
+#back-corner{position:absolute;left:26px;top:930px;width:72px;height:40px;background:url(../../shared/ui/skins/default/button_back_frame_corner.webp)}
+#back{position:absolute;left:32px;top:906px;width:56px;height:56px;background:url(../../shared/ui/skins/default/icon_home.webp) center/100%,url(../../shared/ui/skins/default/button_round_medium_active.webp) center/100%}
+#help{position:absolute;left:1840px;top:36px;width:38px;height:38px;background:url(../../shared/ui/skins/default/icon_question_mark.webp) center/100%,url(../../shared/ui/skins/default/button_round_small_active.webp) center/100%}
+
+/* 左上：神舆架位 */
+.slot{position:absolute;left:46px;width:300px;height:92px;cursor:pointer}
+.slot .pt{position:absolute;left:19px;top:15px;width:54px;height:54px;background-repeat:no-repeat;-webkit-mask-image:radial-gradient(circle,#000 26px,transparent 27px);mask-image:radial-gradient(circle,#000 26px,transparent 27px)}
+.slot .fr{position:absolute;left:0;top:0;width:92px;height:92px;background:url(../../shared/ui/skins/default/dlc27_hef_asur_domination/faction_selection_frame_down.webp) center/100%}
+.slot.on .fr{background-image:url(../../shared/ui/skins/default/dlc27_hef_asur_domination/faction_selection_frame_hover.webp);filter:brightness(1.15)}
+.slot.lk{cursor:default}.slot.lk .fr{filter:grayscale(1) brightness(.5)}
+.slot .ic{position:absolute;left:24px;top:20px;width:44px;height:44px;object-fit:contain}
+.slot.free .ic{opacity:.85}.slot.lk .ic{filter:grayscale(1) brightness(.6)}
+.slot .n{position:absolute;left:98px;top:22px;font:600 18px/24px var(--head);color:var(--title);text-shadow:0 1px 3px #000,0 0 5px #000;white-space:nowrap}
+.slot .s{position:absolute;left:98px;top:47px;font-size:15px;line-height:20px;color:var(--text);text-shadow:0 1px 2px #000,0 0 5px #000;white-space:nowrap}
+.slot.free .n,.slot.lk .n{color:var(--muted)}.slot.lk .s{color:var(--lock)}
+.slot .s.r{color:var(--red)}
+
+/* 右栏 */
+#info{position:absolute;left:1306px;top:92px;width:560px;height:620px}
+#rib{position:relative;height:62px;width:560px;background:url(../../shared/ui/skins/default/hist_objective_frame.webp) center/100% 100%;text-align:center;font:600 29px/60px var(--head);color:#fff6e2;letter-spacing:4px;text-shadow:0 2px 4px #000}
+#rib.off{filter:grayscale(1) brightness(.75)}
+#sub{margin-top:2px;height:26px;text-align:center;font-size:16px;line-height:26px;color:var(--title)}
+#sub .r{color:var(--red)}#sub .m{color:var(--muted)}
+#bells{margin:12px auto 0;width:500px;height:46px;display:flex;align-items:center;justify-content:center;gap:2px}
+#bells i{display:block;width:29px;height:33px;background:url(own/bell.webp) center/contain no-repeat}
+#bells i.big{width:38px;height:44px}
+#bells i.no{filter:grayscale(1) brightness(.42)}
+#bells b,#bells u{margin-left:12px;font:600 18px/40px var(--head);color:var(--yellow);white-space:nowrap;text-decoration:none}
+#bells u{margin:0 12px 0 0;color:var(--title)}
+.sec{margin-top:12px;padding-left:16px}
+.sec .h{position:relative;height:36px;margin-bottom:3px}
+.sec .h::before{content:"";position:absolute;left:18px;top:1px;width:440px;height:35px;background:url(../../shared/ui/skins/default/tooltip_title_common.webp);-webkit-mask-image:linear-gradient(90deg,transparent 28px,#000 48px);mask-image:linear-gradient(90deg,transparent 28px,#000 48px);filter:brightness(.6)}
+.sec.on .h::before{background-image:url(../../shared/ui/skins/default/tooltip_title_uncommon.webp);filter:none}
+.sec.on.march .h::before{filter:hue-rotate(-75deg) saturate(.9)}
+.sec.on.curse .h::before{filter:hue-rotate(-118deg) saturate(1.2) brightness(.85)}
+.sec .h img{position:absolute;left:-3px;top:-4px;width:42px;height:42px;object-fit:contain}
+.sec .h span{position:absolute;left:48px;top:0;font:600 18px/36px var(--head);color:var(--title);letter-spacing:2px;text-shadow:0 1px 2px #000}
+.sec:not(.on) .h img{filter:grayscale(.9) brightness(.6)}.sec:not(.on) .h span{color:#a9a498}
+.fx{display:flex;align-items:flex-start;gap:9px;margin-top:3px;padding-left:4px}
+.fx img{width:24px;height:24px;flex:none}
+.fx .t{font-size:16px;line-height:24px;color:var(--green)}
+.fx.bad .t{color:var(--red)}.fx.y .t{color:var(--yellow)}
+.sec:not(.on) .fx .t{color:#99968c}.sec:not(.on) .fx img{filter:grayscale(1) brightness(.75)}
+
+/* 操作：压在神舆下方 */
+#act{position:absolute;left:300px;top:606px;width:760px;height:100px}
+#req{height:30px;display:flex;justify-content:center;align-items:center;gap:26px}
+.rq{display:flex;align-items:center;gap:7px;font-size:16px;line-height:26px;color:var(--title);text-shadow:0 1px 2px #000,0 0 6px #000;white-space:nowrap}
+.rq img{width:22px;height:22px}.rq b{font-weight:400;color:var(--red)}.rq.ok b{color:var(--green)}
+#bt{margin-top:7px;display:flex;justify-content:center;gap:22px}
+.btn{position:relative;width:339px;height:51px;background:url(../../shared/ui/skins/default/button_square_large_text_active.webp);text-align:center;font:19px/51px "Microsoft YaHei";color:#f6ead2;text-shadow:0 1px 2px #000;cursor:pointer}
+.btn:hover{background-image:url(../../shared/ui/skins/default/button_square_large_text_hover.webp)}
+.btn:active{background-image:url(../../shared/ui/skins/default/button_square_large_text_pressed.webp)}
+.btn.off{background-image:url(../../shared/ui/skins/default/button_square_large_text_inactive.webp);color:#9b9384;cursor:default}
+.btn .cost{position:absolute;right:-8px;top:33px;height:28px;padding:0 9px 0 5px;display:flex;align-items:center;gap:3px;border:9px solid transparent;border-image:url(../../shared/comp/num_holder.webp) 10 fill/9px stretch;font:16px/12px "Microsoft YaHei";color:var(--title)}
+.btn .cost img{width:20px;height:22px;object-fit:contain;margin:-6px 0 -6px -4px}
+.btn .cost.no{color:var(--red)}
+
+/* 下排：各省的社 */
+#shrines{position:absolute;left:124px;top:708px;width:1740px;height:250px}
+.hk{position:absolute;top:0;width:200px;height:249px;cursor:pointer}
+.hk .pic{position:absolute;left:33px;top:60px;width:134px;height:140px;background-color:#070708;background-repeat:no-repeat}
+.hk .fr{position:absolute;inset:0;background:url(own/hokora.webp) center/100% 100%}
+.hk.lk .pic{filter:grayscale(1) brightness(.4)}.hk.lk .fr{filter:grayscale(1) brightness(.55)}
+.hk.em .fr{filter:grayscale(.45) brightness(.82)}
+.hk:hover .fr{filter:brightness(1.18)}.hk.on .fr{filter:brightness(1.32) saturate(1.15)}
+.hk .pv{position:absolute;left:27px;top:46px;width:146px;text-align:center;font:600 16px/21px var(--head);color:var(--title);letter-spacing:1px;text-shadow:0 1px 2px #000;white-space:nowrap}
+.hk .pl{position:absolute;left:20px;top:212px;width:160px;text-align:center;font-size:15px;line-height:24px;color:var(--text);text-shadow:0 1px 2px #000;white-space:nowrap}
+.hk .pl.r{color:var(--red)}.hk .pl.y{color:var(--yellow)}
+.hk.lk .pv,.hk.lk .pl{color:#97948c}
+.hk .mk{position:absolute;left:72px;top:104px;width:56px;height:56px;object-fit:contain}
+.hk .lock{position:absolute;left:86px;top:114px;width:28px;height:34px;object-fit:contain}
+
+/* 面板外：战役演示 */
+#demo{position:absolute;left:26px;top:978px;width:1868px;height:96px}
+#log{height:32px;text-align:center;font-size:17px;line-height:32px;color:var(--title);text-shadow:0 1px 3px #000}
+#dr{display:flex;justify-content:center;align-items:center;gap:14px}
+#dr span{font-size:16px;color:var(--muted);margin-right:8px;text-shadow:0 1px 2px #000}
+.db{width:280px;height:42px;background:url(../../shared/ui/skins/default/button_square_medium_text_active.webp) center/100% 100%;text-align:center;font:17px/36px "Microsoft YaHei";color:#f6ead2;cursor:pointer;text-shadow:0 1px 2px #000}
+.db:hover{background-image:url(../../shared/ui/skins/default/button_square_medium_text_hover.webp)}
+.db:active{background-image:url(../../shared/ui/skins/default/button_square_medium_text_pressed.webp)}
+.db.off{background-image:url(../../shared/ui/skins/default/button_square_medium_text_inactive.webp);color:#9b9384;cursor:default}
+
+/* 原版 tooltip 框 */
+#tip{position:absolute;display:none;z-index:50;max-width:430px;padding:6px 10px 8px;border:10px solid transparent;border-image:url(../../shared/ui/skins/default/tooltip_frame.webp) 12 fill/10px stretch;font-size:16px;line-height:25px;color:var(--text);pointer-events:none}
+#tip h4{font:600 18px/28px var(--head);color:var(--title)}
+#tip .r{color:var(--red)}#tip .g{color:var(--green)}#tip .y{color:var(--yellow)}#tip .m{color:var(--muted)}
+
+/* 画面上的字垫一层原版墨底 */
+.slot::before{content:"";position:absolute;left:46px;top:16px;width:262px;height:60px;background:url(../../shared/ui/skins/default/dlc26_wrath_of_khorne/wrath_khorne_objective_bg.webp) right center/100% 100%;filter:brightness(.35);opacity:.8}
+#req{position:relative}
+#req::before{content:"";position:absolute;left:170px;top:-6px;width:420px;height:42px;background:url(../../shared/comp/ma_text_bg.webp) center/100% 100%;filter:brightness(.25);opacity:.95}
+#req.w::before{left:90px;width:580px}
+.rq{position:relative}
+.rq img[src^="own"]{width:26px;height:26px;object-fit:contain}
+/* 目的地：神舆正停在这座社前 */
+.hk.to .fr{filter:brightness(1.32) saturate(1.15)}

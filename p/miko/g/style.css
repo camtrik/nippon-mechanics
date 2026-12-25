@@ -1,0 +1,97 @@
+:root{--title:#f2e8d2;--text:#ddd3bc;--muted:#a39b88;--green:#a8e66a;--yellow:#e8c46a;--red:#e8534a;--lock:#8a8f93;--head:"Noto Serif SC","STZhongsong","SimSun",serif;--u:url()}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+body{position:relative;font-family:"Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--text);user-select:none}
+img{display:block;-webkit-user-drag:none}
+#bgmap{position:absolute;inset:0;background:url(../../shared/campaign_hud.webp) center/cover;filter:brightness(.42)}
+#win{position:absolute;left:26px;top:22px;width:1868px;height:976px;overflow:hidden;background:#0a0a09}
+#frame{position:absolute;left:26px;top:22px;width:1868px;height:976px;pointer-events:none;border:14px solid transparent;border-image:url(../../shared/ui/skins/default/panel_back_border.webp) 14/14px stretch}
+#plate{position:absolute;left:560px;top:0;width:800px;pointer-events:none}
+#title{position:absolute;left:760px;top:50px;width:400px;text-align:center;font:600 27px/40px var(--head);color:var(--title);letter-spacing:4px;text-shadow:0 1px 3px #000}
+#back-corner{position:absolute;left:26px;top:958px;width:72px;height:40px;background:url(../../shared/ui/skins/default/button_back_frame_corner.webp)}
+#back{position:absolute;left:32px;top:934px;width:56px;height:56px;background:url(../../shared/ui/skins/default/icon_home.webp) center/100%,url(../../shared/ui/skins/default/button_round_medium_active.webp) center/100%}
+#back:hover{background-image:url(../../shared/ui/skins/default/icon_home.webp),url(../../shared/ui/skins/default/button_round_medium_hover.webp)}
+#help{position:absolute;left:1844px;top:36px;width:38px;height:38px;background:url(../../shared/ui/skins/default/icon_question_mark.webp) center/100%,url(../../shared/ui/skins/default/button_round_small_active.webp) center/100%}
+#help:hover{background-image:url(../../shared/ui/skins/default/icon_question_mark.webp),url(../../shared/ui/skins/default/button_round_small_hover.webp)}
+
+/* 左：神的画 */
+#art{position:absolute;left:104px;top:0;width:650px;height:976px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 84%,transparent 100%)}
+#art img{position:absolute;left:0;top:0;width:651px;height:976px;object-fit:cover;transition:opacity .7s}
+#art.wild img{filter:saturate(.75) brightness(.8)}
+
+/* 左列：四位神 */
+#gods{position:absolute;left:48px;top:118px;width:112px}
+.god{position:relative;width:112px;height:178px;cursor:pointer}
+.god .pic{position:absolute;left:5px;top:6px;width:102px;height:134px;background-repeat:no-repeat}
+.god .sel{position:absolute;left:5px;top:6px;width:102px;height:134px;background:url(../../shared/ui/skins/default/dlc29_nag_mortarchs/candidate_portrait_selected.webp) center/100% 100%;opacity:0;filter:hue-rotate(-120deg) saturate(.8)}
+.god .fr{position:absolute;left:0;top:0;width:112px;height:146px;background:url(../../shared/ui/skins/default/dlc29_nag_mortarchs/portrait_frame.webp) center/100% 100%}
+.god .cap{position:absolute;left:-8px;top:145px;width:128px;text-align:center;font-size:15px;line-height:22px;color:var(--text);text-shadow:0 1px 3px #000,0 0 4px #000;white-space:nowrap}
+.god:hover .pic{filter:brightness(1.2)}
+.god.on .sel{opacity:.9}.god.s-wild .pic{filter:grayscale(.75) brightness(.65)}.god.s-curse .cap{color:var(--red)}.god.s-wild .cap{color:var(--muted)}
+
+/* 注连绳与纸垂：怨 */
+#rope{position:absolute;left:176px;top:92px;width:560px;height:150px}
+#ropeimg{position:absolute;left:0;top:0;width:560px}
+#shides .s{position:absolute;top:26px;width:34px;height:88px;transform-origin:50% 0}
+#shides .s img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;object-position:top;transition:opacity .5s}
+#ynum{position:absolute;left:50%;top:122px;transform:translateX(-50%);height:32px;padding:0 16px;font:600 17px/30px var(--head);color:var(--title);white-space:nowrap;border:solid transparent;border-width:8px 12px;border-image:url(../../shared/comp/num_holder.webp) 10 14 fill/10px 14px stretch;line-height:14px}
+#ynum b{color:var(--red)}
+
+/* 左下：说明 */
+#info{position:absolute;left:176px;top:560px;width:560px;height:430px}
+#ribbon{position:relative;height:58px;background:url(../../shared/ui/skins/default/hist_objective_frame.webp) center/100% 100%}
+#ribbon.calm{background-image:url(../../shared/ui/skins/wh3_main_theme_nagash_turquoise/hist_objective_frame.webp);filter:hue-rotate(-62deg) saturate(.62) brightness(.92)}
+#nm{position:absolute;left:176px;top:560px;width:560px;height:58px}
+#nm2{position:absolute;left:0;top:0;width:560px;text-align:center;font:600 28px/57px var(--head);color:#fff6e2;letter-spacing:4px;text-shadow:0 2px 4px #000}
+.sub{margin-top:2px;text-align:center;font-size:16px;line-height:24px;color:var(--title);text-shadow:0 1px 2px #000}
+.sub i{font-style:normal;color:var(--muted);margin:0 8px}
+.hd{position:relative;height:34px;width:250px;margin:8px 0 2px;background:url(../../shared/ui/skins/default/reward_flyer.webp) left center/250px 34px no-repeat;font:600 18px/33px var(--head);color:#fbf3df;letter-spacing:3px;padding-left:34px;text-shadow:0 1px 2px #000}
+.hd.calm{background-image:none}
+.hd.calm::before{content:"";position:absolute;inset:0;background:url(../../shared/ui/skins/wh3_main_theme_nagash_turquoise/hist_objective_frame.webp) left center/300px 34px no-repeat;filter:hue-rotate(-62deg) saturate(.62) brightness(.92)}
+.hd span{position:relative}
+.fx{display:flex;align-items:flex-start;gap:9px;margin:2px 0 0 14px;font-size:16px;line-height:25px;color:var(--green);text-shadow:0 1px 2px #000}
+.fx img{width:24px;height:24px;flex:none}
+.fx.bad{color:var(--red)}.fx.lk{color:var(--lock)}.fx.lk img{filter:grayscale(1) brightness(.75)}.fx.y{color:var(--yellow)}
+.fx .q{color:var(--yellow);margin-left:8px;white-space:nowrap}
+.fx.n{color:var(--text)}.fx .v{margin-left:8px;color:var(--yellow)}.fx .v.ok{color:var(--green)}.fx .v.no{color:var(--red)}
+#btns{position:absolute;left:0;top:374px;width:560px;height:51px;display:flex;justify-content:center;gap:16px}
+.btn{width:270px;height:46px;background:url(../../shared/ui/skins/default/button_square_medium_text_active.webp) center/100% 100%;text-align:center;font:18px/45px "Microsoft YaHei";color:#f6ead2;text-shadow:0 1px 2px #000;cursor:pointer;white-space:nowrap}
+.btn:hover{background-image:url(../../shared/ui/skins/default/button_square_medium_text_hover.webp)}
+.btn:active{background-image:url(../../shared/ui/skins/default/button_square_medium_text_pressed.webp)}
+.btn.on{background-image:url(../../shared/ui/skins/default/button_square_medium_text_selected.webp)}
+.btn.off{background-image:url(../../shared/ui/skins/default/button_square_medium_text_inactive.webp);color:#9b9384;cursor:default}
+
+/* 右：地图 */
+#maparea{position:absolute;left:744px;top:112px;width:1098px;height:732px;overflow:hidden}
+#mapimg{position:absolute;left:0;top:0;width:1098px;height:732px;filter:brightness(.9) saturate(.9)}
+#mapframe{position:absolute;left:762px;top:126px;width:1114px;height:748px;pointer-events:none;border:10px solid transparent;border-image:url(../../shared/ui/skins/default/panel_back_inner_frame.webp) 10/10px stretch}
+.trk{position:absolute;transform-origin:50% 50%;pointer-events:none}
+.city{position:absolute;width:0;height:0}
+.city .ic{position:absolute;transform:translate(-50%,-78%);cursor:pointer;transition:filter .2s}
+.city .ic:hover{filter:brightness(1.25)}
+.city .ring{position:absolute;left:-58px;top:-72px;width:116px;height:116px;background:url(../../shared/ui/skins/default/dlc27_hef_asur_domination/faction_selection_effect.webp) center/100%,url(../../shared/ui/skins/default/dlc27_hef_asur_domination/faction_selection_effect.webp) center/100%,url(../../shared/ui/skins/default/dlc27_hef_asur_domination/faction_selection_effect.webp) center/100%;filter:hue-rotate(200deg) saturate(1.6) brightness(1.7);pointer-events:none;display:none}
+.placing .city.can .ring{display:block}
+.placing .city.can.hov .ring{filter:hue-rotate(200deg) saturate(2) brightness(2.6)}
+.placing .city.no .ic,.placing .city.no .lb,.placing .city.no .fl{filter:grayscale(.7) brightness(.65)}
+.city .fl{position:absolute;width:32px;pointer-events:none}
+.city .lb{position:absolute;top:13px;left:0;transform:translateX(-50%);white-space:nowrap;font:600 15px/16px var(--head);color:#f2e8d2;text-shadow:0 1px 2px #000;border:solid transparent;border-width:5px 10px;border-image:url(../../shared/comp/num_holder.webp) 10 14 fill/9px 12px stretch;pointer-events:none}
+.city .lb i{font-style:normal;color:var(--yellow);margin-left:6px;font-size:15px}
+.city .lb.r{color:var(--lock)}
+.city .st{position:absolute;width:26px;height:26px;pointer-events:none}
+.tok{position:absolute;cursor:pointer;transition:left .7s ease-in-out,top .7s ease-in-out}
+.tok img{transform:translate(-50%,-92%);filter:drop-shadow(0 4px 3px rgba(0,0,0,.75))}
+.tok:hover img{filter:drop-shadow(0 4px 3px rgba(0,0,0,.75)) brightness(1.25)}
+.tok .yb{position:absolute;left:0;top:-10px;transform:translateX(-50%);white-space:nowrap;font:600 15px/14px var(--head);color:#fff;border:solid transparent;border-width:5px 9px;border-image:url(../../shared/ui/skins/default/number_frame_lozenge.webp) 10 14 fill/10px 13px stretch}
+.placing .tok{pointer-events:none}.placing .tok img{opacity:.3}.placing .tok .yb{opacity:.4}
+
+#log{position:absolute;left:776px;top:896px;width:1090px;height:46px;display:flex;align-items:center;gap:12px;font-size:17px;line-height:24px;color:var(--title);text-shadow:0 1px 2px #000}
+#log img{width:28px;height:28px}#log b{font-weight:600;color:var(--yellow)}#log .r{color:var(--red)}#log .g{color:var(--green)}
+#log .turn{margin-left:auto;color:var(--muted);white-space:nowrap}
+
+/* 面板外：演示钮 */
+#demo{position:absolute;left:96px;top:1014px;width:1800px;display:flex;gap:8px;align-items:center;font-size:15px;color:var(--muted)}
+#demo .btn{width:216px;height:40px;line-height:39px;font-size:16px}#demo .btn.s{width:118px}
+#demo span{white-space:nowrap;text-shadow:0 1px 2px #000;margin:0 4px}
+
+#tip{position:absolute;display:none;max-width:430px;min-width:230px;padding:4px 6px;font-size:15px;line-height:23px;color:var(--text);pointer-events:none;border:12px solid transparent;border-image:url(../../shared/ui/skins/default/tooltip_frame.webp) 14 fill/12px stretch}
+#tip h4{font:600 18px/28px var(--head);color:var(--title)}#tip .g{color:var(--green)}#tip .r{color:var(--red)}#tip .y{color:var(--yellow)}#tip .m{color:var(--muted)}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天下名物 · 魔王 F</title><meta name="description" content="把各家的镇家之宝夺进自己的名物间，摆着全派系受益，赐给将领换一支强军，值多少由他来定。"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../site.css"></head><body class="maou">
+<header class="top"><div class="in"><nav><a href="../index.html#maou">← 全部提案</a><span><a href="miko_h.html">上一版</a><a href="maou_g.html">下一版</a></span></nav>
+<h1>天下名物<small>魔王 F</small></h1><div class="lead"><p>把各家的镇家之宝夺进自己的名物间：摆着，全派系受益；赐给将领，他一支军队变强。</p>
+</div></div></header>
+<div class="play"><div class="bar"><div class="seg" role="group" aria-label="局面"><button data-h="early">开局</button><button data-h="mid" class="on">中期</button><button data-h="late">统一后</button></div>
+<p><b>先试试</b>选中断桥，点「赐予草间藤八」。</p><span class="r"><button id="full">全屏</button><a href="../p/maou/f/index.html#mid" target="_blank" rel="noopener">单独打开</a></span></div>
+<div class="stage" id="stage" style="background-image:url(../img/maou_f_mid.webp)"><iframe id="f" src="../p/maou/f/index.html#mid" title="天下名物可操作预览" allow="fullscreen"></iframe></div></div>
+<main class="in"><div class="figs"><figure><a href="../img/maou_f_1.webp"><img src="../img/maou_f_1.webp" width="1600" height="900" alt="把断桥赐给草间藤八之前" loading="lazy"></a><figcaption>把断桥赐给草间藤八之前</figcaption></figure></div>
+<div class="doc"><nav class="toc"><a href="#s0">怎么玩</a><a href="#s1">为什么是魔王</a><a href="#s2">数值</a><a href="#s3">参照了哪个原版机制</a><a href="#s4">怎么做进游戏</a><a href="#s5">不足</a><a href="#s6">还没定的</a></nav><article><section id="s0"><h2>怎么玩</h2><p>打下持有者的城，或花威势索取 → 名物入库 → 摆着还是赐出去 → 花威势定品，效果变强 → 仗打得更顺，威势更多，再去夺下一件。</p>
+</section><section id="s1"><h2>为什么是魔王</h2><ul>
+<li>信长真的做过：搜罗天下名物，用茶器代替领地赏人，家臣宁要一只茶罐不要一国。</li>
+<li>他不敬神，也不听朝廷的。东西值多少，由他一个人说了算，这就是「由人统治的天下」。</li>
+<li>十二件各有原主：将军的刀、寺里的钟、奥本氏的镜、叛臣手里的茶入。架子摆满，就是天下到手。</li>
+<li>地球仪开局就在正中，外洋三件要等统一尼朋后才能取，和「先统一，再出海」一致。</li>
+</ul>
+</section><section id="s2"><h2>数值</h2><div class="scroll"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>威势（唯一资源，上限 200）</td>
+<td>打赢一场 +6，占领定居点 +10</td>
+</tr>
+<tr>
+<td>摆着的名物</td>
+<td>大名物每回合 +1 威势，天下名物 +2</td>
+</tr>
+<tr>
+<td>受赐将领打赢</td>
+<td>按品级另加 +3 / +5 / +8 威势</td>
+</tr>
+<tr>
+<td>索取</td>
+<td>尼朋 30–45，外洋 60；军力要高于对方；3 回合送到</td>
+</tr>
+<tr>
+<td>定品</td>
+<td>名物 → 大名物 40，→ 天下名物 80</td>
+</tr>
+<tr>
+<td>名物</td>
+<td>尼朋 9 件，外洋 3 件；一名将领只受一件</td>
+</tr>
+<tr>
+<td>效果举例「断桥」</td>
+<td>摆着：领主经验 +10 / 15 / 25%。赐出：近战攻击 +3 / 5 / 8，武器威力 +5 / 8 / 12%</td>
+</tr>
+<tr>
+<td>赐出的代价</td>
+<td>名物间的效果消失，不能收回；将领战死，名物归胜者</td>
+</tr>
+</tbody>
+</table></div>
+<p>「一国」在京都的叛臣手里，不接受索取，只能打下京都。「一番筒」加强火器部队，「北颅」加强混沌部队，两边强度对等，维持费规则不变。</p>
+</section><section id="s3"><h2>参照了哪个原版机制</h2><p>塔木尔可汗的氏族长：花专属资源，把一份强化交到一支军队上。差别：强化是有原主、有地点的实物，得去夺；同一件东西要在「全派系」和「一支军队」之间二选一。</p>
+</section><section id="s4"><h2>怎么做进游戏</h2><ul>
+<li>威势：派系级 pooled resource。摆着的效果：每件三档派系 effect bundle。赐出的效果：挂在将领军队上的 effect bundle，跟着将领走。</li>
+<li>取得：监听定居点占领和派系灭亡。索取：同步事件扣威势，3 回合后入库。</li>
+<li>界面：自制 TWUI 面板，器物是十二张贴图，按状态显隐。</li>
+<li>没把握：将领被俘、换军、战死时名物归谁，要自己写脚本接；AI 魔王要另写一套简单的自动取舍；「军力高于对方」用什么数取，要实测。</li>
+</ul>
+</section><section id="s5"><h2>不足</h2><ul>
+<li>定品之后只有数值和品级珠变，器物外观不变。</li>
+<li>统一尼朋后只多了外洋三件，房间本身没有变化。</li>
+<li>地球仪画的是现实地图，进游戏要换成战锤世界。</li>
+<li>将领名字、器物名字、外洋持有者都是暂拟。</li>
+<li>预览里将领战死没有做演示，只写在提示框里。</li>
+</ul>
+</section><section id="s6"><h2>还没定的</h2><ol>
+<li>赐出后不能收回，会不会太硬？可改成花 20 威势收回。</li>
+<li>将领战死名物被敌人夺走，要不要保留？</li>
+<li>外洋三件的持有者（玉海、帝国、高等精灵）是否合适。</li>
+</ol>
+</section></article></div>
+<nav class="more"><a href="miko_h.html"><small>上一版 · 御子 H</small>御驾疑踪</a><a href="maou_g.html"><small>下一版 · 魔王 G</small>天下棋局</a></nav></main>
+<script>{const f=document.getElementById('f'),b=[...document.querySelectorAll('[data-h]')];
+b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.classList.toggle('on',y===x));f.contentWindow.location.replace(f.src.split('#')[0]+'?'+Date.now()+'#'+x.dataset.h)});
+const s=document.getElementById('stage'),u=document.getElementById('full');if(s.requestFullscreen)u.onclick=()=>s.requestFullscreen();else u.hidden=true}</script>
+<footer><p>尼朋种族 Mod 的机制提案，只用来讨论。数值都没平衡过，也没有进游戏验证。</p><p>界面用《全面战争：战锤3》原版贴图和生成图拼成，原版素材归 Creative Assembly 与 Games Workshop 所有。</p></footer>
+</body></html>

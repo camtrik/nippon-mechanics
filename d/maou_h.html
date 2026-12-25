@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天下名物 · 魔王 H</title><meta name="description" content="夺来诸家名物，留在架上利全派系，或赐给将领换他带兵回来"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../site.css"></head><body class="maou">
+<header class="top"><div class="in"><nav><a href="../index.html#maou">← 全部提案</a><span><a href="maou_g.html">上一版</a><a href="maou_a.html">下一版</a></span></nav>
+<h1>天下名物<small>魔王 H</small></h1><div class="lead"><p>夺来诸家的名物：留在架上，全派系受益；赐给将领，换他带兵回来，效果更强但收不回。</p>
+</div></div></header>
+<div class="play"><div class="bar"><div class="seg" role="group" aria-label="局面"><button data-h="early">开局</button><button data-h="mid" class="on">中期</button><button data-h="late">统一后</button></div>
+<p><b>先试试</b>点「赐予将领」，或把茶釜直接拖到将领身上。</p><span class="r"><button id="full">全屏</button><a href="../p/maou/h/index.html#mid" target="_blank" rel="noopener">单独打开</a></span></div>
+<div class="stage" id="stage" style="background-image:url(../img/maou_h_mid.webp)"><iframe id="f" src="../p/maou/h/index.html#mid" title="天下名物可操作预览" allow="fullscreen"></iframe></div></div>
+<main class="in"><div class="figs"><figure><a href="../img/maou_h_1.webp"><img src="../img/maou_h_1.webp" width="1600" height="900" alt="挑一名将领赐下茶釜" loading="lazy"></a><figcaption>挑一名将领赐下茶釜</figcaption></figure></div>
+<div class="doc"><nav class="toc"><a href="#s0">怎么玩</a><a href="#s1">前中后期</a><a href="#s2">为什么是魔王</a><a href="#s3">数值</a><a href="#s4">参照了哪个原版机制</a><a href="#s5">怎么做进游戏</a><a href="#s6">不足</a><a href="#s7">还没定的</a></nav><article><section id="s0"><h2>怎么玩</h2><p>打仗攒武威 → 花武威遣使索取，或直接攻占持有者居城 → 名物上架（派系效果 + 每回合武威）→ 要么留着，要么赐给将领（下架，效果只归他的军队，未归的旧部因此招募为领主）。</p>
+</section><section id="s1"><h2>前中后期</h2><p>开局用断棚换第一名将领，还是留着攒武威；中期拿京都、凑档位；统一后武威花在外海。火器和混沌都有对应名物和将领，不分路线，不改维持费。</p>
+</section><section id="s2"><h2>为什么是魔王</h2><p>信长搜罗天下茶器，再拿茶器当恩赏，部下宁要一件茶器不要一国。京都兵变后藏品散落各家，收回藏品就是收回天下。神宫古镜、神乐铃在他架上只是摆设。统一后开「外海」页，下一件是玉海的玉璧。全程不涉及放火，画面里没有他本人。</p>
+</section><section id="s3"><h2>数值</h2><div class="scroll"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>提案值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>武威来源</td>
+<td>每回合 +5；陈列中的尼朋名物每件 +3，外海每件 +6；胜仗 +15；攻占定居点 +20</td>
+</tr>
+<tr>
+<td>索取</td>
+<td>尼朋 60–200，3 回合送达，关系 -25；外海 380–500，6 回合送达，关系 -40。交战中不能索取</td>
+</tr>
+<tr>
+<td>伏蛛釜</td>
+<td>在叛臣手里，只能攻占京都</td>
+</tr>
+<tr>
+<td>名物</td>
+<td>尼朋 9 件（开局自带断棚），外海 6 件；每件一套陈列效果、一套赐予效果</td>
+</tr>
+<tr>
+<td>收藏四档</td>
+<td>0 / 4 / 8 件：每名将领可受赐 1 / 2 / 3 件；12 件：全军领导力 +8、领主招募等级 +3。赐出仍计数</td>
+</tr>
+<tr>
+<td>将领</td>
+<td>5 名，各一条特性、一件心仪之物（给对了领主等级 +5）。久世宗玄在任时索取 -15%</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="s4"><h2>参照了哪个原版机制</h2><p>纳迦什「死亡统帅」（花资源收将领）加古墓王「纳迦什之书」（宝物在别人手里，夺来生效）。差别是每件都要在「留」和「赐」之间选一次。</p>
+</section><section id="s5"><h2>怎么做进游戏</h2><p>武威用 pooled resource；陈列用派系 effect bundle；赐予用角色或军队 effect bundle（也可做成随从物品）；旧部用 Lua 生成领主；面板自制 twui，点击走同步事件。
+没把握：持有者被别家灭掉后名物归谁（提案：归占领其居城的一方）；将领阵亡后退回架上的时机；拖拽赐予在 twui 里未验证，点选可以替代。</p>
+</section><section id="s6"><h2>不足</h2><ul>
+<li>统一后尼朋页会空出很多格，只剩木牌。</li>
+<li>架上放暗的物件是未到手，文字上没有另外说明，靠木牌认持有者。</li>
+<li>数值没有平衡过；「使者到期必定交出」偏稳，没有拒绝事件。</li>
+<li>物件和将领是新画的，将领比原版合邦图更写实、更平滑。</li>
+</ul>
+</section><section id="s7"><h2>还没定的</h2><ol>
+<li>赐出后是否真的不能收回；</li>
+<li>五名旧部、各家居城的名字（都是我拟的）；</li>
+<li>旧部算普通领主还是传奇领主；</li>
+<li>外海六件是否都要，还是先只做玉海。</li>
+</ol>
+</section></article></div>
+<nav class="more"><a href="maou_g.html"><small>上一版 · 魔王 G</small>天下棋局</a><a href="maou_a.html"><small>下一版 · 魔王 A</small>余烬茶会</a></nav></main>
+<script>{const f=document.getElementById('f'),b=[...document.querySelectorAll('[data-h]')];
+b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.classList.toggle('on',y===x));f.contentWindow.location.replace(f.src.split('#')[0]+'?'+Date.now()+'#'+x.dataset.h)});
+const s=document.getElementById('stage'),u=document.getElementById('full');if(s.requestFullscreen)u.onclick=()=>s.requestFullscreen();else u.hidden=true}</script>
+<footer><p>尼朋种族 Mod 的机制提案，只用来讨论。数值都没平衡过，也没有进游戏验证。</p><p>界面用《全面战争：战锤3》原版贴图和生成图拼成，原版素材归 Creative Assembly 与 Games Workshop 所有。</p></footer>
+</body></html>

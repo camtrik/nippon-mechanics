@@ -1,0 +1,122 @@
+:root{--title:#f2e8d2;--text:#ddd3bc;--muted:#a39b88;--green:#a8e66a;--yellow:#e8c46a;--red:#f0604f;--lock:#8f8a82;--head:"Noto Serif SC","STZhongsong","SimSun",serif;--ui:url(../../shared/ui/skins/default/)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+body{position:relative;font-family:"Microsoft YaHei","Noto Sans SC",sans-serif;font-size:16px;color:var(--text);user-select:none}
+img{display:block}
+.g{color:var(--green)}.r{color:var(--red)}.y{color:var(--yellow)}.m{color:var(--muted)}
+/* ---------- 天守：四层上下相接，换层时整幅卷动 ---------- */
+#tower{position:absolute;left:0;top:0;width:1920px;height:4320px;transition:transform .7s ease-in-out}
+#tower.snap{transition:none}
+.floor{position:absolute;left:0;width:1920px;height:1080px;overflow:hidden}
+.floor>.bg{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.fl-title{position:absolute;left:485px;top:114px;width:840px;height:60px;text-align:center;font:600 25px/60px var(--head);color:var(--title);letter-spacing:4px;text-shadow:0 2px 4px #000,0 0 10px #000}
+.bay{position:absolute;top:196px;width:380px;height:760px}
+.bay .pl{position:absolute;left:-16px;top:4px;width:412px;height:64px;border:0 solid transparent;border-width:0 124px;border-image:url(own/plate_bay.webp) 0 285 fill/0 124px stretch}
+.bay .nm{position:absolute;left:0;top:0;width:380px;text-align:center;font:600 21px/74px var(--head);color:var(--title);letter-spacing:3px;text-shadow:0 1px 3px #000}
+.bay .ef{position:absolute;left:6px;top:88px;width:368px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:16px;line-height:24px;color:var(--green);text-shadow:0 1px 3px #000,0 0 6px #000}
+.bay .ef img{width:24px;height:24px}
+.bay .ef.zero{color:var(--lock)}.bay .ef.zero img{filter:grayscale(1) brightness(.7)}
+.bay .rope{position:absolute;left:10px;top:128px;width:360px;height:20px;background:url(own/rope.webp) center/100% 100%}
+.bay .pg{position:absolute;left:155px;top:118px;width:70px;height:38px;background:url(../../shared/ui/skins/default/dlc23_tower_of_zharr/district_progression_frame.webp) center/100% 100%;text-align:center;font:16px/37px "Microsoft YaHei";color:var(--title)}
+/* ---------- 席位 ---------- */
+.seat{position:absolute;width:162px;height:193px;cursor:pointer}
+.seat .slot{position:absolute;left:0;top:0;width:162px;height:193px;background:url(own/seat_empty.webp) center/contain no-repeat}
+.seat .hl{position:absolute;left:0;top:0;width:162px;height:193px;display:none}
+.seat:hover .hl{display:block;background:url(../../shared/ui/skins/default/dlc23_tower_of_zharr/seat_hover_highlight.webp) center/100% 100%}
+.seat.on .hl{display:block;background:url(../../shared/ui/skins/default/dlc23_tower_of_zharr/seat_selected_highlight.webp) center/100% 100%}
+.seat .can{position:absolute;left:0;top:0;width:162px;height:193px;background:url(../../shared/ui/skins/default/dlc23_tower_of_zharr/seat_active_highlight.webp) center/100% 100%}
+.ban{position:absolute;background:center/100% 100% no-repeat;filter:drop-shadow(0 8px 8px #000)}
+.ban .cr{position:absolute;background:center/contain no-repeat}
+.seat .tag{position:absolute;left:92px;top:146px;height:29px;min-width:66px}
+.num{display:inline-flex;align-items:center;gap:5px;height:29px;padding:0 0 3px;border:0 solid transparent;border-width:0 10px;border-image:url(../../shared/comp/num_holder.webp) 0 12 fill/0 12px stretch;font:15px/1 "Microsoft YaHei";color:var(--title);white-space:nowrap}
+.num img{width:21px;height:21px}
+.num.bad{color:var(--red)}
+.seat .sus{position:absolute;left:104px;top:4px;width:36px;height:36px;background:url(../../shared/ui/skins/default/icon_alert_message.webp) center/contain no-repeat;filter:drop-shadow(0 2px 3px #000)}
+.floor.shut .seat{cursor:default}
+.floor.shut .seat .slot{filter:brightness(.55)}
+/* 未开之层的条件，写在梁上（扎尔之塔的位置） */
+.fl-title.two{top:102px;left:466px}
+.fl-need{position:absolute;left:466px;top:155px;width:840px;display:flex;justify-content:center;gap:30px;font-size:16px;line-height:26px;text-shadow:0 1px 3px #000}
+/* 条件行、效果行 */
+.obj{display:flex;align-items:center;gap:10px;height:40px}
+.obj .slot{position:relative;flex:none;width:36px;height:36px;background:url(../../shared/ui/skins/default/dlc29_nag_mortarchs/objective_slot.webp) center/100%}
+.obj .slot img{position:absolute;left:7px;top:7px;width:22px;height:22px;object-fit:contain}
+.obj .v{margin-left:4px;color:var(--yellow)}.obj.ok .v{color:var(--green)}
+.fx{display:flex;align-items:flex-start;gap:8px;font-size:16px;line-height:24px;color:var(--green);margin-top:1px}
+.fx img{width:23px;height:23px;flex:none}
+.fx.bad{color:var(--red)}.fx.un{color:var(--yellow)}.fx.no{color:var(--lock)}
+/* ---------- 遮边 ---------- */
+#shade{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+/* ---------- 右栏 ---------- */
+#side{position:absolute;left:1528px;top:0;width:392px;height:1080px;border:0 solid transparent;border-width:112px 10px 46px 14px;border-image:url(own/side.webp) 82 8 36 12 fill/112px 10px 46px 14px stretch}
+#side .in{position:absolute;left:18px;top:-112px;width:344px}
+#side .hd{height:112px;padding-top:12px;text-align:center}
+#side .hd b{display:block;font:600 25px/36px var(--head);color:var(--title);letter-spacing:3px;text-shadow:0 1px 3px #000}
+#side .hd span{font-size:15px;line-height:24px;color:var(--muted)}
+.strip{position:relative;height:34px;margin:12px 0 5px -6px;border:0 solid transparent;border-width:0 70px 0 38px;border-image:url(own/strip.webp) 0 190 0 95 fill/0 70px 0 38px stretch;font:600 18px/33px var(--head);letter-spacing:3px;color:#fbf0dc;text-shadow:0 1px 2px #000}
+.cards{display:flex;justify-content:center;align-items:center;gap:14px;margin:6px 0 6px}
+.card{position:relative;width:120px;height:260px;background:center/100% 100%}
+.card .cap{position:absolute;left:15px;bottom:4px;width:90px;height:38px;background:url(../../shared/ui/skins/default/cp1_cth_shang_yang/unit_capacity_holder.webp) center/100% 100%;text-align:center;font:600 16px/38px "Microsoft YaHei";color:var(--green);text-shadow:0 1px 2px #000}
+.card.old{filter:grayscale(.75) brightness(.62)}
+.arrow{width:34px;height:42px;background:url(../../shared/ui/skins/default/dlc23_tower_of_zharr/effect_entry_arrow.webp) center/contain no-repeat}
+.btn{position:relative;width:339px;height:51px;margin:8px auto 0;background:url(../../shared/ui/skins/default/button_square_large_text_active.webp);text-align:center;font:19px/50px "Microsoft YaHei";letter-spacing:2px;color:#f6ead2;text-shadow:0 1px 2px #000;cursor:pointer}
+.btn:hover{background-image:url(../../shared/ui/skins/default/button_square_large_text_hover.webp)}
+.btn:active{background-image:url(../../shared/ui/skins/default/button_square_large_text_pressed.webp)}
+.btn.off{background-image:url(../../shared/ui/skins/default/button_square_large_text_inactive.webp);color:#9b9384;cursor:default}
+.btn .num{position:absolute;right:4px;top:11px;letter-spacing:0}
+.lore{margin-top:10px;font:italic 15px/24px var(--head);color:var(--muted);text-align:center}
+/* ---------- 左侧小天守 ---------- */
+#nav .n{position:absolute;cursor:pointer;border:0 solid transparent;filter:brightness(.62)}
+#nav .n.open{filter:brightness(.95)}
+#nav .n.on{filter:brightness(1.55)}
+#nav .n:hover{filter:brightness(1.3)}
+#nav .lb{position:absolute;text-align:center;font:600 15px/18px var(--head);color:var(--title);text-shadow:0 1px 2px #000,0 0 4px #000;pointer-events:none}
+#nav i{position:absolute;width:24px;height:24px;background:center/contain no-repeat;pointer-events:none}
+/* ---------- 顶栏 ---------- */
+#top-left{position:absolute;left:18px;top:16px;display:flex;gap:8px}
+#top-left .num{height:34px;padding:0 0 4px;font-size:16px}
+#top-left .num img{width:25px;height:25px}
+#plate{position:absolute;left:570px;top:2px;width:780px;height:98px;background:url(own/plate_title.webp) center/100% 100%}
+#title{position:absolute;left:760px;top:50px;width:400px;text-align:center;font:600 26px/44px var(--head);color:var(--title);letter-spacing:6px;text-shadow:0 1px 3px #000}
+#back-corner{position:absolute;left:0;top:1040px;width:72px;height:40px;background:url(../../shared/ui/skins/default/button_back_frame_corner.webp)}
+#back{position:absolute;left:6px;top:1016px;width:56px;height:56px;background:url(../../shared/ui/skins/default/icon_home.webp) center/100%,url(../../shared/ui/skins/default/button_round_medium_active.webp) center/100%;cursor:pointer}
+#help{position:absolute;left:1874px;top:10px;width:38px;height:38px;background:url(../../shared/ui/skins/default/icon_question_mark.webp) center/100%,url(../../shared/ui/skins/default/button_round_small_active.webp) center/100%}
+/* ---------- 火绳 ---------- */
+#fuse{position:absolute;left:300px;top:962px;width:1210px;height:112px}
+#fuse .lab{position:absolute;top:4px;height:30px;display:flex;align-items:center;gap:8px;font-size:17px;color:var(--title);text-shadow:0 1px 3px #000,0 0 8px #000}
+#fuse .lab b{font:600 20px/30px var(--head);letter-spacing:3px}
+#fuse .lab img{width:26px;height:26px}
+#fuse .tray{position:absolute;left:0;top:38px;width:1130px;height:64px;background:url(own/fuse_tray.webp) center/100% 100%}
+#fuse .fresh,#fuse .ash{position:absolute;left:40px;top:55px;width:1050px;height:30px}
+#fuse .fresh{background:url(own/fuse_fresh.webp) left center/1050px 100%}
+#fuse .ash{background:url(own/fuse_burnt.webp) left center/1050px 100% no-repeat}
+#fuse .coal{position:absolute;top:42px;width:104px;height:55px;background:url(own/fuse_coal.webp) center/contain no-repeat}
+#fuse .gun{position:absolute;left:1052px;top:6px;width:156px;height:98px;background:url(own/fuse_lock.webp) center/contain no-repeat;filter:drop-shadow(0 4px 5px #000)}
+/* ---------- 演示钮 ---------- */
+#demo{position:absolute;left:76px;top:984px;width:220px;font-size:15px;line-height:23px;text-shadow:0 1px 2px #000,0 0 5px #000}
+#demo span,#demo a{display:block}
+#demo a{color:var(--yellow);cursor:pointer}#demo a:hover{color:#fff}
+/* ---------- 顶层 ---------- */
+#maou{position:absolute;left:291px;top:196px;width:560px;height:742px;background:url(own/maou.webp) -50px -34px/610px auto no-repeat;-webkit-mask-image:linear-gradient(90deg,#000 74%,transparent 99%),linear-gradient(180deg,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,#000 74%,transparent 99%),linear-gradient(180deg,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.ribbon{position:absolute;left:290px;top:770px;width:470px;height:52px;border:0 solid transparent;border-width:0 105px 0 57px;border-image:url(own/strip.webp) 0 190 0 95 fill/0 105px 0 57px stretch;text-align:center;font:600 27px/50px var(--head);letter-spacing:8px;color:#fff3dc;text-shadow:0 2px 4px #000}
+.lordfx{position:absolute;left:350px;top:832px;width:420px;text-shadow:0 1px 3px #000}
+.sea{position:absolute;left:860px;top:214px;width:640px;text-align:center}
+/* ---------- 事件框 ---------- */
+#event{position:absolute;inset:0;display:none}
+#event.on{display:block}
+body.modal>#tower,body.modal>#side,body.modal>#nav,body.modal>#top-left,body.modal>#plate,body.modal>#title,body.modal>#fuse,body.modal>#demo,body.modal>#back,body.modal>#back-corner,body.modal>#help{filter:brightness(.36) saturate(.7)}
+#event .box{position:absolute;left:510px;top:150px;width:900px;height:760px;background:#0b0908 url(own/side.webp) center/1400px 2700px}
+#event .fr{position:absolute;inset:0;border:14px solid transparent;border-image:url(../../shared/ui/skins/default/panel_back_border.webp) 14/14px stretch;pointer-events:none}
+#event .pl{position:absolute;left:60px;top:-62px;width:780px;height:98px;background:url(own/plate_title.webp) center/100% 100%}
+#event .tt{position:absolute;left:200px;top:-14px;width:500px;text-align:center;font:600 24px/44px var(--head);letter-spacing:4px;color:var(--title);text-shadow:0 1px 3px #000}
+#event .pic{position:absolute;left:14px;top:14px;width:872px;height:490px;background:center/cover;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+#event .pic.wide{background-size:1130px auto;background-position:-100px -50px}
+#event .box>.tx{position:absolute;left:90px;top:500px;width:720px;text-align:center;font:17px/27px var(--head);color:var(--text)}
+#event .fxs{position:absolute;left:0;width:900px;top:560px;display:flex;flex-direction:column;align-items:center;gap:4px}
+#event .btn{position:absolute;left:280px;top:684px;margin:0}
+/* ---------- 提示框 ---------- */
+#tip{position:absolute;display:none;max-width:400px;padding:6px 8px;border:14px solid transparent;border-image:url(../../shared/ui/skins/default/tooltip_frame.webp) 14 fill/14px stretch;font-size:16px;line-height:24px;pointer-events:none}
+#tip b{display:block;font:600 18px/28px var(--head);color:var(--title);letter-spacing:1px}
+.roster{display:grid;grid-template-columns:repeat(5,66px);gap:6px 2px;margin:6px 0 0 2px}
+.roster a{width:66px;height:76px;cursor:pointer;background-repeat:no-repeat;background-position:18px 18px,center;background-size:30px,66px auto}
+.roster a:hover{filter:brightness(1.6)}

@@ -1,0 +1,99 @@
+:root{--title:#f2e8d2;--text:#ddd3bc;--muted:#a39b88;--green:#a8e66a;--yellow:#e8c46a;--red:#f0625a;--lock:#8a8f93;--head:"Noto Serif SC","STZhongsong","SimSun",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+body{position:relative;font-family:"Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--text);user-select:none}
+img{display:block}
+.g{color:var(--green)}.r{color:var(--red)}.y{color:var(--yellow)}.m{color:var(--muted)}.l{color:var(--lock)}
+
+#map{position:absolute;inset:0;background:url(../../shared/campaign_hud.webp) center/cover;filter:brightness(.45)}
+#win{position:absolute;left:26px;top:22px;width:1868px;height:958px;overflow:hidden;background:#0a0a0c}
+#scene{position:absolute;inset:0;background:url(own/bg.webp) 0 -90px/1868px auto no-repeat}
+#board{position:absolute;left:0;top:640px;width:1868px;height:318px;background:url(../../shared/ui/skins/default/panel_back_tile.webp) center/100% 100%;opacity:.55;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%);mask-image:linear-gradient(180deg,transparent,#000 22%)}
+#frame{position:absolute;left:26px;top:22px;width:1868px;height:958px;pointer-events:none;border:14px solid transparent;border-image:url(../../shared/ui/skins/default/panel_back_border.webp) 14/14px stretch}
+#plate{position:absolute;left:560px;top:9px;width:800px;height:62px;background:url(own/plate.webp) center/contain no-repeat}
+#title{position:absolute;left:760px;top:21px;width:400px;text-align:center;font:600 26px/40px var(--head);color:var(--title);letter-spacing:6px;text-indent:6px;text-shadow:0 1px 3px #000}
+#back-corner{position:absolute;left:26px;top:940px;width:72px;height:40px;background:url(../../shared/ui/skins/default/button_back_frame_corner.webp)}
+#back{position:absolute;left:32px;top:916px;width:56px;height:56px;background:url(../../shared/ui/skins/default/icon_home.webp) center/100%,url(../../shared/ui/skins/default/button_round_medium_active.webp) center/100%}
+#help{position:absolute;left:1844px;top:36px;width:38px;height:38px;background:url(../../shared/ui/skins/default/icon_question_mark.webp) center/100%,url(../../shared/ui/skins/default/button_round_small_active.webp) center/100%}
+
+#res{position:absolute;left:56px;top:44px;display:flex;gap:14px}
+.res{height:38px;display:flex;align-items:center;gap:8px;padding:0 18px 3px 12px;font-size:17px;color:var(--title);border:9px solid transparent;border-image:url(../../shared/comp/num_holder.webp) 9 fill/9px stretch;padding:0 6px 1px 2px;white-space:nowrap}
+.res img{width:24px;height:24px}
+
+/* 隐伏条 */
+#gauge{position:absolute;left:470px;top:80px;width:980px;height:120px}
+#gauge .hd{position:absolute;left:0;top:0;width:980px;text-align:center;font:600 21px/30px var(--head);color:var(--title);letter-spacing:1px;text-shadow:0 1px 3px #000}
+#gauge .bar{position:absolute;left:0;top:28px;width:980px;height:62px;background:url(own/gauge.webp) center/100% 100% no-repeat}
+#gauge .cell{position:absolute;height:28px;background:url(../../shared/ui/skins/default/dlc27_hef_intrigue_court/dlc27_intrigue_court_progress_negative.webp) center/auto 100%;opacity:0;transition:opacity .45s}
+#gauge .cell.on{opacity:1}
+#gauge .sep{position:absolute;width:12px;height:36px;background:url(../../shared/ui/skins/default/grudge_bar_separator.webp) center/100% 100%}
+#gauge .tier{position:absolute;top:86px;width:200px;text-align:center;font-size:16px;line-height:22px;color:var(--lock);text-shadow:0 1px 2px #000,0 0 5px #000}
+#gauge .tier.on{color:var(--yellow)}
+
+/* 头盔 */
+.stand{position:absolute;top:0;width:296px;height:720px;cursor:pointer}
+.stand .fig{position:absolute;left:36px;top:282px;width:224px;height:314px;transition:filter .5s}
+.stand .fig img{position:absolute;left:0;bottom:0;width:224px;height:auto;transition:opacity .6s}
+.stand .hidden{opacity:0}
+.stand:not(.sel) .fig{filter:brightness(.62)}
+.stand:not(.sel):hover .fig{filter:brightness(.85)}
+.stand.lockd .fig{filter:brightness(.38)}
+.stand .tag{position:absolute;left:18px;top:594px;width:260px;height:94px;background:url(own/tag.webp) center/100% 100%;text-align:center;padding-top:27px}
+.stand.sel .tag{background-image:url(own/tag_sel.webp)}
+.stand .nm{font:600 18px/26px var(--head);color:var(--title);text-shadow:0 1px 2px #000;white-space:nowrap}
+.stand .sb{display:flex;justify-content:center;align-items:center;gap:5px;font-size:15px;line-height:24px;white-space:nowrap}
+.stand .sb img{width:20px;height:20px}
+.stand:not(.sel) .nm{color:#c9bfa8}
+.foe{position:absolute;left:53px;top:548px;width:190px;height:44px;background:url(../../shared/ui/skins/default/dlc27_hef_intrigue_court/wh3_dlc27_intrigue_court_foreigners_bg.webp) center/100% 100%;display:flex;align-items:center;justify-content:center;gap:6px;padding-bottom:9px;font-size:16px;color:#ffe9d6;text-shadow:0 1px 2px #000}
+.foe img{width:24px;height:25px}
+#crow{position:absolute;left:0;top:0;width:120px;height:auto;cursor:pointer;transition:left .8s ease-in-out,top .8s ease-in-out,opacity .4s}
+
+/* 下半 */
+.sec{position:absolute;top:698px}
+#d-army{left:112px;width:500px}
+#d-ret{left:664px;width:616px}
+#d-act{left:1318px;width:530px}
+.h{position:relative;height:36px;margin-bottom:6px;background:url(../../shared/ui/skins/default/hist_objective_frame.webp) left center/330px 100% no-repeat;font:600 19px/34px var(--head);color:#fff2dc;letter-spacing:2px;padding-left:34px;text-shadow:0 1px 3px #000}
+.h em{font:16px/34px "Microsoft YaHei";letter-spacing:0;color:var(--text);position:absolute;left:342px;top:0;font-style:normal;white-space:nowrap}
+.obj{display:flex;align-items:center;gap:10px;min-height:36px;font-size:16px;line-height:22px;color:var(--title)}
+.obj .slot{flex:none;width:34px;height:34px;background:url(../../shared/ui/skins/default/dlc29_nag_mortarchs/objective_slot.webp) center/100%;display:grid;place-items:center}
+.obj .slot img{width:21px;height:21px;object-fit:contain}
+.obj .v{margin-left:8px;white-space:nowrap}
+.fx{display:flex;align-items:center;gap:10px;min-height:28px;font-size:16px;line-height:22px;color:var(--green)}
+.fx img{width:22px;height:22px;flex:none}
+.fx.bad{color:var(--red)}.fx.off{color:var(--lock)}.fx.off img{filter:grayscale(1) brightness(.7)}
+.btn{position:relative;width:310px;height:46px;background:url(../../shared/ui/skins/default/button_square_medium_text_active.webp);text-align:center;font:19px/44px "Microsoft YaHei";color:#f6ead2;text-shadow:0 1px 2px #000;cursor:pointer}
+.btn:hover{background-image:url(../../shared/ui/skins/default/button_square_medium_text_hover.webp)}
+.btn:active{background-image:url(../../shared/ui/skins/default/button_square_medium_text_pressed.webp)}
+.btn.off,.btn.off:hover,.btn.off:active{background-image:url(../../shared/ui/skins/default/button_square_medium_text_inactive.webp);color:#9b9384;cursor:default}
+.btn.big{width:339px;height:51px;background-image:url(../../shared/ui/skins/default/button_square_large_text_active.webp);line-height:49px;font-size:21px;letter-spacing:4px}
+.btn.big:hover{background-image:url(../../shared/ui/skins/default/button_square_large_text_hover.webp)}
+.btn.big:active{background-image:url(../../shared/ui/skins/default/button_square_large_text_pressed.webp)}
+.btn.big.off,.btn.big.off:hover{background-image:url(../../shared/ui/skins/default/button_square_large_text_inactive.webp)}
+.cost{position:absolute;right:-34px;top:9px;height:30px;display:flex;align-items:center;gap:3px;font-size:16px;letter-spacing:0;line-height:1;color:var(--title);border:9px solid transparent;border-image:url(../../shared/comp/num_holder.webp) 9 fill/9px stretch;padding:0 1px}
+.cost img{width:20px;height:20px}
+
+.cards{display:flex;gap:9px}
+.card{position:relative;width:90px;cursor:pointer}
+.card .pic{width:90px;height:195px}
+.card .pic img{width:90px;height:195px;transition:filter .5s}
+.card.off{cursor:default}
+.card.off .pic img{filter:grayscale(1) brightness(.35)}
+.card .lk{position:absolute;left:35px;top:82px;width:20px;height:26px}
+.card .cap{text-align:center;font-size:15px;line-height:20px;color:var(--text);white-space:nowrap}
+.card.off .cap{color:var(--lock)}
+.card:not(.off):hover .pic img{filter:brightness(1.18)}
+
+/* 原版 tooltip */
+#tip,#picker{position:absolute;display:none;z-index:50;border:8px solid transparent;border-image:url(../../shared/ui/skins/default/tooltip_frame.webp) 8 fill/8px stretch;font-size:16px;line-height:24px;color:var(--text)}
+#tip{width:360px;padding:6px 10px 8px;pointer-events:none}
+#tip b{display:block;font:600 18px/28px var(--head);color:var(--title);margin-bottom:2px}
+#tip .fx{min-height:25px}
+#picker{padding:8px 12px 8px}
+#picker .ph{font:600 18px/30px var(--head);color:var(--title);margin-bottom:4px}
+
+/* 面板外：演示 */
+#demo{position:absolute;left:26px;top:1004px;width:1868px;display:flex;align-items:center;justify-content:center;gap:12px}
+#demo span{font-size:16px;color:var(--muted);margin-right:6px;text-shadow:0 1px 2px #000}
+#demo .btn{width:236px;background-size:100% 100%;font-size:17px}
+.h em.y{color:var(--yellow)}

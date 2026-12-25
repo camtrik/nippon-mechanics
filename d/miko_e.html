@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>迁宫 · 御子 E</title><meta name="description" content="御子奉镜回京，一站一站搬家：两座社随驾，其余留祀，成为当地永久的元宫"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../site.css"></head><body class="miko">
+<header class="top"><div class="in"><nav><a href="../index.html#miko">← 全部提案</a><span><a href="miko_d.html">上一版</a><a href="nippon_a.html">下一版</a></span></nav>
+<h1>迁宫<small>御子 E</small></h1><div class="lead"><p>御子带着神镜一站一站搬回京都。每次搬家只能带走两座社，留下的成为当地永久的元宫。</p>
+</div></div></header>
+<div class="play"><div class="bar"><div class="seg" role="group" aria-label="局面"><button data-h="early">开局</button><button data-h="mid" class="on">中期</button><button data-h="late">统一后</button></div>
+<p><b>先试试</b>点「择定随驾」，选哪两座社带走。</p><span class="r"><button id="full">全屏</button><a href="../p/miko/e/index.html#mid" target="_blank" rel="noopener">单独打开</a></span></div>
+<div class="stage" id="stage" style="background-image:url(../img/miko_e_mid.webp)"><iframe id="f" src="../p/miko/e/index.html#mid" title="迁宫可操作预览" allow="fullscreen"></iframe></div></div>
+<main class="in"><div class="figs"><figure><a href="../img/miko_e_1.webp"><img src="../img/miko_e_1.webp" width="1600" height="900" alt="选两座社随驾，其余留祀" loading="lazy"></a><figcaption>选两座社随驾，其余留祀</figcaption></figure></div>
+<div class="doc"><nav class="toc"><a href="#s0">怎么玩</a><a href="#s1">为什么是御子</a><a href="#s2">数值</a><a href="#s3">参照了哪个原版机制</a><a href="#s4">怎么做进游戏</a><a href="#s5">不足和待定</a></nav><article><section id="s0"><h2>怎么玩</h2><ul>
+<li><strong>得到</strong>：御木（唯一资源）。来自行宫每回合产出、元宫、御子打胜仗、占领有神社的定居点。</li>
+<li><strong>决定</strong>：花御木启用五座摄社并升阶（I 到 III），给全派系加成和神使、妖怪的招募容量。条件满足后迁宫，两座<strong>随驾</strong>，保留阶数；其余<strong>留祀</strong>。</li>
+<li><strong>后果</strong>：留祀的社按当时阶数成为该省永久加成，行宫这边归零，要重新启用。离京都越近，御木和领导力越高。</li>
+<li><strong>为什么难选</strong>：社在身边时管全派系，留下后只管一省，两种效果不同。早走，元宫阶数低；晚走，满 20 回合神木朽坏，摄社效果减半。</li>
+<li><strong>终局</strong>：还京后改为式年迁宫，每 20 回合一次。两座留在京都，其余到自选省份立分社，外海领地也行。永远有新省可选，每次也都要重建。</li>
+</ul>
+</section><section id="s1"><h2>为什么是御子</h2><ul>
+<li>她带神器出逃，镜在哪里，朝廷就在哪里。目标是回京都，路线就是进度条。</li>
+<li>原型：倭姬命奉镜辗转各地，停过的地方叫「元伊势」。伊势神宫每二十年重建一次，拆下的旧木分给别的神社。</li>
+<li>「受祀则神，遭嫌则妖」：鬼镇堂在身边时扣全派系治安，留祀一省后反而加治安。</li>
+<li>魔王烧寺社，她一路立神社。</li>
+</ul>
+</section><section id="s2"><h2>数值</h2><div class="scroll"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>行宫产出</td>
+<td>隐里 6，神乌岭 8，镜湖 10，望京台 12，京都 14；每座元宫或分社 +2</td>
+</tr>
+<tr>
+<td>其他来源</td>
+<td>胜仗 +10 至 +25，占领有神社的定居点 +20</td>
+</tr>
+<tr>
+<td>摄社花费</td>
+<td>I 40，II 70，III 110；另有条件（胜场、神社数、定居点数、御子等级、元宫数），条件累计，搬家不清零</td>
+</tr>
+<tr>
+<td>迁宫花费</td>
+<td>60 / 80 / 100 / 120，式年 150</td>
+</tr>
+<tr>
+<td>迁宫条件</td>
+<td>占领下一站，停驻满 5 回合，已启 3 社。式年：停驻满 20 回合，已启 3 社</td>
+</tr>
+<tr>
+<td>随驾</td>
+<td>2 座</td>
+</tr>
+<tr>
+<td>每站奖励</td>
+<td>补员 +5%，尼朋外交 +15，京都守军领导力 -8，全派系治安 +3</td>
+</tr>
+</tbody>
+</table></div>
+<p>行宫失陷：神镜退回上一座元宫，在场摄社各降一阶。元宫所在省丢了，加成停止，夺回恢复。预览没做这两条。</p>
+</section><section id="s3"><h2>参照了哪个原版机制</h2><p>蓝本是<strong>尤里克大神殿</strong>（米登领），按它的界面坐标等比放大搭的。</p>
+<ul>
+<li><strong>照了</strong>：整幅神殿背景；右侧弧边布幅；沿弧线排的六个圆章（半径、间距同原版）；名称、引文、阶数、现行与下一阶效果、条件框、按钮的上下顺序；左下进度条；左上「全部效果」侧栏；右上资源。</li>
+<li><strong>改了内核</strong>：原版神殿不动，圣所只升不降，终点是全满。这里会搬家，搬家要拆，没有全满。</li>
+<li><strong>改了操作</strong>：圣所之一换成正殿，点它筹备迁宫。筹备时圆章离开弧线，左边留祀，右边随驾。进度条从圣火等级换成五站路程。背景每站换一幅，未启用的社在画里熄灯，点画里的社也能选中。</li>
+<li><strong>改了美术</strong>：背景、圆章、图标、牌匾、进度条框、狛犬兵牌、事件插画重画；布幅、绸带、小标题由原版贴图调成松绿和淡金。按钮、外框、对勾、tooltip 用原版件。</li>
+</ul>
+</section><section id="s4"><h2>怎么做进游戏</h2><ul>
+<li>御木是派系资源。摄社用原版同一套 <code>initiative_sets</code>，条件锁可照抄 <code>wh3_dlc29_ulric_decrees_req.lua</code>。</li>
+<li>迁宫是仪式加脚本：扣资源、停用留祀社的 initiative、给该省上效果包、事件弹窗。元宫是省级效果包，按社和阶数共 15 个。</li>
+<li>面板复制原版 layout 和 cco 改名。背景按共享状态换图。</li>
+<li><strong>没把握</strong>：已激活的 initiative 能否用脚本退回未激活（原版神殿不退）；圆章离开弧线需要两套位置，动画未试；选省目前是左右翻，省多了要换成地图点选。</li>
+</ul>
+</section><section id="s5"><h2>不足和待定</h2><ul>
+<li>五站地名、分社省名都是占位，要对到 IEE 尼朋岛的真实省份。</li>
+<li>五幅背景由近景、远景两张图拼合，实装前最好整幅重画一版大图。</li>
+<li>狛犬还没有兵种，兵牌是新画的。</li>
+<li>AI 御子不会用面板，需要脚本代走。</li>
+<li>待定：随驾两座是否合适；还京后每 20 回合一次是否太频；御子的长相。</li>
+</ul>
+</section></article></div>
+<nav class="more"><a href="miko_d.html"><small>上一版 · 御子 D</small>神议</a><a href="nippon_a.html"><small>下一版 · 种族 A</small>神舆出阵</a></nav></main>
+<script>{const f=document.getElementById('f'),b=[...document.querySelectorAll('[data-h]')];
+b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.classList.toggle('on',y===x));f.contentWindow.location.replace(f.src.split('#')[0]+'?'+Date.now()+'#'+x.dataset.h)});
+const s=document.getElementById('stage'),u=document.getElementById('full');if(s.requestFullscreen)u.onclick=()=>s.requestFullscreen();else u.hidden=true}</script>
+<footer><p>尼朋种族 Mod 的机制提案，只用来讨论。数值都没平衡过，也没有进游戏验证。</p><p>界面用《全面战争：战锤3》原版贴图和生成图拼成，原版素材归 Creative Assembly 与 Games Workshop 所有。</p></footer>
+</body></html>
