@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>天下布武 · 染金屏</title><link rel="stylesheet" href="masks.css"><link rel="stylesheet" href="style.css"></head>
+<body><div id="stage" class="tenka">
+ <section id="s_hud">
+  <img class="full" src="own/hud.jpg">
+  <div class="plate" data-go="tenka"></div>
+  <div class="pill" id="hudgold"></div><div id="events"></div><div id="hudturn" title=""></div>
+ </section>
+ <section id="s_panel">
+  <img class="full bgm" src="own/map_0.jpg"><img class="full bgf" src="own/fold_0.jpg">
+  <div id="s_tenka">
+   <div id="screen"><div id="stains"></div></div><div id="cities"></div><div id="seals"></div>
+   <div id="altar">
+    <div class="alt" id="al_k" data-g="k"></div><div class="alt" id="al_t" data-g="t"></div>
+    <div id="act"></div>
+    <div class="alt" id="al_n" data-g="n"></div><div class="alt" id="al_s" data-g="s"></div>
+    <button class="btn" id="ritual"></button><div class="cost" id="rcost"></div>
+   </div>
+  </div>
+  <div id="s_upgrade">
+   <div id="folds"></div><div id="slots"></div>
+   <div id="fig" class="fig"></div><div id="evo"><div class="fig old"></div></div>
+   <div class="pool" id="pool_k"></div><div class="pool" id="pool_t"></div><div class="pool" id="pool_s"></div><div class="pool" id="pool_n"></div>
+   <div id="uname"></div><div id="epath"></div><div id="ecard"></div>
+   <button class="btn" id="bless"></button><div class="cost" id="bcost"></div>
+   <div id="army"></div>
+   <div id="evores"></div>
+  </div>
+  <div id="top"><div id="title"><h1>天下布武</h1></div>
+   <button class="tab" data-go="tenka" id="tb1"><span>天下布武</span></button><button class="tab" data-go="upgrade" id="tb2"><span>兵种升级</span></button>
+   <div class="plate"></div><div id="quad"></div><div id="res"></div>
+  </div>
+  <button id="back" data-go="hud"><img src="vanilla/ui/skins/warhammer3/icon_home.png"></button>
+ </section>
+ <div id="toast"></div>
+ <div id="demo"><span>演示</span><b id="turn"></b><a id="d_turn">推进回合</a><a id="d_city">攻下一城</a><a id="d_lose">失去一城</a><a id="d_reset">重置</a></div>
+ <div id="tip"></div>
+</div>
+<script src="geo.js"></script><script src="script.js"></script></body></html>

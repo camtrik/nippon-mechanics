@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>天下布武 · v2 金屏献城</title>
+<link rel="stylesheet" href="own/mask.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="panel">
+    <div id="hall"></div>
+    <div id="banners"></div>
+    <div class="rodend l"></div><div class="rodend r"></div>
+
+    <div id="title"><span>天下布武</span></div>
+    <div id="tabs">
+      <button class="btn-m" data-tab="tenka">献城</button>
+      <button class="btn-m" data-tab="upgrade">兵种升级</button>
+    </div>
+    <div id="gold" class="pill"><i class="ic treasury"></i><b></b></div>
+    <button id="help" class="rnd-s"><i></i></button>
+
+    <section id="tenka">
+      <div id="screen">
+        <div class="map"></div>
+        <div id="stains"></div>
+        <div id="cities"></div>
+      </div>
+      <div id="city" class="plate"></div>
+      <div id="balance" class="plate"></div>
+    </section>
+
+    <section id="upgrade">
+      <div id="sword"></div>
+      <div id="slots"></div>
+      <div id="focus"></div>
+      <div id="army"></div>
+    </section>
+
+    <div id="backbtn"><button class="rnd-l"><i></i></button></div>
+    <div id="modal"></div>
+  </div>
+
+  <div id="hud"></div>
+
+  <div id="demo">
+    <span>演示控制</span>
+    <button data-d="turn">推进回合</button>
+    <button data-d="gold">国库 +5000</button>
+    <button data-d="reset">重置</button>
+    <button data-d="hud">战役顶栏</button>
+    <button data-d="tenka">派系面板</button>
+    <em id="turn"></em>
+  </div>
+  <div id="tip"></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

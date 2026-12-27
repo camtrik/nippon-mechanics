@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>天下布武 · 四神赌桌（v4）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="panel">
+    <img id="table" src="own/table.jpg" alt="">
+    <div id="blocks"></div>
+    <div id="center"></div>
+    <div id="hands"></div>
+    <img id="title" src="own/title.png" alt=""><h1>天下布武</h1>
+    <div id="tabs"><img src="own/tabrail.png" alt=""><button class="btn med" data-tab="tenka">献城</button><button class="btn med" data-tab="upgrade">兵种升级</button></div>
+    <div id="res"></div>
+    <div id="rack"></div>
+    <button class="round" id="help" data-tip="help"><img src="vanilla/ui/skins/default/icon_question_mark.png" alt=""></button>
+    <img id="backframe" src="vanilla/ui/skins/default/button_back_frame_corner.png" alt=""><button class="round" id="back" data-tip="back"><img src="vanilla/ui/skins/default/icon_home.png" alt=""></button>
+    <div id="fly"></div>
+  </div>
+  <div id="hud"></div>
+  <div id="modal"></div>
+  <div id="tip"></div>
+</div>
+<div id="demo">演示 <button id="d_turn">下一回合</button><button id="d_lose">失守一城</button><button id="d_reset">重开</button></div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

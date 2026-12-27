@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>四神旗帐 · 天下布武与兵种升级</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="panel">
+    <img class="bg" src="own/hall.jpg" alt="">
+    <section id="p-tenka">
+      <div id="screen"><img class="scr" src="own/screen.png" alt=""><div id="map"></div></div>
+      <div id="banners"></div>
+      <div id="altar"></div>
+      <div id="joint"></div>
+    </section>
+    <section id="p-upgrade">
+      <div id="roster"></div>
+      <div id="rack"></div>
+      <div id="pool"></div>
+    </section>
+    <div id="res"></div>
+    <div id="title"><img src="own/title.png" alt=""><b>四神旗帐</b></div>
+    <div id="tabs"><img src="own/tabs.png" alt=""><button data-go="tenka">天下布武</button><button data-go="upgrade">兵种升级</button></div>
+    <div id="purse"></div>
+    <button id="back" data-go="hud" data-tip="back"></button>
+  </div>
+  <div id="hud">
+    <img class="bg" src="own/hud.jpg" alt="">
+    <div id="coin"></div>
+    <div id="counter"></div>
+    <div id="log"></div>
+  </div>
+  <div id="pop"></div>
+  <div id="tip"></div>
+</div>
+<div id="demo"><span>演示</span><button data-act="turn">推进 1 回合</button><button data-act="take">攻下 1 城</button><button data-act="lose">失去 1 城</button></div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

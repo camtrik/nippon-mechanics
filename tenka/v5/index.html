@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>天下布武 · 四犬锁国</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="stage">
+  <!-- 战役界面 -->
+  <section id="hud">
+    <img class="map" src="own/hud.jpg" alt="">
+    <div id="plaque"><img class="base" src="own/hudplate.png" alt=""><div class="cells"></div></div>
+    <div id="events"><h4>事件信息</h4><div class="list"></div></div>
+    <div id="endturn" data-tip="endturn"></div>
+    <div id="cityTip" class="tipbox"></div>
+  </section>
+
+  <!-- 派系面板 -->
+  <section id="panel">
+    <img class="bg" src="own/bg.jpg" alt="">
+    <div id="dogs"></div>
+    <div id="tenka">
+      <div id="screen"><img class="byobu" src="own/byobu.png" alt=""></div>
+      <div id="chains"></div>
+      <div id="cities"></div>
+      <div id="blade"><img class="base" src="own/blade.png" alt=""><div class="nodes"></div></div>
+      <div id="board" class="boardbox">
+        <div class="c1"></div><div class="c2"></div><div class="c3"></div><div class="c4"></div>
+      </div>
+    </div>
+    <div id="upgrade">
+      <div id="uinfo" class="boardbox"></div>
+      <div id="portrait"><div class="pic"><img class="cur" alt=""><img class="next" alt=""></div><img class="frame" src="own/frame.png" alt=""></div>
+      <div id="tinfo" class="boardbox"></div>
+      <div id="slots"></div>
+      <div id="roster" class="boardbox"></div>
+      <div id="fx"></div>
+    </div>
+    <div id="title"><img src="own/title.png" alt=""><span>天下布武</span></div>
+    <div id="tabs"><img src="own/tabs.png" alt=""><button data-tab="tenka">献城</button><button data-tab="upgrade">兵种升级</button></div>
+    <div id="back" data-tip="back"><img class="corner" src="vanilla/ui/skins/default/button_back_frame_corner.png" alt=""><i></i></div>
+    <div id="help" data-tip="help"><i></i></div>
+    <div id="toast"></div>
+  </section>
+
+  <div id="tip" class="tipbox"></div>
+  <div id="demo"><span>演示</span><a data-demo="turn">推进回合</a><a data-demo="take">夺取一城</a><a data-demo="lose">失去一城</a><a data-demo="reset">重来</a><em></em></div>
+</div>
+<script src="script.js"></script>
+</body></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>天下布武 · v9</title>
+<link rel="stylesheet" href="mask.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="stage" data-tab="tenka">
+ <!-- 战役界面 -->
+ <section id="hud">
+  <img class="map" src="own/hud.jpg" alt="">
+  <div id="hudplate"><img class="bg" src="own/plaque.png" alt=""><div id="hudplaque" class="pqs"></div></div>
+  <div id="hudgold"></div><div id="feed"></div>
+  <div id="open" data-go="tenka" data-tip="&lt;b&gt;天下布武&lt;/b&gt;&lt;div class='dim'&gt;献城于四神，赐福于部队&lt;/div&gt;"><img src="vanilla/ui/skins/wh3_main_theme_khorne_red/button_round_medium_active.png" alt=""><img class="oi" src="own/i_r3c5.png" alt=""></div>
+ </section>
+ <!-- 派系面板 -->
+ <section id="panel">
+  <img class="scene s1" src="own/hall.jpg" alt=""><img class="scene s2" src="own/table.jpg" alt="">
+  <div id="plaquebox"><img class="bg" src="own/plaque.png" alt=""><div id="plaque" class="pqs"></div></div>
+  <div id="title"><img class="bg" src="own/title.png" alt=""><h1>天下布武</h1></div>
+  <div class="tab t1" data-go="tenka"><span>献城</span></div><div class="tab t2" data-go="upgrade"><span>兵种升级</span></div>
+  <div id="res"></div>
+  <div id="tenka">
+   <div id="screen"><img class="base" src="own/screen.jpg" alt=""><div id="taints"></div><div id="cities"></div></div>
+   <div id="bal"></div>
+   <div id="bays"></div>
+   <div id="deed"></div>
+   <div id="rite" class="btn"><span>献祭仪式</span></div><div id="cost" class="cost"></div><div id="left" class="cost"></div>
+  </div>
+  <div id="upgrade">
+   <div id="hands"></div>
+   <div id="uart"></div><div id="uname"></div><div id="ufx"></div><div id="goal"></div>
+   <div id="slots"></div>
+   <div id="bless" class="btn"><span>赐福</span></div><div id="bcost" class="cost"></div>
+   <div id="army"></div>
+  </div>
+  <div id="back" data-go="hud" data-tip="&lt;b&gt;返回战役&lt;/b&gt;"><img src="vanilla/ui/skins/wh3_main_theme_khorne_red/button_round_medium_active.png" alt=""><img src="vanilla/ui/skins/default/icon_home.png" alt=""></div>
+  <div id="ban"><div class="box"><div class="bi"></div><div class="bh"></div><div class="bb"></div><div class="btn ok"><span>确定</span></div></div></div>
+  <div id="evo"><img class="scene" src="own/table.jpg" alt=""><div class="veil"></div><div class="ring1"></div><div class="ring2"></div>
+   <div class="fr"><img class="old" alt=""><div class="nw m0"><img class="new" alt=""></div><img class="uf" src="own/uframe.png" alt=""></div>
+   <div class="smk"></div><div class="eg"></div><div class="en"></div><div class="ef"></div><div class="btn ok"><span>确定</span></div></div>
+ </section>
+ <!-- 演示条，不属于游戏界面 -->
+ <div id="demo"><i>演示</i><b id="turn"></b><div class="btn" data-demo="turn"><span>下一回合</span></div><div class="btn" data-demo="take"><span>攻占一城</span></div><div class="btn" data-demo="lose"><span>失去此城</span></div><div class="btn" data-demo="reset"><span>重置</span></div></div>
+ <div id="tip"></div>
+</div>
+<script src="map.js"></script><script src="data.js"></script><script src="script.js"></script>
+</body></html>

@@ -1,0 +1,191 @@
+@property --r { syntax: '<length>'; inherits: true; initial-value: 0px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+body { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; color: #e9dcc0; font-size: 16px; line-height: 1.35; user-select: none; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+#panelview, #hudview { position: absolute; inset: 0; }
+img { display: block; }
+button { background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
+.scene { position: absolute; width: 1920px; height: 1080px; }
+b { font-weight: 700; }
+
+/* 标题与页签 */
+#title { position: absolute; left: 580px; top: 0; width: 760px; height: 164px; z-index: 5; pointer-events: none; }
+#title > img { position: absolute; width: 100%; height: 100%; }
+#ttl { position: absolute; left: 0; top: 37px; width: 752px; text-align: center; font: 700 30px/40px "Noto Serif SC", "Microsoft YaHei", serif; color: #f6ead0; letter-spacing: 4px; text-shadow: 0 2px 3px #000; }
+.tab { position: absolute; pointer-events: auto; border-style: solid; border-color: transparent; border-width: 12px 20px; border-image: url(own/ui/btn_active.png) 14 24 fill / 12px 20px; }
+.tab i { font-style: normal; font-weight: 700; font-size: 18px; position: absolute; inset: -12px -20px; display: flex; align-items: center; justify-content: center; color: #b7a48a; text-shadow: 0 1px 2px #000; }
+#tab0 { left: 58px; } #tab1 { left: 423px; } .tab { top: 112px; width: 278px; height: 37px; }
+.tab:hover { border-image-source: url(own/ui/btn_hover.png); }
+.tab.on { border-image-source: url(own/ui/btn_selected.png); }
+.tab.on i { color: #fff4dc; }
+
+/* 资源 */
+#chipsL { position: absolute; left: 30px; top: 14px; display: flex; gap: 10px; z-index: 6; }
+#chipsR { position: absolute; right: 74px; top: 14px; display: flex; gap: 8px; z-index: 6; }
+.chip { height: 34px; padding: 0 12px 0 34px; border-style: solid; border-color: transparent; border-width: 5px; border-image: url(own/ui/frame_text.png) 6 fill / 5px; position: relative; display: flex; align-items: center; font-size: 17px; font-weight: 700; color: #f3e6c8; white-space: nowrap; }
+.chip img { position: absolute; left: -10px; top: 50%; width: 42px; height: 42px; margin-top: -21px; object-fit: contain; }
+.chip em { font-style: normal; color: #7fdc4a; font-size: 15px; margin-left: 5px; }
+.chip.r { margin-left: 14px; }
+.red { color: #ff5a43 !important; } .grn { color: #86e04c; } .dim { color: #9a8b74; }
+
+.round { position: absolute; width: 63px; height: 63px; background: url(own/ui/round_active.png) center / 100% 100% no-repeat; z-index: 8; }
+.round:hover { background-image: url(own/ui/round_hover.png); }
+.round img { position: absolute; inset: 0; margin: auto; }
+#back { left: 22px; top: 1006px; }
+#help { right: 18px; top: 10px; width: 44px; height: 44px; }
+
+/* 左右挂轴 */
+.side { position: absolute; top: 54px; width: 452px; height: 960px; background: url(own/panel.png) center / 100% 100% no-repeat; z-index: 3; }
+#left { left: 0; } #right { right: 0; }
+.side .in { position: absolute; left: 66px; right: 66px; top: 92px; bottom: 40px; }
+h2 { font: 700 23px/32px "Noto Serif SC", "Microsoft YaHei", serif; color: #f3e4c3; text-align: center; letter-spacing: 1px; text-shadow: 0 2px 2px #000; }
+h3 { height: 30px; line-height: 29px; font-size: 16px; font-weight: 700; text-align: center; color: #e8cf9f; background: url(own/ui/subtitle.png) center / 100% 100% no-repeat; margin: 12px 0 7px; }
+.scroll { position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; }
+.sbar { position: absolute; right: -13px; width: 14px; }
+.sbar img { position: absolute; left: 0; width: 14px; }
+
+/* 城列表 */
+.city { position: relative; height: 66px; margin-bottom: 6px; width: 320px; display: block; text-align: left; border-style: solid; border-color: transparent; border-width: 6px; border-image: url(own/ui/row.png) 10 fill / 6px; }
+.city:hover { border-image-source: url(own/ui/row_sel.png); filter: brightness(1.15); }
+.city.on { border-image-source: url(own/ui/row_sel.png); }
+.city .th { position: absolute; left: 0; top: 0; width: 88px; height: 54px; object-fit: cover; }
+.city b { position: absolute; left: 100px; top: 2px; font-size: 18px; color: #f3e6c8; }
+.city span { position: absolute; left: 100px; top: 28px; font-size: 15px; color: #a99a80; }
+.city .g { position: absolute; right: 6px; top: 7px; width: 40px; height: 40px; object-fit: contain; }
+.city.done .th { filter: brightness(.55) saturate(.6); } .city.done b { color: #b7a88c; }
+
+/* 右栏 */
+.ghead { position: relative; height: 62px; }
+.ghead img { position: absolute; left: 0; top: 0; width: 62px; height: 62px; object-fit: contain; }
+.ghead b { position: absolute; left: 74px; top: 2px; font: 700 26px/34px "Noto Serif SC", "Microsoft YaHei", serif; }
+.ghead span { position: absolute; left: 74px; top: 37px; font-size: 16px; color: #bba988; }
+.eff { position: relative; padding-left: 31px; min-height: 26px; line-height: 24px; margin-bottom: 3px; font-size: 16px; color: #86e04c; }
+.eff > img { position: absolute; left: 0; top: 0; width: 24px; height: 24px; object-fit: contain; }
+.eff.bad { color: #ff5a43; } .eff.off { color: #8d8674; } .eff.off > img { filter: grayscale(1) brightness(.7); }
+.eff u { text-decoration: none; color: #ffe28a; }
+.ms { position: relative; min-height: 70px; padding-left: 74px; margin-bottom: 4px; }
+.ms .ic { position: absolute; left: 0; top: 0; width: 64px; height: 64px; }
+.ms .ic img { position: absolute; inset: 0; width: 64px; height: 64px; object-fit: contain; }
+.ms .ic img.sm { inset: 14px; width: 36px; height: 36px; }
+.ms .ic .ck { inset: auto; right: -4px; bottom: -2px; left: 42px; top: 40px; width: 24px; height: 24px; }
+.ms b { display: block; font-size: 17px; line-height: 23px; color: #f3e4c3; padding-top: 3px; }
+.ms i { font-style: normal; font-size: 15px; color: #b39e7c; float: right; }
+.ms span { display: block; font-size: 15px; line-height: 20px; color: #86e04c; }
+.ms.off b { color: #a89a80; } .ms.off span { color: #8d8674; }
+.foot { position: absolute; left: 0; right: 0; bottom: 0; }
+.big { position: relative; display: block; width: 288px; height: 50px; margin: 10px auto 0; border-style: solid; border-color: transparent; border-width: 13px 22px; border-image: url(own/ui/btn_active.png) 14 24 fill / 13px 22px; }
+.big i { position: absolute; inset: -13px -22px; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 20px; font-weight: 700; letter-spacing: 2px; color: #fff0d2; text-shadow: 0 1px 3px #000; }
+.big:hover { border-image-source: url(own/ui/btn_hover.png); }
+.big:active { border-image-source: url(own/ui/btn_pressed.png); }
+.big.no { border-image-source: url(own/ui/btn_inactive.png); cursor: default; } .big.no i { color: #8b8177; }
+.cost { position: absolute; right: -44px; bottom: -26px; height: 30px; padding: 0 9px 0 26px; border-style: solid; border-color: transparent; border-width: 4px; border-image: url(own/ui/frame_text.png) 6 fill / 4px; font-size: 16px; font-weight: 700; line-height: 22px; letter-spacing: 0; }
+.cost img { position: absolute; left: -8px; top: -5px; width: 32px; height: 32px; object-fit: contain; }
+.why { height: 26px; margin-top: 12px; text-align: center; font-size: 15px; color: #ff5a43; }
+
+/* 曼荼罗 */
+#mandala { position: absolute; left: 500px; top: 150px; width: 920px; height: 920px; z-index: 2; }
+/* 布幅比圆大一圈，圆心对准 (460,460) */
+#mandala .full, .rev { position: absolute; left: -67px; top: -49px; width: 1057px; height: 1057px; }
+.rev { background: url(own/mandala_b.jpg) center / 100% 100%; transition: --r 1.4s ease-out, opacity .5s; }
+.corner { position: absolute; width: 214px; height: 222px; cursor: pointer; filter: brightness(.66) saturate(.8); transition: filter .25s; z-index: 2; }
+.corner.on, .corner:hover { filter: none; }
+.corner img.d { width: 100%; height: 100%; }
+.num { position: absolute; width: 74px; height: 84px; background: url(own/ui/ring.png) center / 100% 100% no-repeat; font: 700 34px/80px "Noto Serif SC", serif; text-align: center; color: #fff0cf; text-shadow: 0 2px 3px #000; z-index: 4; pointer-events: none; }
+.seat { position: absolute; width: 88px; height: 88px; margin: -44px 0 0 -44px; cursor: pointer; z-index: 3; }
+.seat.m { width: 104px; height: 104px; margin: -52px 0 0 -52px; }
+.seat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.seat .ri { inset: 32%; width: 36%; height: 36%; filter: grayscale(.7) brightness(.7); }
+.seat .md { transition: transform .5s cubic-bezier(.5,0,.4,1.3), opacity .3s; }
+.seat .ghost { opacity: .5; animation: gh 1.8s ease-in-out infinite; }
+.seat span { position: absolute; left: -30px; right: -30px; bottom: -15px; text-align: center; font-size: 15px; font-weight: 700; color: #f0e2c2; text-shadow: 0 0 4px #000, 0 1px 3px #000, 0 0 6px #000; }
+.seat:hover img { filter: brightness(1.2); }
+.seat .act { animation: gh 1.8s ease-in-out infinite; }
+@keyframes gh { 50% { opacity: .85; } 0%, 100% { opacity: .45; } }
+.seat.drop .md { animation: drop .7s ease-out; }
+@keyframes drop { 0% { transform: scale(2.6); opacity: 0; } 60% { transform: scale(.92); opacity: 1; } 100% { transform: none; } }
+.burst { position: absolute; width: 360px; height: 360px; margin: -180px 0 0 -180px; pointer-events: none; animation: burst 1.3s ease-out forwards; z-index: 6; }
+@keyframes burst { 0% { transform: scale(.3); opacity: 0; } 30% { opacity: 1; } 100% { transform: scale(1.6) rotate(25deg); opacity: 0; } }
+#sword { position: absolute; left: 435px; top: 292px; width: 51px; height: 250px; z-index: 3; }
+#pips { position: absolute; left: 410px; width: 100px; top: 550px; z-index: 4; display: flex; justify-content: center; gap: 4px; }
+#pips img { width: 30px; height: 22px; object-fit: contain; }
+
+/* 升级页 */
+.tal { position: absolute; width: 64px; height: 165px; margin: -82px 0 0 -32px; z-index: 3; cursor: pointer; }
+.tal img.t { width: 100%; height: 100%; object-fit: contain; filter: brightness(.95); }
+.tal:hover img.t { filter: brightness(1.3); }
+.tal.sel .fr { display: block; } .tal .fr { display: none; position: absolute; left: -6px; top: 10px; width: 76px; height: 161px; border-style: solid; border-color: transparent; border-width: 5px; border-image: url(own/ui/sel.png) 6 / 5px; }
+.tal.off img.t { filter: grayscale(.85) brightness(.4); }
+.tal .st { position: absolute; right: -4px; bottom: 2px; width: 30px; height: 30px; }
+.tal.poor img.t { filter: brightness(.55) saturate(.75); }
+.tal.have img.t { filter: brightness(1.15); }
+.tal .fly { position: absolute; inset: 0; }
+#uc { position: absolute; left: 380px; top: 287px; width: 160px; height: 347px; z-index: 4; }
+#uc .fr { position: absolute; z-index: 2; pointer-events: none; }
+.chain { position: absolute; z-index: 5; pointer-events: none; }
+.roster { display: flex; flex-wrap: wrap; gap: 8px 10px; padding-left: 3px; }
+.uc { position: relative; width: 96px; height: 242px; text-align: center; }
+.uc .c { position: absolute; left: 0; top: 0; width: 96px; height: 208px; }
+.uc .f { position: absolute; left: -3px; top: -3px; width: 102px; height: 214px; border-style: solid; border-color: transparent; border-width: 5px; border-image: url(own/ui/cardrim.png) 6 / 5px; }
+.uc:hover .f, .uc.on .f { border-image-source: url(own/ui/sel.png); } .uc:hover .c { filter: brightness(1.15); }
+.uc .p { position: absolute; left: 0; top: 212px; width: 96px; display: flex; justify-content: center; gap: 1px; }
+.uc .p img { width: 18px; height: 20px; object-fit: contain; }
+.uc.no .c { filter: grayscale(1) brightness(.5); }
+.slots { display: flex; justify-content: space-between; margin: 6px 2px 8px; }
+.slots div { position: relative; width: 48px; height: 124px; }
+.slots img { width: 48px; height: 124px; }
+.slots .e { filter: grayscale(1) brightness(.28); }
+.pick { position: relative; min-height: 126px; padding-left: 66px; }
+.pick > img { position: absolute; left: 4px; top: 0; width: 48px; height: 124px; }
+.pick b { display: block; font-size: 19px; line-height: 28px; color: #f3e4c3; }
+.pick p { font-size: 15px; color: #b7a688; line-height: 21px; }
+.goal { position: relative; height: 150px; padding-left: 82px; }
+.goal .c { position: absolute; left: 4px; top: 2px; width: 67px; height: 145px; }
+.goal b { display: block; font-size: 18px; line-height: 28px; color: #f3e4c3; } .goal p { font-size: 15px; line-height: 21px; color: #b7a688; }
+
+/* 蜕变 */
+#evolve { position: absolute; inset: 0; z-index: 20; display: none; }
+#evolve.on { display: block; }
+#evolve .bk { position: absolute; inset: 0; background: #050304; opacity: .93; }
+#evolve .au { position: absolute; left: 210px; top: -219px; width: 1500px; height: 1500px; opacity: .8; animation: au 1.6s ease-out both; }
+@keyframes au { from { transform: scale(.3) rotate(-40deg); opacity: 0; } }
+#evolve .old { position: absolute; left: 480px; top: 370px; width: 156px; height: 338px; filter: grayscale(.8) brightness(.55); }
+#evolve .new { position: absolute; left: 834px; top: 258px; width: 252px; height: 546px; animation: nw 1s .25s ease-out both; }
+@keyframes nw { 0% { transform: scale(1.5); opacity: 0; filter: brightness(4); } 100% { transform: none; opacity: 1; filter: none; } }
+#evolve .nf { position: absolute; }
+#evolve .rib { position: absolute; left: 560px; top: 88px; width: 800px; height: 92px; background: url(own/ui/ribbon.png) center / 100% 100% no-repeat; text-align: center; font: 700 34px/88px "Noto Serif SC", "Microsoft YaHei", serif; letter-spacing: 4px; color: #fff0d2; text-shadow: 0 2px 4px #000; }
+#evolve .ar { position: absolute; left: 684px; top: 508px; width: 84px; height: 62px; }
+#evolve .tx { position: absolute; left: 1180px; top: 330px; width: 400px; }
+#evolve .tx h2 { text-align: left; font-size: 28px; line-height: 40px; } #evolve .tx p { color: #bba988; margin-bottom: 14px; }
+#evolve .big { position: absolute; left: 816px; top: 920px; margin: 0; }
+
+#toast { position: absolute; left: 560px; top: 520px; width: 800px; height: 92px; z-index: 15; background: url(own/ui/ribbon.png) center / 100% 100% no-repeat; text-align: center; opacity: 0; pointer-events: none; transition: opacity .35s; }
+#toast.on { opacity: 1; }
+#toast b { display: block; font: 700 25px/34px "Noto Serif SC", "Microsoft YaHei", serif; margin-top: 15px; color: #fff0d2; text-shadow: 0 2px 3px #000; } #toast span { font-size: 16px; color: #ffd98a; text-shadow: 0 1px 2px #000; }
+
+/* 提示 */
+#tip { position: absolute; z-index: 40; width: 350px; padding: 10px 12px; border-style: solid; border-color: transparent; border-width: 8px; border-image: url(own/ui/tooltip.png) 14 fill / 8px; display: none; pointer-events: none; font-size: 15px; line-height: 22px; color: #d9cbb0; }
+#tip b { display: block; font-size: 17px; line-height: 25px; color: #f6e6c2; } #tip .eff { font-size: 15px; } #tip p { margin: 3px 0; } #tip hr { height: 6px; margin: 5px 0; border: 0; background: url(own/ui/divider.png) center / 100% 100% no-repeat; }
+
+/* 演示钮 */
+#demo { position: absolute; right: 24px; top: 1034px; z-index: 30; display: flex; gap: 6px; align-items: center; font-size: 15px; color: #9a8b74; }
+#demo button { position: relative; width: 98px; height: 36px; border-style: solid; border-color: transparent; border-width: 9px 16px; border-image: url(own/ui/btn_active.png) 14 24 fill / 9px 16px; }
+#demo button:hover { border-image-source: url(own/ui/btn_hover.png); }
+#demo i { position: absolute; inset: -9px -16px; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 15px; color: #e0d0b0; }
+
+/* 战役界面 */
+#hudview .bg { position: absolute; width: 1920px; height: 1080px; }
+#hold { position: absolute; z-index: 3; cursor: pointer; }
+#hold > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+#hold .hg { position: absolute; }
+#hold .hg img { position: absolute; object-fit: contain; }
+#hold .hg b { position: absolute; text-align: center; color: #fff0cf; font-weight: 700; text-shadow: 0 1px 2px #000; }
+#hold .co { position: absolute; font-weight: 700; color: #e3b872; text-shadow: 0 1px 2px #000; }
+#ev { position: absolute; }
+#ev .ln { position: relative; height: 66px; padding: 10px 0 0 58px; font-size: 16px; line-height: 22px; color: #e6cfa2; }
+#ev .ln img { position: absolute; left: 4px; top: 8px; width: 44px; height: 44px; object-fit: contain; }
+#ev .ln span { color: #b98f6a; }
+.hudgold { position: absolute; left: 787px; top: 7px; font-size: 17px; line-height: 26px; color: #f3e6c8; text-shadow: 0 1px 2px #000; } .hudgold em { font-style: normal; color: #86e04c; }
+#demo.h { right: auto; left: 24px; }
+.seat .idle { filter: brightness(.5) saturate(.7); } .seat:hover .idle { filter: brightness(.95); }
+#evolve .oldf { position: absolute; left: 476px; top: 366px; width: 164px; height: 346px; border-style: solid; border-color: transparent; border-width: 5px; border-image: url(own/ui/cardrim.png) 6 / 5px; }

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>四席花牌 · 天下布武</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="wrap"><div id="stage">
+  <section id="panel">
+    <div id="bg-tenka" class="bg"></div><div id="bg-upgrade" class="bg"></div>
+    <div class="creep kho" data-g="kho"></div><div class="creep tze" data-g="tze"></div><div class="creep nur" data-g="nur"></div><div class="creep sla" data-g="sla"></div>
+    <div id="map"><div id="stains"></div><div id="ring"></div><div id="cities"></div></div>
+    <div id="bench"></div>
+    <div id="seats"></div>
+    <div id="title"><span id="title-t">四神牌桌</span></div>
+    <div id="tabs"><button class="btn" data-act="tab" data-v="tenka">天下布武</button><button class="btn" data-act="tab" data-v="upgrade">兵种升级</button></div>
+    <div id="gold" data-tip="gold"><img src="vanilla/ui/skins/default/icon_treasury.png" alt=""><span></span></div>
+    <div id="turn" data-tip="turn"><img src="vanilla/ui/skins/default/icon_hourglass.png" alt=""><span></span></div>
+    <div id="foot"></div>
+    <button id="close" data-act="hud" data-tip="close"><img src="vanilla/ui/skins/default/icon_check.png" alt="返回战役"></button>
+  </section>
+  <section id="hud"></section>
+  <div id="fx"></div>
+  <div id="pop"></div>
+  <div id="tip"></div>
+</div></div>
+<div id="demo">
+  <span>演示</span>
+  <button class="btn" data-act="turn">推进回合</button>
+  <button class="btn" data-act="lose">丢失一座祭城</button>
+  <button class="btn" data-act="retake">收复祭城</button>
+  <button class="btn" data-act="rich">赐福资源 +100</button>
+  <button class="btn" data-act="reset">重置</button>
+</div>
+<script src="data.js"></script><script src="script.js"></script>
+</body></html>

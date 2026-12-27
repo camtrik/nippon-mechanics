@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>魔王派系 v3 · 天下布武</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="fit"><div id="stage">
+
+ <section id="hud">
+  <img class="full" src="own/hud.jpg" alt="">
+  <div id="hudbar"></div><div id="hudev"></div><div id="hudcap">结束回合</div>
+  <button id="hudopen" class="ib" data-act="open"><i></i></button>
+  <button id="hudturn" data-act="turn"></button>
+ </section>
+
+ <section id="panel">
+  <div id="page-tenka" class="page">
+   <div id="map"></div>
+   <div id="cities"></div>
+   <div id="fx"></div>
+   <div id="dock"></div>
+  </div>
+  <div id="page-up" class="page">
+   <div id="arm"></div>
+   <div id="slots"></div>
+   <div id="army"></div>
+  </div>
+  <div id="side"><img src="vanilla/ui/skins/default/dlc23_tower_of_zharr/side_panerl_bg.png" alt=""><div id="sidein"></div><div id="evo"></div></div>
+  <div id="title"><span id="titletx"></span></div>
+  <div id="tabs">
+   <button class="sq" data-act="tab" data-v="tenka"><b>天下布武</b></button>
+   <button class="sq" data-act="tab" data-v="upgrade"><b>兵种升级</b></button>
+  </div>
+  <div id="res"></div>
+  <div id="corner"></div>
+  <button id="back" class="ib" data-act="close" data-tip="返回战役"><i></i></button>
+ </section>
+
+ <div id="modal"></div>
+ <div id="tip"></div>
+</div></div>
+<div id="demo"><span>演示</span>
+ <a data-act="turn">推进回合</a><a data-act="take">占领一城</a><a data-act="lose">失去一城</a><a data-act="rich">各得 50 赐福资源</a><a data-act="reset">重置</a></div>
+<script src="masks.js"></script>
+<script src="script.js"></script>
+</body></html>

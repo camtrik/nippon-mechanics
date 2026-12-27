@@ -1,0 +1,188 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+body{font:16px/1.35 "Noto Sans SC","Microsoft YaHei",sans-serif;color:#e9dcc3;user-select:none;cursor:default}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;text-shadow:0 1px 2px #000,0 0 3px #000}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px}
+section{position:absolute;inset:0;display:none}
+.hud #s_hud,.tenka #s_panel,.upgrade #s_panel{display:block}
+#s_tenka,#s_upgrade,.bgm,.bgf{display:none}
+.tenka #s_tenka,.tenka .bgm,.upgrade #s_upgrade,.upgrade .bgf{display:block}
+button{background:none;border:0;font:inherit;color:inherit;text-shadow:inherit}
+[data-go],[data-c],[data-u],.seal,.bc,.btn,#demo a,#hudturn{cursor:pointer}
+h1,h2,h3{font-weight:600;color:#f6e7c6}
+.fx{display:flex;align-items:flex-start;gap:6px;font-size:16px;line-height:24px;color:#8ed64e}
+.fx img{width:24px;height:24px;flex:none}
+.fx.neg{color:#ef5a45}.bad{color:#ef5a45}.gold{color:#f3bf4d}.mut{color:#a99b85}
+
+/* 顶部 */
+#title{position:absolute;left:580px;top:-6px;width:760px;height:122px;background:url(own/title.png) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center}
+#title h1{font-size:28px;letter-spacing:4px}
+.tab{position:absolute;top:108px;width:300px;height:44px;background:url(vanilla/ui/skins/warhammer3/tab_square_large_text_frame_active.png) 0 0/300px 87px no-repeat,url(vanilla/ui/skins/default/tab_square_large_text_active.png) 0 0/300px 87px no-repeat;font-size:18px;color:#c9b694}
+.tab:hover{background-image:url(vanilla/ui/skins/warhammer3/tab_square_large_text_frame_hover.png),url(vanilla/ui/skins/default/tab_square_large_text_hover.png)}
+#tb1{left:655px}#tb2{left:965px}
+.tenka #tb1,.upgrade #tb2{color:#fff0d0;background-image:url(vanilla/ui/skins/warhammer3/tab_square_large_text_frame_selected.png),url(vanilla/ui/skins/default/tab_square_large_text_selected.png)}
+.plate{position:absolute;left:12px;top:12px;width:344px;height:85px;background:url(own/plate.png) center/100% 100% no-repeat}
+.p0{left:69px}.p1{left:121px}.p2{left:172px}.p3{left:224px}
+.plate b{position:absolute;top:-2px;height:100%;width:52px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600;color:#fff3d8}
+#quad{position:absolute;left:366px;top:16px;display:flex;gap:4px}
+#res{position:absolute;right:24px;top:16px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;width:560px}
+.pill{height:32px;min-width:98px;padding:0 4px 0 4px;display:flex;align-items:center;gap:6px;font-size:17px;color:#f3e6cc;border:9px solid transparent;border-image:url(vanilla/ui/skins/default/frame_text.png) 9 fill/9px stretch}
+.pill img{width:26px;height:26px;margin-left:-14px}
+.pill i{font-style:normal;color:#8ed64e}
+
+/* 里程碑节点 */
+.node{position:relative;width:62px;text-align:center}
+.node i{display:block;width:56px;height:56px;margin:0 auto;background:url(vanilla/ui/skins/wh3_dae_main_dae_daemons/dp_body_part_frame.png) center/100% 100%;position:relative}
+.node i img{position:absolute;left:14px;top:14px;width:28px;height:28px;object-fit:contain;filter:grayscale(.85) brightness(.75)}
+.node i img[src^=own]{left:7px;top:7px;width:42px;height:42px}
+.node i.cd img{left:9px;top:9px;width:38px;height:38px;object-fit:cover;object-position:50% 30%;-webkit-mask:radial-gradient(circle,#000 66%,transparent 70%);mask:radial-gradient(circle,#000 66%,transparent 70%)}
+.node.on i img{filter:none}
+.node.on i:after{content:"";position:absolute;right:-3px;bottom:0;width:22px;height:22px;background:url(vanilla/ui/skins/warhammer3/icon_check_22px.png)}
+.node.on i{filter:brightness(1.3)}
+.node em{display:block;margin-top:-4px;font-style:normal;font-size:16px;color:#a99b85}
+.node.on em{color:#f3bf4d}
+
+/* 屏风 */
+#screen{position:absolute;left:110px;top:165px;width:1700px;height:600px;overflow:hidden}
+.stain{position:absolute;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.stain.fresh{animation:soak 2.2s ease-out}
+.stain.pre{opacity:.55;animation:breathe 1.8s ease-in-out infinite alternate}
+@keyframes soak{from{-webkit-mask-size:8% 8%;mask-size:8% 8%;filter:brightness(2)}to{-webkit-mask-size:100% 100%;mask-size:100% 100%;filter:none}}
+@keyframes breathe{from{opacity:.55}to{opacity:.95}}
+.city{position:absolute;width:0;height:0}
+.city .cs{position:absolute;left:-36px;bottom:-12px;width:72px;transform-origin:50% 100%}
+.city.cap .cs{left:-41px;width:82px}
+.city .nm{position:absolute;left:0;top:14px;transform:translateX(-50%);white-space:nowrap;font-size:16px;line-height:18px;height:26px;padding:0 5px;display:flex;align-items:center;gap:3px;border:4px solid transparent;border-image:url(vanilla/ui/skins/default/frame_text.png) 4 fill/4px stretch}
+.city .nm img{width:20px;height:20px;margin-left:-4px}
+.city.foe .cs{filter:brightness(.5) saturate(.35);transform:scale(.78)}
+.city.foe .nm{opacity:.75;color:#a89a84}
+.city:hover .cs{filter:brightness(1.25)}
+.city.sel{z-index:3}.city.sel .nm{color:#ffd36a}
+.city.sel .cs{filter:brightness(1.2) drop-shadow(0 0 2px #ffcf5a) drop-shadow(0 0 5px #ffb52e)}
+.seal{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;background:url(vanilla/ui/skins/warhammer3/button_round_large_frame.png) center/100% 100%,url(vanilla/ui/skins/default/button_round_large_active.png) center/100% 100%;z-index:5}
+.seal img{width:38px;height:38px;margin-top:4px}
+.seal:hover{background-image:url(vanilla/ui/skins/warhammer3/button_round_large_frame.png),url(vanilla/ui/skins/default/button_round_large_hover.png);filter:brightness(1.2)}
+.seal.on{background-image:url(vanilla/ui/skins/warhammer3/button_round_large_frame.png),url(vanilla/ui/skins/default/button_round_large_selected.png)}
+
+/* 祭台 */
+#altar{position:absolute;left:0;top:0;width:1920px;height:1080px;background:url(own/altar.png) 0 100%/1920px auto no-repeat;pointer-events:none}
+#altar>*{pointer-events:auto}
+.alt{position:absolute;top:836px;width:300px;height:190px}
+#al_k{left:84px}#al_t{left:459px}#al_n{left:1163px}#al_s{left:1540px}
+.emb{position:absolute;left:-52px;top:-20px;width:104px;height:104px}.emb img{width:100%;height:100%;object-fit:contain}
+.alt h3{position:absolute;left:60px;top:6px;font-size:20px}
+.num{position:absolute;left:60px;top:30px;font-size:36px;line-height:44px;font-weight:600;color:#fff3d8}
+.num.up{color:#8ed64e}
+.per{position:absolute;left:112px;top:14px}
+.track{position:absolute;left:14px;right:14px;bottom:18px;display:flex;justify-content:space-around}
+#act{position:absolute;left:810px;top:852px;width:300px;text-align:center}
+#act h2{font-size:24px;line-height:30px}.sub{font-size:16px;color:#b9a98d}
+.ag{height:62px;margin-top:4px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.btn{position:absolute;width:300px;height:46px;background:url(vanilla/ui/skins/warhammer3/button_square_large_text_frame_active.png) center/360px 54px,url(vanilla/ui/skins/default/button_square_large_text_active.png) center/360px 54px;font-size:20px;font-weight:600;color:#ffeccb}
+.btn span{position:relative;top:-1px}
+.btn:hover{background-image:url(vanilla/ui/skins/warhammer3/button_square_large_text_frame_hover.png),url(vanilla/ui/skins/default/button_square_large_text_hover.png)}
+.btn:active{background-image:url(vanilla/ui/skins/warhammer3/button_square_large_text_frame_pressed.png),url(vanilla/ui/skins/default/button_square_large_text_pressed.png)}
+.btn.off{background-image:url(vanilla/ui/skins/warhammer3/button_square_large_text_frame_active.png),url(vanilla/ui/skins/default/button_square_large_text_inactive.png);color:#8d8070;cursor:default}
+#ritual{left:835px;top:970px;width:250px}
+.cost{position:absolute;height:30px;padding:0 6px 0 0;display:flex;align-items:center;gap:4px;font-size:18px;border:8px solid transparent;border-image:url(vanilla/ui/skins/default/frame_text.png) 8 fill/8px stretch;pointer-events:none}
+.cost img{width:26px;height:26px;margin-left:-10px}
+#rcost{left:1000px;top:1000px}
+
+/* 兵种升级 */
+#folds,#slots{position:absolute;left:0;top:207px}
+.fold{position:absolute;top:0;height:493px;opacity:0}
+.fold[style*=url]{opacity:1}
+.fold.gh{opacity:.35;animation:breathe2 1.6s ease-in-out infinite alternate}
+@keyframes breathe2{from{opacity:.18}to{opacity:.5}}
+.fold.fresh{animation:pour 1.6s ease-out}
+@keyframes pour{from{opacity:0;filter:brightness(3)}to{opacity:1;filter:none}}
+.slot{position:absolute;top:10px;text-align:center}
+.hang{width:76px;height:114px;margin:0 auto;position:relative}
+.hang img{width:76px;height:114px;border:5px solid transparent;border-image:url(vanilla/ui/skins/default/unit_card_frame_plain.png) 5/5px stretch}
+.slot.emp .hang{opacity:.55;border:14px solid transparent;border-image:url(vanilla/ui/skins/default/panel_back_inner_frame.png) 14 fill/14px stretch}
+.slot.next .hang{opacity:1}
+.slot.gh .hang{opacity:.7}
+.bn{font-size:18px;color:#f6e7c6;margin-top:5px}
+.bf{display:inline-block;text-align:left}.bf .fx{font-size:15px;line-height:22px;gap:4px}
+.fig{position:absolute;left:740px;top:402px;width:440px;height:388px;background:center bottom/contain no-repeat;pointer-events:none}
+.pool{position:absolute;width:350px;height:350px}
+#pool_k,#pool_t{left:24px}#pool_s,#pool_n{right:24px}
+#pool_k,#pool_s{top:150px}#pool_t,#pool_n{top:512px}
+.ph{display:flex;align-items:center;gap:8px;height:46px}.ph>img{width:42px;height:42px}.ph h3{font-size:20px;flex:1}
+.pc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;padding-top:4px}
+.bc{position:relative;width:84px;height:142px}
+.bc>img:first-child{width:84px;height:126px;border:5px solid transparent;border-image:url(vanilla/ui/skins/default/unit_card_frame_plain.png) 5/5px stretch}
+.bc:hover>img:first-child{filter:brightness(1.3)}
+.bc.no>img:first-child{filter:grayscale(.7) brightness(.55)}
+.bc.has>img:first-child{filter:brightness(.6)}
+.ck{position:absolute;left:14px;top:35px;width:56px}
+.bc.sel:after{content:"";position:absolute;left:-5px;top:-5px;width:94px;height:136px;border:4px solid transparent;border-image:url(vanilla/ui/skins/default/unit_card_selected.png) 3/4px stretch}
+.co{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:28px;display:flex;align-items:center;gap:2px;font-size:17px;padding-right:6px;border:6px solid transparent;border-image:url(vanilla/ui/skins/default/frame_text.png) 6 fill/6px stretch}
+.co img{width:22px;height:22px;margin-left:-4px}
+.pool.lock .pc,.pool.lock .ph{filter:grayscale(1) brightness(.5)}
+.chain{position:absolute;inset:40px 30px 0;background:url(vanilla/ui/skins/warhammer3/great_game_ritual_locked_chains.png) center/330px 300px no-repeat}
+#uname{position:absolute;left:760px;top:800px;width:400px;height:44px;text-align:center}
+#uname h2{font-size:22px}
+#epath{position:absolute;left:760px;top:836px;width:400px;height:28px;display:flex;justify-content:center;align-items:center;gap:10px;font-size:17px}
+#epath b{font-weight:600}
+#ecard{position:absolute;left:1180px;top:560px;width:84px;height:182px}
+#ecard.no{display:none}
+#ecard img{width:84px;height:182px;filter:grayscale(.9) brightness(.65)}
+#ecard.n3 img{filter:grayscale(.4) brightness(.8)}#ecard.n4 img{filter:none}#ecard.dead img{filter:grayscale(1) brightness(.4)}
+#ecard i{position:absolute;inset:0;background:url(vanilla/ui/skins/default/unit_card_frame_plain.png) center/100% 100%}
+#bless{left:810px;top:866px}#bcost{left:1104px;top:874px}
+#army{position:absolute;left:0;width:1920px;top:920px;display:flex;justify-content:center;gap:6px}
+.uc{position:relative;width:62px;height:152px;padding-top:18px}
+.uc .pips{position:absolute;left:0;top:0;width:62px;display:flex;justify-content:center}
+.pips img{width:13px;height:13px}.pips img.e{opacity:.18}
+.uc .ci{position:absolute;left:1px;top:18px;width:60px;height:130px}.uc .cf{position:absolute;left:1px;top:18px;width:60px;height:130px}
+.uc:hover .ci{filter:brightness(1.25)}
+
+/* 蜕变 */
+#evo,#evores{display:none}
+#evo{position:absolute;left:740px;top:402px}
+#evo .old{left:0;top:0;opacity:0}
+#evo.go{display:block}
+#evo.go .old{animation:die 1.5s ease-in both}
+@keyframes die{0%{opacity:1;filter:none}55%{opacity:1;filter:brightness(3) saturate(0)}100%{opacity:0;filter:brightness(6) saturate(0)}}
+.fig.born{animation:born 2.4s ease-out both}
+@keyframes born{0%,45%{opacity:0;filter:brightness(5);transform:scale(.97)}60%{opacity:1;filter:brightness(4) saturate(.4);transform:scale(1.03)}100%{opacity:1;filter:none;transform:none}}
+.fold.evo{animation:flare 2.2s ease-out}
+@keyframes flare{0%{filter:none}45%{filter:brightness(2.6)}100%{filter:none}}
+#evores{position:absolute;left:1118px;top:470px;width:390px;padding:16px 0 16px 58px}
+#evores.go{display:block;animation:appear .8s 1.5s ease-out both}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+#evores:before{content:"";position:absolute;inset:-60px -30px;background:#090303;-webkit-mask:var(--brush) center/125% 190% no-repeat;mask:var(--brush) center/125% 190% no-repeat}
+#evores>*{position:relative}
+#evores h2{font-size:24px;color:#f3bf4d;margin-bottom:6px}
+
+/* HUD */
+#s_hud .plate{left:767px;top:46px}
+#hudgold{position:absolute;left:762px;top:3px;height:32px;z-index:2}
+#events{position:absolute;left:1650px;top:357px;width:254px;height:466px;overflow:hidden;padding:4px 6px;background:url(vanilla/ui/skins/default/panel_back_tile.png) center/270px 482px}
+.ev{display:flex;gap:10px;height:76px;align-items:center;font-size:16px;line-height:20px;color:#d9a35a}.ev b{font-weight:400;color:#f3e6cc}
+.ev i{width:50px;height:50px;background:url(vanilla/ui/skins/wh3_dae_main_dae_daemons/dp_body_part_frame.png) center/100% 100%;position:relative;flex:none}.ev i img{position:absolute;left:13px;top:13px;width:24px}
+#hudturn{position:absolute;left:1766px;top:912px;width:90px;height:90px}
+
+/* 其它 */
+#back{position:absolute;left:4px;top:1026px;width:50px;height:50px;background:url(vanilla/ui/skins/warhammer3/button_round_large_frame.png) center/100% 100%,url(vanilla/ui/skins/default/button_round_large_active.png) center/100% 100%}
+#back img{width:46px;margin:2px}
+#back:hover{filter:brightness(1.3)}
+#tip{position:absolute;display:none;z-index:50;max-width:400px;min-width:180px;padding:6px 10px 8px;border:14px solid transparent;border-image:url(vanilla/ui/skins/default/tooltip_frame.png) 14 fill/14px stretch;pointer-events:none}
+.tt{font-size:18px;font-weight:600;color:#f6e7c6}.ts{font-size:15px;color:#b9a98d}
+.tcard{display:block;width:84px;height:182px;margin:6px 0}
+#tip .bad{font-size:16px}
+#toast{position:absolute;left:510px;top:330px;width:900px;min-height:150px;padding:30px 0;text-align:center;opacity:0;pointer-events:none;z-index:20}
+#toast:before{content:"";position:absolute;inset:-30px 0;background:#0a0504;-webkit-mask:var(--brush) center/120% 130% no-repeat;mask:var(--brush) center/120% 130% no-repeat}
+#toast>*{position:relative}#toast h2{font-size:26px;margin-bottom:6px;color:#f3bf4d}#toast .fx{justify-content:center}
+#toast.go{animation:tst 3.6s ease both}
+@keyframes tst{0%{opacity:0;transform:scale(1.06)}8%,80%{opacity:1;transform:none}100%{opacity:0}}
+#demo{position:absolute;left:24px;top:116px;height:26px;display:flex;gap:14px;align-items:center;padding:0 12px;background:#111;font-size:15px;color:#999;z-index:30;text-shadow:none}
+#demo b{font-weight:400;color:#ccc}#demo a{color:#ddd}#demo a:hover{color:#fff}
+
+.upgrade #res .pill:not(.gold){display:none}
+#title h1{position:relative;top:3px}
+.track:before{content:"";position:absolute;left:30px;right:30px;top:26px;height:3px;background:url(vanilla/ui/skins/default/separator_line.png) center/100% 100%}
+#ritual{background-size:300px 46px}
+.hint{margin-top:6px;font-size:16px;color:#cbbd9f}
+.bn,.bf{text-shadow:0 0 2px #000,0 0 4px #000,0 1px 5px #000,0 0 8px #000}
