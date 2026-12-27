@@ -35,7 +35,7 @@ const V=[
 V.sort((a,b)=>Number(low.has(a[0]))-Number(low.has(b[0])));
 const firstLow=V.find(v=>low.has(v[0]));
 const P=[['tenka','献城'],['upgrade','兵种升级'],['evolve','蜕变'],['hud','战役界面']];
-const $=s=>document.querySelector(s),live=new Map();let cur=0,pg='tenka';
+const $=s=>document.querySelector(s),live=new Map();let cur=0,pg='upgrade';
 const url=(n,p)=>`v${n}/index.html#${n===1&&p==='evolve'?'upgrade-evolve':p}`;
 $('#bar').innerHTML='<button data-v="0">总览</button>'+V.map(v=>`${v===firstLow?'<small style="color:#c9bda9;margin-left:10px">低优先度</small>':""}<button data-v="${v[0]}">v${v[0]} ${v[1]}</button>`).join('')+'<span class="sp"></span><span id="jump">直达'+P.map(p=>`<button data-j="${p[0]}">${p[1]}</button>`).join('')+'<button data-j="reset">重开本版</button></span>';
 $('#home').innerHTML=`<h1>天下布武与兵种升级 · 十版总览</h1>
@@ -49,7 +49,7 @@ function load(n,p){live.get(n)?.remove();live.delete(n);const f=document.createE
 function show(n,p){cur=n;const h=!n;$('#home').hidden=!h;$('#home').style.display=h?'':'none';$('#view').hidden=$('#note').hidden=h;$('#jump').style.visibility=h?'hidden':'';
  document.querySelectorAll('#bar [data-v]').forEach(b=>b.classList.toggle('on',+b.dataset.v===n));
  if(!h){const v=V.find(x=>x[0]===n);$('#note').innerHTML=`<b>长处</b>　${v[3]}　<b>不足</b>　${v[4]}`;
-  let f=live.get(n);if(!f||p)f=load(n,p||'tenka');else{live.delete(n);live.set(n,f)}
+  let f=live.get(n);if(!f||p)f=load(n,p||pg);else{live.delete(n);live.set(n,f)}
   live.forEach((x,k)=>x.classList.toggle('on',k===n))}
  history.replaceState(null,'',n?`#v${n}${p?'-'+p:''}`:'#')}
 function jump(p){const f=live.get(cur);if(p==='reset'||p==='evolve')return show(cur,p==='reset'?'tenka':p);
@@ -57,5 +57,5 @@ function jump(p){const f=live.get(cur);if(p==='reset'||p==='evolve')return show(
  const w=f.contentWindow,b=new URL(`v${cur}/index.html`,location.href).href;w.location.replace(b+'#_');setTimeout(()=>w.location.replace(b+'#'+p),80)}
 function page(p){pg=p;document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));document.querySelectorAll('.c img').forEach(i=>i.src=`总览_img/v${i.dataset.v}_${p}.jpg`)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-v],[data-j],[data-p]');if(!t)return;if(t.dataset.p)page(t.dataset.p);else if(t.dataset.j)jump(t.dataset.j);else{const n=+t.dataset.v;show(n,t.tagName==='IMG'?pg:undefined)}});
-page('tenka');const m=location.hash.match(/^#v(\d+)(?:-(\w+))?$/);show(m?+m[1]:0,m&&m[2]);
+page(pg);const m=location.hash.match(/^#v(\d+)(?:-(\w+))?$/);show(m?+m[1]:0,m&&m[2]);
 </script></body></html>
