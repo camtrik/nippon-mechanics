@@ -20,7 +20,7 @@ table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}td,th{t
 </style></head><body>
 <div id="bar"></div><div id="note" hidden></div><div id="home"></div><div id="view" hidden></div>
 <script>
-// 按推荐名次排列
+const low=new Set([7,8,3,6]);
 const V=[
 [7,'四席','NB3','四具被邪神侵染的空甲胄当面出价，冷落的神会加价；整幅蜕变插画和完整数值表。最贴「和四神对赌」。','只有 15 城，棋子位置不对应地理。','2 / 5 / 9','均势 1/3/5 有奖，3 城解除宿敌互斥','只做浪人'],
 [9,'天下布武屏风','Codex','献城后那块屏风景物直接被腐化；宿敌的手整副翻成牌背。','牌上只有图标和数值；20 城，位置与地理不符；近战能拿到远程牌。','2 / 4 / 7','每回合限献 1 城','步兵、骑兵两线'],
@@ -32,16 +32,17 @@ const V=[
 [6,'四神旗帐','Codex','献城代价和限次写得最完整；升级是往兵背上插五面旗。','升级页像列表，兵牌发糊。','2 / 4 / 6 / 9','四神各 4 城时宿敌可共存；旗可拔，不退资源','只做浪人'],
 [1,'四神牌桌','NB3','中央古地图染色插旗，升级抽花札；22 城按 IEE 坐标。','四角面板偏空；地图转了 90 度；没有海外城。','2 / 4 / 6 / 9','10 回合后可改献','步兵、骑兵两线'],
 [2,'金屏献城','NB3','直接点旗献城，操作最省事；顶栏最干净。','蜕变弹窗朴素；只有 16 城；任何兵都能变骑兵。','2 / 4 / 7 / 10','每 2 城专属部队上限 +1','只做骑兵']];
+V.sort((a,b)=>Number(low.has(a[0]))-Number(low.has(b[0])));
+const firstLow=V.find(v=>low.has(v[0]));
 const P=[['tenka','献城'],['upgrade','兵种升级'],['evolve','蜕变'],['hud','战役界面']];
 const $=s=>document.querySelector(s),live=new Map();let cur=0,pg='tenka';
 const url=(n,p)=>`v${n}/index.html#${n===1&&p==='evolve'?'upgrade-evolve':p}`;
-$('#bar').innerHTML='<button data-v="0">总览</button>'+V.map(v=>`<button data-v="${v[0]}">v${v[0]} ${v[1]}</button>`).join('')+'<span class="sp"></span><span id="jump">直达'+P.map(p=>`<button data-j="${p[0]}">${p[1]}</button>`).join('')+'<button data-j="reset">重开本版</button></span>';
+$('#bar').innerHTML='<button data-v="0">总览</button>'+V.map(v=>`${v===firstLow?'<small style="color:#c9bda9;margin-left:10px">低优先度</small>':""}<button data-v="${v[0]}">v${v[0]} ${v[1]}</button>`).join('')+'<span class="sp"></span><span id="jump">直达'+P.map(p=>`<button data-j="${p[0]}">${p[1]}</button>`).join('')+'<button data-j="reset">重开本版</button></span>';
 $('#home').innerHTML=`<h1>天下布武与兵种升级 · 十版总览</h1>
-<p class="rec">按我的推荐名次排列。点图或顶部版名进入可点击的预览，切走再回来会保留最近三版的进度。</p>
-<p class="rec"><b>合并建议</b>　献城页用 v7，补齐 22 城；更看重城的位置就用 v9。升级页用 v8 的五扇屏。蜕变用 v7 的整幅插画。顶栏参考 v2，献城代价和限次参考 v6。</p>
+<p class="rec">点图或顶部版名进入可点击的预览，切走再回来会保留最近三版的进度。</p>
 <div id="pg">${P.map(p=>`<button data-p="${p[0]}">${p[1]}</button>`).join('')}</div>
-<div id="grid">${V.map((v,i)=>`<div class="c"><img data-v="${v[0]}" alt="v${v[0]} ${v[1]}"><h3>${i+1}. v${v[0]} ${v[1]}<small>${v[2]==='NB3'?'Nano Banana 3':'Codex image'}</small></h3><p><b>长处</b>　${v[3]}</p><p><b>不足</b>　${v[4]}</p></div>`).join('')}</div>
-<h2>规则差异</h2><table><tr><th>版本</th><th>里程碑（城数）</th><th>特有规则</th><th>色孽去向</th></tr>${V.map(v=>`<tr><td>v${v[0]} ${v[1]}</td><td>${v[5]}</td><td>${v[6]}</td><td>${v[7]}</td></tr>`).join('')}</table>
+<div id="grid">${V.map(v=>`${v===firstLow?'<h2 style="grid-column:1/-1">低优先度</h2>':""}<div class="c"><img data-v="${v[0]}" alt="v${v[0]} ${v[1]}"><h3>v${v[0]} ${v[1]}<small>${v[2]==='NB3'?'Nano Banana 3':'Codex image'}</small></h3><p><b>长处</b>　${v[3]}</p><p><b>不足</b>　${v[4]}</p></div>`).join('')}</div>
+<h2>规则差异</h2><table><tr><th>版本</th><th>里程碑（城数）</th><th>特有规则</th><th>色孽去向</th></tr>${V.map(v=>`<tr><td>v${v[0]} ${v[1]}${low.has(v[0])?" · 低优先度":""}</td><td>${v[5]}</td><td>${v[6]}</td><td>${v[7]}</td></tr>`).join('')}</table>
 <h2>六版以上做法一致，可以考虑直接定案</h2><p>失城后计数回落，已领的里程碑不收回。只有同神 5 张才蜕变，混搭只留词条。专属部队上限随献城增加。四神均衡献城另有奖励。</p>
 <h2>还没验证</h2><p>十版都没进游戏试过，联机和界面实装没验证，数值没做平衡。</p>`;
 function load(n,p){live.get(n)?.remove();live.delete(n);const f=document.createElement('iframe');f.src=url(n,p);f.title='v'+n;$('#view').append(f);live.set(n,f);while(live.size>3){const k=live.keys().next().value;live.get(k).remove();live.delete(k)}return f}
