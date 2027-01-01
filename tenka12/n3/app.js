@@ -270,7 +270,7 @@ addEventListener('resize',fit);
 $('#stage').addEventListener('click',e=>{ const t=e.target.closest('[data-act]'); if(!t||busy&&!t.closest('#ritual')) return; $('#tip').style.display='none'; $('#tip')._t=null; ACT[t.dataset.act](t) });
 $('#stage').addEventListener('mousemove',e=>{ showTip(e);
   const q=e.target.closest?.('.gift'), k=q&&!S.unitList[S.unit].s[+q.dataset.slot]&&!S.unitList[S.unit].s.includes(RIVAL[q.dataset.g])?q.dataset.slot+q.dataset.g:null; if(k===preview) return; preview=k;
-  $$('.pv').forEach(x=>x.style.opacity=0); if(k){ const s=$(`#slot${k[0]} .pv`); if(s){ s.style.backgroundImage=`url(${I('pan_'+k.slice(1))})`; s.style.opacity=.7 } }
+  $$('.pv').forEach(x=>x.style.opacity=0); if(k){ const s=$(`#slot${k[0]} .pv`); if(s){ s.style.backgroundImage=fixUrl(`url(${I('pan_'+k.slice(1))})`); s.style.opacity=.7 } }
   });
 /* 指着献祭按钮时，顶栏先显示献祭后的计数 */
 let pg=null; $('#stage').addEventListener('mouseover',e=>{ if(S.view!='campaign') return; const b=e.target.closest?.('[data-act="sac"]'), g=b?b.dataset.g:null; if(g===pg) return; pg=g; const c=S.city.find(x=>x.id==S.sel);
