@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width">
+<title>灭法钟</title>
+<script src="fonts/sans.js"></script>
+<script src="e/pack_img.js"></script>
+<script src="shim2.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <section id="v-campaign">
+    <div id="map"></div>
+    <div id="cities"></div>
+
+    <div id="tl"><div class="bar"></div><div class="corner"></div><div id="tl-btns"></div></div>
+    <div id="tc">
+      <div class="gold"><img data-pack="img/icon_treasury.png" alt=""><b id="gold"></b><span>(</span><img data-pack="img/icon_income_plus.png" alt=""><i id="income"></i><span>)</span></div>
+      <div id="score"></div>
+    </div>
+    <button id="tc-bell"><img data-pack="img/icon_bell.png" alt=""></button>
+    <div id="tr"></div>
+    <div id="tr-btns"></div>
+
+    <div id="mini"><div class="pic"></div><div id="cam"></div><div class="fr"></div></div>
+    <div id="feed"><h3>事件信息</h3><div id="feed-list"></div></div>
+
+    <div id="strip"><i></i></div><div id="strip2"><i></i></div>
+    <div id="prov">
+      <div class="body"></div>
+      <div class="ttl" id="prov-name"></div><button class="cyc p" id="cyc-p"></button><button class="cyc n" id="cyc-n"></button>
+      <div id="prov-cities"></div>
+    </div>
+    <div id="toolbar"></div>
+
+    <div id="info">
+      <div class="sec" id="sec-off">
+        <h3>城市献祭</h3>
+        <div class="who"><b id="off-city"></b><span id="off-state"></span></div>
+        <div id="off-btns"></div>
+        <button class="mbtn" id="open-bell"><img data-pack="img/icon_bell_38.png" alt="">灭法钟</button>
+      </div>
+      <div class="sec" id="sec-inc"><h3>收入</h3>
+        <p><img data-pack="img/icon_income_plus.png" alt=""><span id="inc-v"></span></p>
+        <p class="dim"><img data-pack="img/checkbox_selected.png" alt="">搜集收入</p></div>
+      <div class="sec" id="sec-ctl"><h3>掌控力</h3>
+        <img class="f" data-pack="img/icon_public_order_neutral.png" alt=""><div class="cbar"></div><div class="ctrk"></div><img class="up" data-pack="img/icon_public_order_arrow_up.png" alt=""><b>4</b></div>
+      <div class="sec" id="sec-cor"><h3>腐蚀</h3><div id="cor"></div></div>
+      <div class="fr"></div>
+    </div>
+
+    <div id="dial">
+      <div id="dial-btns"></div>
+      <button id="endturn"><img data-pack="img/icon_end_turn_notification_none.png" alt=""></button>
+      <button id="skip"><i></i></button>
+      <div class="note">结束回合</div>
+      <div class="turn"><img data-pack="img/icon_hourglass.png" alt=""><b id="turn"></b></div>
+    </div>
+    <div id="mapfx"></div>
+  </section>
+
+  <section id="panel">
+    <div class="page" id="v-tenka">
+      <div class="art"></div>
+      <div id="heat"></div>
+      <div id="bell-fx"></div>
+      <div id="zones"></div>
+      <div id="union"></div>
+    </div>
+    <div class="page" id="v-upgrade">
+      <div class="art"></div>
+      <div id="blocks"></div>
+      <div id="stagebox">
+        <div id="fx-back"></div>
+        <div id="ucard"></div>
+        <div id="bell"><div id="sockets"></div></div>
+        <div id="fx-front"></div>
+      </div>
+      <div id="uname"></div>
+      <div id="army"></div>
+    </div>
+    <div class="head"></div>
+    <div class="frame"></div>
+    <div class="title">灭法钟</div>
+    <div class="tabs"><button class="tab" id="tab-tenka">天下布武</button><button class="tab" id="tab-upgrade">兵种升级</button></div>
+    <div class="okf"></div><button class="rb rb-l" id="close"><img data-pack="img/icon_check.png" alt=""></button>
+  </section>
+
+  <section id="modal"></section>
+  <div id="tip"></div>
+</div>
+<script src="e/data.js"></script>
+<script src="e/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>天下布武与兵种升级 · 十二版预览</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#17130f;color:#ddd3c2;font:16px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:22px 16px 56px}
+h1{font-size:32px;line-height:1.15;margin:0 0 8px;color:#f0d6a0}
+h2{font-size:23px;line-height:1.25;margin:0 0 4px;color:#f0d6a0}
+h4{font-size:16px;margin:16px 0 2px;color:#f0d6a0}
+p{margin:0 0 4px;max-width:68ch}
+.con{color:#a99c88}
+section{padding-top:36px}
+.old{margin-top:64px;padding-top:28px;border-top:1px solid #40372c}
+.extra{display:flex;gap:18px;flex-wrap:wrap}.extra a{color:#e2b070;padding:6px 0}
+.shots{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;margin:12px 0 6px}
+.shots.four{grid-template-columns:1fr 1fr;grid-template-rows:auto}.shots.four a:first-child{grid-row:auto;grid-column:auto}
+.shots a{position:relative;display:block;color:#f3ead6;text-decoration:none;background:#000}
+.shots a:first-child{grid-row:1/3}
+.shots img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.shots span{position:absolute;left:0;bottom:0;padding:3px 12px 4px;background:#17130f;font-size:15px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #e2b070;outline-offset:2px}
+summary{padding:10px 0;cursor:pointer;color:#e2b070}
+details ul{padding-left:1.2em;margin:4px 0;max-width:72ch}
+table{border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}td,th{border-bottom:1px solid #40372c;padding:5px 10px 5px 0;text-align:left;vertical-align:top}
+#v{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr;background:#000;z-index:5}
+#v[hidden]{display:none}
+#bar{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center;background:#241d16;padding:2px 6px}
+#bar button{font:inherit;font-size:15px;line-height:1.2;min-height:44px;padding:0 11px;border:0;background:none;color:#ddd3c2;cursor:pointer;white-space:nowrap}
+#bar button.on{background:#7c1f16;color:#fff}
+#name{flex:1;text-align:center;color:#f0d6a0;white-space:nowrap;min-width:92px}
+.g{display:flex;align-items:center}
+#area{position:relative;overflow:auto;display:flex;overscroll-behavior:contain}
+#size{position:relative;flex:none;margin:auto;background:#000 center/100% 100% no-repeat}
+#size iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
+#size img{position:absolute;top:0;left:0;transform-origin:0 0}
+#msg{position:absolute;left:0;right:0;bottom:0;padding:8px;text-align:center;background:#241d16;pointer-events:none}
+@media(max-width:600px){.shots{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:8px}.shots a:first-child{grid-row:auto;grid-column:1/3}h1{font-size:28px}
+ #bar .g{flex:1 1 100%;justify-content:space-between}#bar .g button{padding:0 9px}}
+@media(max-height:520px) and (orientation:landscape){#v{grid-template:1fr/auto 1fr}#bar{flex-direction:column;flex-wrap:nowrap;width:104px;overflow-y:auto;padding:0}#bar .g{flex-direction:column;align-items:stretch;width:100%}#bar #ver{flex-direction:row;flex-wrap:wrap;justify-content:space-between}#name{order:-1;flex:1 0 100%;font-size:13px}#bar button{min-height:40px;padding:0 8px;font-size:14px}#rot{display:none}}
+@media(orientation:landscape){#rot{display:none}}
+</style></head>
+<body>
+<main>
+<h1>天下布武十二版预览</h1>
+<p>点任意一张图，直接进入那一版操作。献祭、过回合、贴牌、蜕变都能点。</p>
+<p class="con">鼠标停在图标上会出提示框。顶栏可以切画面、换上一版或下一版，方便对比。花费、加成和里程碑都是各版自定的示例。</p>
+<section id="a"><h2>A 四神弈局</h2><p>一张从火场拖出来的围棋盘，四神各据一角，久世家纹压在天元。献一城落一子，里程碑刻在交叉点上，后期四色在中腹相接。兵种升级是棋盘拉近，五张赐福连成一线。Nano Banana 3 出图。</p><p class="con">不足：棋子像徽章，少了围棋子的厚度。落点只表示数量，容易让人以为位置有讲究。</p><div class="shots four"><a href="#a-tenka"><img src="shots/a-tenka.jpg" alt="A 天下布武" width="1280" height="720" loading="lazy"><span>天下布武</span></a><a href="#a-late"><img src="shots/a-late.jpg" alt="A 后期画面（静态图）" width="1280" height="720" loading="lazy"><span>后期画面（静态图）</span></a><a href="#a-campaign"><img src="shots/a-campaign.jpg" alt="A 战役小面板" width="1280" height="720" loading="lazy"><span>战役小面板</span></a><a href="#a-upgrade"><img src="shots/a-upgrade.jpg" alt="A 兵种升级" width="1280" height="720" loading="lazy"><span>兵种升级</span></a></div><details><summary>机制说明</summary><h4>构思</h4>
+<p>「大博弈」的「弈」就是围棋。天下是一张从火场里拖出来的十九路棋盘，四神各据一角，久世景隆的家纹子压在天元。献一座城，就替那位神在他的角上落一子。开局只有几颗子，后期四色在中腹相遇，两头都像一盘真棋。城名长短、城数多少都不影响画面。
+里程碑刻在盘面的交叉点上，离下一个奖励还差几子，数得出来，最后一个紧挨天元。恐虐对色孽、奸奇对纳垢正好是两条对角线，和互斥关系一致。
+兵种升级是同一张棋盘拉近：五张赐福牌连成一线，五子同色就蜕变。左侧小面板的四个圆钮也按棋盘四角排列。四角神位在两页里位置不变，天下布武页写加成和里程碑，兵种升级页换成五张赐福牌。</p>
+<h4>我补的机制决定（数值都是占位）</h4>
+<ul>
+<li>献祭花金钱，1000 + 该神现有献城数 × 250，越偏一神越贵。不限回合次数。</li>
+<li>首次献祭立即得 20 点赐福，行省首府 30。持有期间每回合 1 点，首府 2 点。献城后所在行省增加该神腐蚀，普通城 4，首府 8。</li>
+<li>允许改献：重新花钱，数字从旧神挪到新神，没有立即赐福，已发过的里程碑不再发。</li>
+<li>失城：数字实时减一，棋子提走，已领奖励不收回。夺回后可再献，没有立即赐福。</li>
+<li>每点加成：恐虐按设计书。奸奇远程伤害、弹药容量各 +1%，纳垢生命值、伤亡补员速率各 +1%，色孽冲锋加成、洗劫与掳掠城镇收入各 +1%。</li>
+<li>每神里程碑 5 / 12 / 20 / 30 / 45 城：招募一队专属部队、装备、战旗、部队容量 +2、战役级增益。</li>
+<li>四神各达 3 / 10 / 20 / 30 城时魔刀解一道封印，奖励只给久世景隆，留给想四家平衡的玩家。</li>
+<li>赐福牌每神五张，各有固定词条，花费 10 / 15 / 20 / 25 / 30。每张只能贴一次，顺序不限，本回合可撤销。</li>
+<li>不限底子兵种。五张同神后按「蜕变」才变身，词条保留，之后不能再贴。领主和英雄不进这一页。</li>
+</ul>
+<h4>实装要注意</h4>
+<ul>
+<li>棋子落点是写死的顺序表（<code>site/board.js</code>），只表现数量，不让玩家选点，提示框里也没有位置加成。每神最多画 79 子，中线由两侧的神交替占，再多只涨数字。</li>
+<li>twui 里 361 个交叉点做成预置槽位，按序号显隐和换图即可，不要动态创建。</li>
+<li>贴牌、蜕变、献祭都要走同步事件。兵牌 20 张时要压叠显示。</li>
+<li>顶栏四神计数是一个资源条组件，点击打开大界面。</li>
+<li>后期演示：<code>index.html?late#tenka</code>。</li>
+</ul></details></section>
+<section id="b"><h2>B 隔世障子</h2><p>景隆背对玩家坐在古刹里，隔着四扇纸障和四神谈价。开局只见纸上神影，献一城烧穿一格，露出后面的魔域。兵种升级用同一种纸障，集齐五张后新部队现身。Nano Banana 3 出图。</p><p class="con">不足：奸奇的神影低着头，看不出鸟喙，四扇里最难认。</p><div class="shots four"><a href="#b-tenka"><img src="shots/b-tenka.jpg" alt="B 天下布武" width="1280" height="720" loading="lazy"><span>天下布武</span></a><a href="#b-late"><img src="shots/b-late.jpg" alt="B 后期画面（静态图）" width="1280" height="720" loading="lazy"><span>后期画面（静态图）</span></a><a href="#b-campaign"><img src="shots/b-campaign.jpg" alt="B 战役小面板" width="1280" height="720" loading="lazy"><span>战役小面板</span></a><a href="#b-upgrade"><img src="shots/b-upgrade.jpg" alt="B 兵种升级" width="1280" height="720" loading="lazy"><span>兵种升级</span></a></div><details><summary>机制说明</summary><p><strong>构思</strong>：景隆背对玩家坐在焚毁的古刹里，隔着四扇纸障与四神谈价。纸障完整时，只看得到纸上的神影。每献一座城，对应那扇纸障就烧穿一格，露出后面的魔域。每行五格，粗横木就是里程碑，差几座一眼能数。烧满 40 格，神就完整地站在门后。恐虐对色孽、奸奇对纳垢，左右对坐。兵种升级用同一扇纸障：纸上是部队的影子，每贴一张赐福牌烧掉五分之一，集齐五张，纸障拉开，蜕变后的部队站在后面。</p>
+<h4>我补的机制决定</h4>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>献祭花费</td>
+<td>国库 1000，该神每有一座祭城 +200。专供一神越来越贵</td>
+</tr>
+<tr>
+<td>产出</td>
+<td>首次献祭立即 30 赐福，持有期间每座每回合 5</td>
+</tr>
+<tr>
+<td>改献</td>
+<td>允许，花费加倍，不给立即奖励，旧神 -1、新神 +1</td>
+</tr>
+<tr>
+<td>失城</td>
+<td>计数按当前持有的祭城算，失城即减，夺回后恢复归属。已领的里程碑不收回，也不重复领</td>
+</tr>
+<tr>
+<td>每点加成</td>
+<td>奸奇：远程威力、远程破甲伤害各 +1%。纳垢：生命值、伤亡补充率各 +1%。色孽：冲锋加成、移动速度各 +1%。移动速度建议设上限，40 点偏高</td>
+</tr>
+<tr>
+<td>里程碑</td>
+<td>每神 5 / 10 / 20 / 30 / 40：招募一队专属部队、战旗、专属部队容量 +4、专属装备、全派系增益。40 以后只涨每点加成</td>
+</tr>
+<tr>
+<td>四神俱献</td>
+<td>取四神里最低的数，到 1 / 5 / 10 / 20 各解封一层魔刃，只强化景隆本人，给平衡打法一个回报</td>
+</tr>
+<tr>
+<td>赐福牌</td>
+<td>每神固定五张，花费 10 / 15 / 20 / 25 / 30，同一张不能重复贴，所以凑齐一行就是蜕变</td>
+</tr>
+<tr>
+<td>蜕变</td>
+<td>任何兵牌都能蜕变，兵种直接换成该神部队，词条保留，不可逆。第五张前会弹确认框</td>
+</tr>
+</tbody>
+</table>
+<h4>实装注意</h4>
+<ul>
+<li>祭城归属存成城市级存档，计数由归属现算，不单独存。首献标记、里程碑标记各存一份。献祭、改献、贴牌都走同步事件。</li>
+<li>纸障是 40 个固定格子，格子换状态图就行，不随城市数量增加控件。神影和魔域各一张整图，按格子裁切显示。</li>
+<li>里程碑的部队受容量限制，满编时要先存着，界面上留「待领取」。这版预览没做。</li>
+<li>蜕变换兵种要保留经验和人数比例。任意兵种都能变成骑兵，数值差要在花费上补，或者限定底子兵种。</li>
+<li>悬停提示里的城名是占位，实装用地区名。四神数字、加成、下一里程碑都常驻显示，不依赖提示框。</li>
+<li>里程碑与词条里的战旗、装备、技能名都是暂名。</li>
+</ul></details></section>
+<section id="c"><h2>C 万灯会</h2><p>废寺前立着四座熄灭的五重塔，献一城点一盏灯，一重点满整重塔亮起，就是一个里程碑。兵种升级是一张兵牌分五重，自下而上贴牌。Nano Banana 3 出图。</p><p class="con">不足：和 D 版都用了五重塔，构图偏对称。超过三十城后塔不再变化。</p><div class="shots four"><a href="#c-tenka"><img src="shots/c-tenka.jpg" alt="C 天下布武" width="1280" height="720" loading="lazy"><span>天下布武</span></a><a href="#c-late"><img src="shots/c-late.jpg" alt="C 后期画面（静态图）" width="1280" height="720" loading="lazy"><span>后期画面（静态图）</span></a><a href="#c-campaign"><img src="shots/c-campaign.jpg" alt="C 战役小面板" width="1280" height="720" loading="lazy"><span>战役小面板</span></a><a href="#c-upgrade"><img src="shots/c-upgrade.jpg" alt="C 兵种升级" width="1280" height="720" loading="lazy"><span>兵种升级</span></a></div><details><summary>机制说明</summary><p><strong>构思</strong>：焚寺之后，魔王把佛门的献灯法会原样搬给了四神。废寺前立着四座熄灭的五重塔，每献一城，就在那位神的塔檐下点一盏灯。一重的灯点满，整重塔亮起，这一重的里程碑奖励到手；五重全明，塔顶燃起魔焰。灯数就是城数，塔亮到哪一重就是里程碑走到哪一步，四塔并立就是四神的比分，底下那条铜梁写着 2 : 1 : 0 : 1。开局是一排黑塔零星几点灯，后期满山灯火，不需要给任何一座城单独画图。兵种升级守同一个规矩：一张兵牌也是五重，赐福牌自下而上贴，五重同神就蜕变。宿敌在画面上左右相对（恐虐对色孽，奸奇对纳垢），贴了一边，对面就被锁链封住。</p>
+<h4>我补的机制决定</h4>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>献祭花费</td>
+<td>金币 1000，该神每有一座祭城再加 250，封顶 5000。偏爱一神越来越贵，均衡便宜但里程碑来得慢</td>
+</tr>
+<tr>
+<td>赐福资源</td>
+<td>首次献祭立即 +30，持有期间每城每回合 +5。四神各一种</td>
+</tr>
+<tr>
+<td>改祭</td>
+<td>已献的城可以改献别的神，照付花费，数字转移，不再给立即奖励</td>
+</tr>
+<tr>
+<td>失城</td>
+<td>数字按现有祭城算，失城就灭一盏灯、加成回落；已领的里程碑不收回，夺回后也不重发</td>
+</tr>
+<tr>
+<td>每点加成（全派系部队）</td>
+<td>恐虐近战威力、近战破甲伤害 +1%（已定）；奸奇远程伤害、弹药量 +1%；纳垢生命值、伤亡补员率 +1%；色孽移动速度、冲锋加成 +1%（移速建议实测后设上限）</td>
+</tr>
+<tr>
+<td>里程碑</td>
+<td>3 / 7 / 12 / 20 / 30 城，四神相同。一重招募一队专属部队，二重专属物品，三重战役增益，四重部队容量 +3，五重全军被动</td>
+</tr>
+<tr>
+<td>赐福牌</td>
+<td>每神五种各一张，花费 15 / 20 / 25 / 30 / 35，合计 125。贴上不可撤换，同一张牌不能重复贴。效果见 <code>site/data.js</code></td>
+</tr>
+<tr>
+<td>蜕变</td>
+<td>五张同神立即蜕变并保留五条词条，任何非领主英雄的兵牌都可以；混搭满五张只留词条。里程碑招募来的专属部队自带五张牌</td>
+</tr>
+</tbody>
+</table>
+<p>预览初始为 2 : 1 : 0 : 1（浮世、月落之塔、故隐里和巴格），选中的刀武士已贴三张恐虐牌。献一城、结束一回合、贴两张牌即可看到蜕变。左上角圆箭头按钮重置。<code>index.html?late#tenka</code> 是后期状态。</p>
+<h4>实装注意</h4>
+<ul>
+<li>塔是两张同位贴图（灭、亮）加一张灯贴图。twui 里亮图按里程碑切五档高度裁切，或直接切成五条；灯是 30 个固定坐标的小组件，按数字开关可见，坐标在 <code>data.js</code> 的 <code>TOWER</code>。</li>
+<li>计数、资源、花费和献祭都要走同步事件，界面只读共享状态。30 城以后数字照涨，塔不再变化。</li>
+<li>灯焰闪烁、塔顶魔焰和蜕变火柱现在用滤色叠加，twui 里用带 alpha 的版本或粒子。</li>
+<li>顶栏四个圆盘和神纹底座是原版统合权威那套贴图（<code>auth_counter_frame_*</code>），尺寸 74x67，可直接用。</li>
+<li>祭城名单只在悬停提示里出现，先列十座，其余写总数，不受城名长短影响。</li>
+</ul></details></section>
+<section id="d"><h2>D 逆燃五重塔</h2><p>古刹烧剩四座五重塔，献一城，火线往上爬一截，火过之处长成该神的塔，一层就是一个里程碑。兵种升级是给部队立一座小塔，贴一张牌长一层。Codex 出图。</p><p class="con">不足：生成的塔比背景更锐利，焦塔不够残破。</p><div class="shots four"><a href="#d-tenka"><img src="shots/d-tenka.jpg" alt="D 天下布武" width="1280" height="720" loading="lazy"><span>天下布武</span></a><a href="#d-late"><img src="shots/d-late.jpg" alt="D 后期画面（静态图）" width="1280" height="720" loading="lazy"><span>后期画面（静态图）</span></a><a href="#d-campaign"><img src="shots/d-campaign.jpg" alt="D 战役小面板" width="1280" height="720" loading="lazy"><span>战役小面板</span></a><a href="#d-upgrade"><img src="shots/d-upgrade.jpg" alt="D 兵种升级" width="1280" height="720" loading="lazy"><span>兵种升级</span></a></div><details><summary>机制说明</summary><h4>构思</h4>
+<p>景隆当年被困死的浮世古刹，烧剩四座五重塔的焦骨。每献一座城，对应那座塔的火线往上爬一截，火过之处塔身重新长成该神的模样。塔高就是献城数，一层就是一个里程碑，未成的那层门洞里挂着所需城数和奖励图标。四塔两两相对，恐虐对色孽在外，奸奇对纳垢在内，景隆背身立在正中。</p>
+<p>兵种升级用同一套塔层。选中的部队脚下立一座小塔，一张赐福牌长一层。五层同神，相轮换成该神的样式，部队蜕变；混搭就是一座杂塔，相轮不变。</p>
+<p>战役左侧面板第一栏是「城市献祭」，四枚圆按钮各标花费，点后确认。下方「天下布武」按钮和回合盘旁的星形按钮都能打开大界面。</p>
+<h4>我补的机制决定</h4>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>献祭花费</td>
+<td>金币。首府 2000、其他城 1000，每给该神多献一城再加 100</td>
+</tr>
+<tr>
+<td>立即奖励</td>
+<td>首府 40、其他城 20 点该神赐福，每座城一生只领一次</td>
+</tr>
+<tr>
+<td>每回合产出</td>
+<td>首府 6、其他城 3</td>
+</tr>
+<tr>
+<td>改献别神</td>
+<td>允许，花费翻倍。旧神计数 -1，新神 +1，不再给立即奖励</td>
+</tr>
+<tr>
+<td>失城</td>
+<td>计数和每城加成按当前持有回落。已成的塔层和奖励不收回</td>
+</tr>
+<tr>
+<td>每城加成</td>
+<td>恐虐按设计书。奸奇：远程威力 +1%、魔法之风储量 +1。纳垢：生命值 +1%、伤亡补充率 +1%。色孽：移动速度 +1%、冲锋加成 +2%</td>
+</tr>
+<tr>
+<td>五层所需城数</td>
+<td>1、5、10、18、30</td>
+</tr>
+<tr>
+<td>五层奖励</td>
+<td>开启该神赐福牌；招募专属部队 1 队；专属装备或军旗；一条战役增益；再招募 3 队</td>
+</tr>
+<tr>
+<td>四神并献</td>
+<td>取四神最低值，到 1、3、6、10 各有一赏，鼓励左右逢源</td>
+</tr>
+<tr>
+<td>赐福牌</td>
+<td>每神五张，各贴一次。第 1 到 5 张依次花 10、15、20、25、30，与贴哪张无关</td>
+</tr>
+<tr>
+<td>蜕变</td>
+<td>任何普通兵种都可以，第五张要确认。人物不受赐福</td>
+</tr>
+</tbody>
+</table>
+<p>专属部队上限只约束招募，蜕变不占名额，数值待定。兵种和专属部队的属性数字是示意。</p>
+<h4>实装注意</h4>
+<ul>
+<li>每塔是 6 层图叠在一起（五层加相轮），每层两态：焦骨、该神。四神加焦骨共 30 张，外加共用台基。檐线位置写在 <code>build_assets.py</code> 的 <code>LINE</code>，四神图按同一组线切，混搭才能对齐。</li>
+<li>层内火线是裁切推进。twui 若不便裁切，可把每层预切成 3 到 4 档图，火焰条单独移动。</li>
+<li>献祭、改献、贴牌和里程碑发奖走同步事件，火线动画只在本机播。</li>
+<li>赐福是四种派系资源，献城数另存，不要用同一个资源，否则会被花掉。</li>
+<li>城名只出现在提示框，列前 12 座，其余写「另有 N 城」。</li>
+</ul></details></section>
+<section id="e"><h2>E 灭法钟</h2><p>景隆毁寺夺来的梵钟，钟面四区分属四神，献一城亮一颗乳钉，排满一排就是一个里程碑。兵种升级是部队站在钟下，钟沿嵌五张赐福，集齐后钟落火起、兵牌变身。Codex 出图。</p><p class="con">不足：左右两区按弧面压窄，乳钉偏小。开局钟面偏暗。</p><div class="shots four"><a href="#e-tenka"><img src="shots/e-tenka.jpg" alt="E 天下布武" width="1280" height="720" loading="lazy"><span>天下布武</span></a><a href="#e-late"><img src="shots/e-late.jpg" alt="E 后期画面（静态图）" width="1280" height="720" loading="lazy"><span>后期画面（静态图）</span></a><a href="#e-campaign"><img src="shots/e-campaign.jpg" alt="E 战役小面板" width="1280" height="720" loading="lazy"><span>战役小面板</span></a><a href="#e-upgrade"><img src="shots/e-upgrade.jpg" alt="E 兵种升级" width="1280" height="720" loading="lazy"><span>兵种升级</span></a></div><details><summary>机制说明</summary><p><strong>构思</strong>　久世景隆毁寺夺来的梵钟，做成派系大界面的主体。梵钟的钟面本来就分四区，每区排着乳钉。</p>
+<ul>
+<li><strong>天下布武</strong>：四区归四神。献一座城，那一区烧亮一颗乳钉，钟响一声。五排乳钉是 3、4、5、6、7 颗，排满一排就是一个里程碑（3、7、12、18、25）。那一区的钟铜也随城数从冷铁烧到透光、开裂。超过 25 座，旧乳钉从头重铸成带角的样子，里程碑接着是 28、32、37、43、50。四神宿敌在钟面上左右对称。</li>
+<li><strong>兵种升级</strong>：取能剧《道成寺》的「钟入」，人进钟下，出来已成鬼。钟吊在半空，部队站在钟下，赐福牌嵌进钟沿五个钉座。集齐同神五张，钟落、起火、再升起，兵牌已换成专属部队。左右四块赐福按宿敌相对，贴了一边，对面就上锁。</li>
+<li><strong>战役小面板</strong>：四个圆按钮标花费，确认后献祭。顶栏钟徽旁是四神计数，小面板、顶栏和回合盘都能打开大界面。</li>
+</ul>
+<h4>我补的机制决定</h4>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>献祭花费</td>
+<td>金币 1000，该神每已有一城再加 200，所以偏科越来越贵</td>
+</tr>
+<tr>
+<td>首次献祭</td>
+<td>立即得 20 点该神赐福，行省首府 40 点，每城一次</td>
+</tr>
+<tr>
+<td>每回合产出</td>
+<td>每城 5 点，行省首府 10 点</td>
+</tr>
+<tr>
+<td>改献</td>
+<td>可以花钱改给别的神，计数跟着转移，不再给首次奖励</td>
+</tr>
+<tr>
+<td>失城</td>
+<td>计数和每点加成实时回落，已领里程碑不收回，夺回不重复给奖（预览里没有失城操作）</td>
+</tr>
+<tr>
+<td>每点加成</td>
+<td>奸奇远程威力、法术威力各 +1%；纳垢生命值、伤亡补充率各 +1%；色孽移动速度、冲锋加成各 +1%</td>
+</tr>
+<tr>
+<td>单神里程碑</td>
+<td>招募专属部队、战旗、部队容量 +2、专属装备、全军加成</td>
+</tr>
+<tr>
+<td>四神均势</td>
+<td>按献城最少的一神算，各 1、3、6、10、15 座给派系加成，和钟心莲座对应</td>
+</tr>
+<tr>
+<td>赐福牌</td>
+<td>每神五张，花费 10、10、15、15、20，同一部队每张限一次，贴上不能取下</td>
+</tr>
+<tr>
+<td>蜕变</td>
+<td>任意非角色部队都可以，必须五张同神，保留经验和词条。领主与英雄不能贴</td>
+</tr>
+</tbody>
+</table>
+<h4>实装要注意</h4>
+<ul>
+<li>乳钉位置可预先算好写死在 twui 里，共 100 颗加 20 个里程碑圈，按数字切状态图。钟面三层图（冷、透光、开裂）只改不透明度，四区各用一张遮罩。</li>
+<li>钟落是一张钟图位移加两张火焰贴图，twui 动画能做。CSS 的滤色混合要换成带透明的火焰图，素材已经是透明底。</li>
+<li>顶栏计数、献祭和贴牌都要走同步事件，界面只发请求。</li>
+<li>效果文字里「毒素攻击」「法术威力」「伤亡补充率」等措辞没有对原版 loc 核过，接 DB 前要查。数值都没有做过平衡。</li>
+<li>城名在预览里直接写死，实装取游戏地名。</li>
+</ul></details></section>
+<section id="f"><h2>F 魔王参道</h2><p>黑山顶上是魔王城，四条石阶分属四神，献一城立一座鸟居，大鸟居是里程碑。兵种升级是大鸟居下挂五张赐福。Codex 出图。</p><p class="con">不足：靠近山顶的鸟居和里程碑数字偏小。</p><div class="shots four"><a href="#f-tenka"><img src="shots/f-tenka.jpg" alt="F 天下布武" width="1280" height="720" loading="lazy"><span>天下布武</span></a><a href="#f-late"><img src="shots/f-late.jpg" alt="F 后期画面（静态图）" width="1280" height="720" loading="lazy"><span>后期画面（静态图）</span></a><a href="#f-campaign"><img src="shots/f-campaign.jpg" alt="F 战役小面板" width="1280" height="720" loading="lazy"><span>战役小面板</span></a><a href="#f-upgrade"><img src="shots/f-upgrade.jpg" alt="F 兵种升级" width="1280" height="720" loading="lazy"><span>兵种升级</span></a></div><details><summary>机制说明</summary><p><strong>构思</strong>：山顶是景隆的魔王城，四条石阶参道通到城门，分属四神。每献一城，那位神的参道上就立起一座鸟居，从山脚一座座往上排；沿途发暗的大鸟居是里程碑，献够数就点亮。鸟居本来就是信众一座座捐的，同一张贴图沿路摆即可，不用给城单独画图。兵种升级页是同一座山上的一座大鸟居近景：五张赐福挂在注连绳上，部队从门下走过去换成专属部队。战役地图上被献的城旁边也立一座同款鸟居，左侧小面板顶上的鸟居圆钮是大界面入口。</p>
+<p><strong>看法</strong>：<code>site/index.html#campaign / #tenka / #upgrade</code>。战役左上角两个圆钮是重置、切到后期局面；也可用 <code>index.html?late#tenka</code> 直达后期。</p>
+<h4>我补的机制决定（设计书待定项）</h4>
+<ul>
+<li><strong>花费</strong>：国库，800 + 该神已献城数 x 200。押一位神越押越贵，四处下注便宜。</li>
+<li><strong>神恩</strong>（赐福资源的名字，四神各一种）：首献立即 +20，每座祭城每回合 +5。</li>
+<li><strong>改献</strong>：已献的城可付费改献别的神，计数跟着移，不再给立即奖励。</li>
+<li><strong>每点常驻加成</strong>：恐虐近战威力 +1%、近战破甲伤害 +1%（已定）；奸奇远程威力、远程破甲伤害各 +1%；纳垢生命值、伤亡补充率各 +1%；色孽冲锋加成 +2%、战役移动范围 +1%（实装建议封顶 30%）。</li>
+<li><strong>单神里程碑</strong> 3 / 6 / 10 / 15 / 25 城：招募一队专属部队、战旗或物品、部队上限 +2、派系增益、全军增益。25 城后每 10 城再招募一队。发过的不重发。</li>
+<li><strong>四神里程碑</strong> 取四个数字里最小的，1 / 3 / 6 / 10：每回合神恩各 +2、献城花费 -20%、景隆所在军队武器威力 +15%、攻城首回合可强攻。给均衡下注一个理由。</li>
+<li><strong>赐福</strong>：每神固定五张，花 10 / 15 / 20 / 25 / 30，同一支部队每张只能贴一次，所以五张凑齐就是集满一神。任何兵牌都能蜕变，不限底子；蜕变后五条词条保留。里程碑招募的专属部队自带五张。</li>
+<li><strong>失城</strong>：按当前持有的祭城算，数字回落，鸟居跟着少一座；已领的里程碑不收回。预览里没有做失城。</li>
+</ul>
+<h4>实装注意</h4>
+<ul>
+<li>鸟居是同一张图按 25 个固定落点显隐，落点和宽度在 <code>app.js</code> 的 <code>gateAt</code> 里算好，可直接导成 twui 坐标。26 座起插在空当里，单神最多画 97 座，再多只涨数字。</li>
+<li>每条参道 97 个组件，四条近 400 个，打开面板时一次设好显隐，不要每帧刷新。远处变暗是 CSS 亮度，实装要烘进贴图或改 colour。</li>
+<li>火焰用了滤色叠加，twui 里换成带透明的贴图或 ca_vp8。</li>
+<li>献祭和贴牌要走同步事件，界面只读状态。</li>
+</ul></details></section>
+
+<div class="old"><h1>上一轮六版</h1>
+<section id="n1"><h2>N1 灭法堂</h2><p>古刹里四尊神像，献一城挂一块城名木札。兵种升级是法轮上钉五张赐福牌。Nano Banana 3 出图。</p><p class="con">不足：城名偏小，法轮偏素。</p><div class="shots"><a href="#n1-tenka"><img src="shots/n1-tenka.jpg" alt="N1 天下布武" width="1280" height="720" loading="lazy"><span>天下布武</span></a><a href="#n1-campaign"><img src="shots/n1-campaign.jpg" alt="N1 战役小面板" width="1280" height="720" loading="lazy"><span>战役小面板</span></a><a href="#n1-upgrade"><img src="shots/n1-upgrade.jpg" alt="N1 兵种升级" width="1280" height="720" loading="lazy"><span>兵种升级</span></a></div><details><summary>机制说明</summary><p><strong>构思</strong>：景隆把当年烧死他的浮世古刹重新立起来，堂里原本的护法四尊被改凿成四神的像。天下布武就是往这座堂里挂城札：每献出一座城，对应的像前多一块写着城名的木札，像上的火、眼、环、镜跟着亮起来。献城数、里程碑和下一个奖励都在同一排札子上读出来，不用再看一张地图。兵种升级是同一座堂里的曼荼罗：部队放在法轮中央，五张赐福牌钉在轮上，每钉一张轮子转一格，集齐同神五张就蜕变。</p>
+<p>宿敌始终左右相对。大殿里恐虐对色孽、奸奇对纳垢，升级页的四个牌池也照这个位置摆，贴了一边，对面那池就锁上。</p>
+<h4>替设计书补的决定</h4>
+<ul>
+<li><strong>献祭花费</strong>：金币 1000 + 500 × 该神已有献城数，只押一家会越来越贵。</li>
+<li><strong>产出</strong>：首次献祭立即给该神赐福 30，持有的祭城每回合各产 3。</li>
+<li><strong>改献</strong>：已献的城可以付钱改献别的神，计数跟着走，不再给立即奖励。</li>
+<li><strong>失城</strong>：城札摘下，计数和常驻加成一起减少，夺回后恢复。已领的里程碑不收回，也不重发。</li>
+<li><strong>每点加成</strong>：恐虐照设计书；奸奇为远程威力、远程破甲伤害各 +1%；纳垢为生命值、补员速率各 +1%；色孽为移动速度 +1%、冲锋加成 +2%。</li>
+<li><strong>里程碑</strong>：终点用各神的圣数，恐虐 2/5/8，奸奇 3/6/9，纳垢 1/4/7，色孽 2/4/6。每神三档里有一档是立即招募一队专属部队并加容量，另两档是战旗、物品或全局增益。达成即发，不用领取。</li>
+<li><strong>四神并献</strong>：四神都达到 1/2/4 座时发无分奖励，最后一档「第六天魔王」。</li>
+<li><strong>赐福牌</strong>：每神一池五张，花费 10/15/20/25/30，同一部队每张限一次，贴上不能撤。所以集齐五张正好是集齐一整池，总价 100。</li>
+<li><strong>蜕变</strong>：第五张同神牌要确认。四支专属部队定名修罗武者、幻焰铁炮众、疱疮力士、极乐马回众（色孽选了骑兵）。里程碑直接招募的专属部队等同已集齐五张，不能再贴。</li>
+</ul>
+<p>以上名称、数值和效果都是预览用的提案。</p></details></section>
+<section id="n2"><h2>N2 四神血判</h2><p>一张圆形盟书，献一城就写上城名、按血印。兵种升级是焦绳上挂符札。Nano Banana 3 出图。</p><p class="con">不足：左右两侧的城名要歪头看。</p><div class="shots"><a href="#n2-tenka"><img src="shots/n2-tenka.jpg" alt="N2 天下布武" width="1280" height="720" loading="lazy"><span>天下布武</span></a><a href="#n2-campaign"><img src="shots/n2-campaign.jpg" alt="N2 战役小面板" width="1280" height="720" loading="lazy"><span>战役小面板</span></a><a href="#n2-upgrade"><img src="shots/n2-upgrade.jpg" alt="N2 兵种升级" width="1280" height="720" loading="lazy"><span>兵种升级</span></a></div><details><summary>机制说明</summary><p><strong>构思</strong>：战国武士结盟时会写「伞连判状」，各家姓名绕成一圈，谁也不居首。景隆不肯当任何一神的奴仆，要和四神平起平坐，所以大界面的主角就是这张血判：每献一城，城名写进对应神的那一角，按上那一神颜色的血指印。宿敌两两相对（恐虐对色孽，奸奇对纳垢），谁多谁少、离里程碑还差几城，看圈就知道。兵种升级沿用同一套纸面语汇：赐福牌是一张张符札，挂上焦绳，挂满五张同神的符就烧掉，部队随之蜕变。</p>
+<p><strong>我替设计书定的机制</strong></p>
+<ul>
+<li>献祭花费：国库，1500 起，该神每多一城加 500。四神均摊便宜，专宠一神越来越贵。</li>
+<li>产出：行省首府首献 +4、每回合 +2；普通城镇首献 +2、每回合 +1。资源沿用原版名称和图标：颅骨、魔典、感染、信众。</li>
+<li>改献：已献的城可以付费改献他神，只转移归属和产出，不再给首献奖励。</li>
+<li>失城：计数按当前持有实时回落，已得里程碑不收回，夺回后也不再给首献奖励。预览里没有失城事件。</li>
+<li>每点加成（全派系）：恐虐 近战威力、近战破甲伤害；奸奇 远程威力、法术抗性；纳垢 生命值、补员速率；色孽 移动速度、冲锋加成。都是每点 +1%。</li>
+<li>单神里程碑 3 / 6 / 10：招募一队专属部队；专属战旗或物品；全派系增益。</li>
+<li>四神组合里程碑 1 / 2 / 4 / 6（四神各达到）：「天下布武」印依次落下天、下、布、武四字，各带一个全局增益。</li>
+<li>赐福牌：每神五种，每队每种限一张，花费 1/1/2/2/3。任何兵种集齐同神五张都能蜕变，不可逆，经验等级和五张赐福的效果都保留。</li>
+<li>专属部队容量等于该神的献城数。色孽定为浪人。</li>
+</ul>
+<p><strong>预览流程</strong>：开局 2:1:1:0，刀武士已有三张恐虐赐福。赫斯欧塔献恐虐即满三城，再结束一回合就够贴最后两张。献一城给色孽可看到「天」字落印。第一个回合结束后斯科吉归入治下，可以再献。</p>
+<p><strong>原版素材</strong>：混沌勇士红色皮肤的面板、按钮、标题条、提示框；荣耀之路的四神底图与印记；战帮升级的四神圆框；颅骨王座的数字牌；大博弈仪式的四神像与八芒星；城市标签、行省面板、结束回合盘。兵牌用 <code>_shared/nippon_units</code>。</p>
+<p><strong>生成图（Nano Banana 3）</strong>：战役地图、小地图、焦木墙、血判纸、天下布武印、指印、墨圈墨线、符纸、二十个符纹、焦绳、四神计数牌、四张专属部队兵牌、四神祭火、燃符、家纹、景隆军旗。城名用本机新魏体加干墨纹理预渲染，实装时要按城市批量出图。</p></details></section>
+<section id="n3"><h2>N3 四神屏风</h2><p>四扇金屏，献城越多，神像露出越多。兵种升级是五联画拼成一幅。Nano Banana 3 出图。</p><p class="con">不足：文字压住画面，前期偏暗。</p><div class="shots"><a href="#n3-tenka"><img src="shots/n3-tenka.jpg" alt="N3 天下布武" width="1280" height="720" loading="lazy"><span>天下布武</span></a><a href="#n3-campaign"><img src="shots/n3-campaign.jpg" alt="N3 战役小面板" width="1280" height="720" loading="lazy"><span>战役小面板</span></a><a href="#n3-upgrade"><img src="shots/n3-upgrade.jpg" alt="N3 兵种升级" width="1280" height="720" loading="lazy"><span>兵种升级</span></a></div><details><summary>机制说明</summary><p><strong>构思</strong>：烧毁的天守大厅里立着一架四扇金屏，每扇属于一神。每献一城，焰线就往上烧一截，画里先露出被献的异国城市，再露出神的身躯，最后是脸。所以献城数就是画面高度，四扇的高低就是 <code>恐虐 : 奸奇 : 纳垢 : 色孽</code>。献掉的城以名札贴在屏风上，读得出打到了哪里，但不是地图。</p>
+<p>「兵种升级」沿用同一件道具：每神五张赐福牌是一幅五枚续绘，第几张牌就占第几条画面。集齐同神五张，五条接成完整的一幅，部队蜕变为画中的人。混搭只会得到拼不上的画，所以不蜕变。</p>
+<h4>替设计书补的决定</h4>
+<table>
+<thead>
+<tr>
+<th>事项</th>
+<th>取法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>献祭花费</td>
+<td>金钱，800 + 400 × 该神现有献城数。越偏一神越贵，冷落的神便宜</td>
+</tr>
+<tr>
+<td>赐福资源</td>
+<td>颅骨、魔典、疫蝇、秘香。首次献祭立即 +3（行省首府 +6），持有时每回合 +1（首府 +2）</td>
+</tr>
+<tr>
+<td>改献</td>
+<td>允许，照付花费，只换归属和计数，不再给立即奖励</td>
+</tr>
+<tr>
+<td>失城</td>
+<td>计数按当前持有的祭城算，会回落；已得的里程碑不收回，夺回也不重发</td>
+</tr>
+<tr>
+<td>每点加成</td>
+<td>恐虐：近战威力、近战破甲伤害各 +1%（设计书已定）。奸奇：远程威力 +1%、魔法之风储备 +1。纳垢：生命值、补员速率各 +1%。色孽：移动速度 +1%、冲锋加成 +2%</td>
+</tr>
+<tr>
+<td>单神里程碑</td>
+<td>1 城开放该神赐福牌，3 城招募一队专属部队（占军队名额，满员不发放到军中），6 城战旗或奇物，10 城战役级效果</td>
+</tr>
+<tr>
+<td>四神组合</td>
+<td>1:1:1:1 四神资源每回合各 +1；3:3:3:3 献祭花费 -25%；6:6:6:6 赐福牌花费 -2、全军领导力 +10</td>
+</tr>
+<tr>
+<td>赐福牌</td>
+<td>每神五张各一，位置固定。同一部队第一到第五张花费 4、6、8、10、12</td>
+</tr>
+<tr>
+<td>蜕变</td>
+<td>任何兵牌集齐同神五张即可，不限底子兵种；混搭满五张只留词条</td>
+</tr>
+<tr>
+<td>专属部队</td>
+<td>恐虐修罗武士、奸奇千目铁炮众、纳垢瘴疠力士、色孽绮罗骑马众（色孽取骑兵）</td>
+</tr>
+</tbody>
+</table>
+<p>数值都是示意，未做平衡。</p></details></section>
+<section id="c1"><h2>C1 灭法魔城</h2><p>四神各一座塔，四神均衡时中央天守才长高。兵种升级是五角法阵。Codex 出图。</p><p class="con">不足：前期上半屏空，刻度柱抢眼。</p><div class="shots"><a href="#c1-tenka"><img src="shots/c1-tenka.jpg" alt="C1 天下布武" width="1280" height="720" loading="lazy"><span>天下布武</span></a><a href="#c1-campaign"><img src="shots/c1-campaign.jpg" alt="C1 战役小面板" width="1280" height="720" loading="lazy"><span>战役小面板</span></a><a href="#c1-upgrade"><img src="shots/c1-upgrade.jpg" alt="C1 兵种升级" width="1280" height="720" loading="lazy"><span>兵种升级</span></a></div><details><summary>机制说明</summary><p><strong>构思</strong>：每献一座城，焦土上的魔城就长一截。四神各有一座塔，献城越多塔越高；中间是景隆自己的天守，只有四神都分到城时才会加高。偏宠一神，它的塔就会压过天守。左到右是恐虐、奸奇、天守、纳垢、色孽，宿敌正好左右对称。塔旁的刻度柱标出里程碑，每到一档，塔加一层，奖励图标点亮。</p>
+<p><strong>流程</strong>：战役选城 → 左侧面板点四神按钮 → 确认 → 仪式 → 里程碑弹窗 → 大界面看塔升起 → 结束回合拿资源 → 兵种升级贴牌 → 蜕变。开局 2:1:1:0，太刀武士已有两张恐虐牌。献玛丽恩堡给恐虐，结束回合，再贴三张即蜕变；若献给色孽，四神就都有了祭城，天守立起。左上第四个圆按钮重新开始。省名两侧箭头切换韦斯特领、京畿路、露丝契亚地峡。</p>
+<h4>替设计书补的决定（数值都是占位）</h4>
+<table>
+<thead>
+<tr>
+<th>待定项</th>
+<th>这版的选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>献祭花费</td>
+<td>金币，1500 起，该神每已有一城加 500，所以越偏宠越贵</td>
+</tr>
+<tr>
+<td>赐福资源</td>
+<td>沿用原版四神资源：颅骨、魔典、感染、信众</td>
+</tr>
+<tr>
+<td>产出</td>
+<td>首次献祭 II/III/V 级城给 20/30/50，每回合 4/6/10</td>
+</tr>
+<tr>
+<td>每点加成</td>
+<td>恐虐按设计书；奸奇远程威力、法术抗性各 1%；纳垢生命值、补员速率各 1%；色孽移动速度 1%、冲锋加成 2%</td>
+</tr>
+<tr>
+<td>单神里程碑</td>
+<td>1、3、6 城：招募专属部队；专属装备或军旗；派系增益</td>
+</tr>
+<tr>
+<td>天守里程碑</td>
+<td>四神各达 1、2、4 城：掌控力、专属部队容量 +1、景隆技能</td>
+</tr>
+<tr>
+<td>失城与改献</td>
+<td>计数按当前持有实时算，已领里程碑不收回。祭城可改献别神，照付花费，不再给立即奖励</td>
+</tr>
+<tr>
+<td>赐福牌</td>
+<td>每神五张各不相同，花 20/20/30/30/40，同一兵牌每种限贴一张，不能撤下</td>
+</tr>
+<tr>
+<td>蜕变</td>
+<td>任何兵种集齐同神五张都可蜕变，保留词条；混搭满五张不变。专属部队每神容量 3</td>
+</tr>
+<tr>
+<td>色孽部队</td>
+<td>选浪人。四队名：赤鬼武者、青焰铁炮众、腐岳力士、艳刃浪人</td>
+</tr>
+</tbody>
+</table>
+<p>失城没有做成可操作的事件，奖励中的装备和技能只有名字，没有战斗实装。</p></details></section>
+<section id="c2"><h2>C2 灭法四天</h2><p>四尊天王木像，随献城变成魔像。兵种升级是四排符札，神像在背后俯视。Codex 出图。</p><p class="con">不足：木札多了会挡住像。</p><div class="shots"><a href="#c2-tenka"><img src="shots/c2-tenka.jpg" alt="C2 天下布武" width="1280" height="720" loading="lazy"><span>天下布武</span></a><a href="#c2-campaign"><img src="shots/c2-campaign.jpg" alt="C2 战役小面板" width="1280" height="720" loading="lazy"><span>战役小面板</span></a><a href="#c2-upgrade"><img src="shots/c2-upgrade.jpg" alt="C2 兵种升级" width="1280" height="720" loading="lazy"><span>兵种升级</span></a></div><details><summary>机制说明</summary><p><strong>构思。</strong> 景隆是「灭法魔王」，浮世那座被烧毁的古刹就是他的起点。大界面把重心放在焦殿里的四尊护法天王像上：持国天归恐虐，广目天（执笔持卷）归奸奇，增长天归纳垢，多闻天归色孽。每献一座城，对应的梁下就挂出一块写着城名的奉纳木札。献到 1、3、5 座时，木像依次<strong>开眼、受肉、降临</strong>，从焦木变成魔像。两根柱子之间是一位神，柱上的竖条是里程碑，最右一柱是四神并献。画面里没有地图，南皋、普拉格、喀穆里、玛丽恩堡这些城名直接说明打到了哪里。兵种升级页里，该部队受哪位神赐福最多，就由哪尊像在身后俯视。</p>
+<h4>替设计书补的决定</h4>
+<ul>
+<li><strong>花费</strong>：金钱 1500，该神每多一座祭城 +500。喂得越偏越贵，四边平衡最省。</li>
+<li><strong>赐福</strong>：首次献城给 3（首府）或 2，持有期间每回合 2 或 1。改献他神照样花钱，城数转移，不再给首次赐福。</li>
+<li><strong>失城</strong>：城数按当前持有计算，失守的木札变焦黑、不计数，收复后恢复。已达成的里程碑不收回。</li>
+<li><strong>每点加成</strong>：恐虐按设计书。奸奇为远程威力、法术抗性各 +1%。纳垢为生命值、补员速率各 +1%。色孽为移动速度 +1%、冲锋加成 +2%。</li>
+<li><strong>单神里程碑</strong>：1 座得战旗或宝物，3 座招募一队神赐部队，5 座给战役规则（恐虐攻城后恢复移动距离，奸奇改献免费，纳垢祭城行省内不受损耗，色孽首次献城赐福翻倍）。</li>
+<li><strong>四神并献</strong>：看最少的一方，1、2、3 座各一档，分别是献城花费 -20%、祭城每回合赐福 +1、全军领导力 +10 和移动距离 +15%。</li>
+<li><strong>赐福牌</strong>：每神 6 张，共 24 张，同一部队不重复，贴上不能取下。第 1 到 5 张依次花 1 到 5 点。刀兵贴恐虐、远程贴奸奇、枪兵贴纳垢、骑兵贴色孽，每张少花 1 点，最低 1 点。</li>
+<li><strong>蜕变</strong>：任何兵种集齐同神 5 张都可以。部队容量等于该神献城数，满了就贴不上第五张。色孽部队定为骑兵。</li>
+<li><strong>四队名称</strong>：血狂众、千瞳铁炮众、疫腹力士、极乐骑。</li>
+</ul></details></section>
+<section id="c3"><h2>C3 四神金屏</h2><p>四架屏风，献一城画上一扇。兵种升级是五扇拼成部队画像。Codex 出图。</p><p class="con">不足：前期多是空白金箔。</p><div class="shots"><a href="#c3-tenka"><img src="shots/c3-tenka.jpg" alt="C3 天下布武" width="1280" height="720" loading="lazy"><span>天下布武</span></a><a href="#c3-campaign"><img src="shots/c3-campaign.jpg" alt="C3 战役小面板" width="1280" height="720" loading="lazy"><span>战役小面板</span></a><a href="#c3-upgrade"><img src="shots/c3-upgrade.jpg" alt="C3 兵种升级" width="1280" height="720" loading="lazy"><span>兵种升级</span></a></div><details><summary>机制说明</summary><p><strong>构思</strong>：景隆在天守大广间为四神各立一架六曲金屏。每献一城，就把那座城画上一扇，边上爬满该神的云气，献城数就是画满了几扇。原版「纳垢赐福」的全景长卷也是一条一条从干净变腐化，这里把它换成南蛮屏风。兵种升级用同一套画法：每贴一张赐福牌揭开一扇，五扇同神拼成整幅专属部队画像便蜕变，混搭则画面拼不拢，只留词条。</p>
+<p><strong>界面</strong>：左侧小面板四个圆按钮标花费，点选后确认，再出事件弹窗。小面板的「四神金屏」按钮和回合盘旁的屏风按钮都能进大界面。天下布武页展开一架、折起三架，点哪架展开哪架。扇下是里程碑，前方是魔刃。</p>
+<h4>替设计书补的决定</h4>
+<table>
+<thead>
+<tr>
+<th>待定项</th>
+<th>这版的选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>献祭花费</td>
+<td>金币 2000，该神每已有一座城再加 500，偏心一神会越来越贵</td>
+</tr>
+<tr>
+<td>赐福资源</td>
+<td>首次献祭立即 +50，每座献城每回合 +10</td>
+</tr>
+<tr>
+<td>重复献祭</td>
+<td>可花钱改献别神，计数跟着转移，不再给立即赐福</td>
+</tr>
+<tr>
+<td>失城（预览没做）</td>
+<td>计数按当前持有算，会回落。已领的里程碑不收回，收复后要重献，不再给立即赐福</td>
+</tr>
+<tr>
+<td>每点加成</td>
+<td>奸奇：远程伤害、弹药容量 +1%。纳垢：生命值、补员速率 +1%。色孽：移动速度、冲锋加成 +1%</td>
+</tr>
+<tr>
+<td>单神里程碑</td>
+<td>2 城招募一队专属部队，4 城得战旗或装备，6 城得全派系增益。超过 6 城只涨每点加成</td>
+</tr>
+<tr>
+<td>四神组合里程碑</td>
+<td>四神各 1、2、3 城，魔刃依次开铭：景隆武器威力 +10%，赐福牌花费 -20%，被动『灭法』</td>
+</tr>
+<tr>
+<td>赐福牌</td>
+<td>每神五张不重复，花费 20、30、40、50、60，贴上不能取下</td>
+</tr>
+<tr>
+<td>蜕变</td>
+<td>任何兵牌集齐同神五张都蜕变，不限底子兵种，五张赐福保留</td>
+</tr>
+<tr>
+<td>色孽部队</td>
+<td>选骑兵，让四支部队分工不同。四队暂名：血誓赤备、幻焰铁炮众、疫瘴力士众、狂宴骑马众</td>
+</tr>
+<tr>
+<td>部队容量（预览没做）</td>
+<td>建议每神专属部队上限等于该神献城数</td>
+</tr>
+</tbody>
+</table>
+<p>数值都只为演示。初始 3 : 2 : 2 : 1，武士刀武士已有三张恐虐牌。献一城给恐虐，再贴两张就蜕变。</p></details></section>
+
+</div>
+</main>
+<div id="v" hidden>
+ <div id="bar">
+  <div class="g" id="ver"><button id="back">目录</button><button id="prev" aria-label="上一版">上一版</button><span id="name"></span><button id="next" aria-label="下一版">下一版</button></div>
+  <div class="g" id="tabs"><button data-v="campaign">战役</button><button data-v="tenka">天下布武</button><button data-v="upgrade">兵种升级</button><button data-v="late" id="late">后期图</button><button id="zoom">放大</button><button id="rot">转向</button></div>
+ </div>
+ <div id="area"><div id="size"></div><div id="msg">载入中</div></div>
+</div>
+<script>
+{
+const INFO = {"a": "A 四神弈局", "b": "B 隔世障子", "c": "C 万灯会", "d": "D 逆燃五重塔", "e": "E 灭法钟", "f": "F 魔王参道", "n1": "N1 灭法堂", "n2": "N2 四神血判", "n3": "N3 四神屏风", "c1": "C1 灭法魔城", "c2": "C2 灭法四天", "c3": "C3 四神金屏"}, KEYS = Object.keys(INFO), VIEWS = ['campaign', 'tenka', 'upgrade'], LATE = ["a", "b", "c", "d", "e", "f"], $ = s => document.querySelector(s);
+const v = $('#v'), area = $('#area'), size = $('#size'), msg = $('#msg');
+let key = null, view = 'tenka', zoom = 1, turned = true, frame = null, still = null;
+
+// 画面固定 16:9。竖屏时整个画面转 90 度，放大后可以拖动
+const layout = () => {
+  if (!key) return;
+  const W = area.clientWidth, H = area.clientHeight, rot = turned && H > W;
+  const k = Math.min((rot ? H : W) / 16, (rot ? W : H) / 9) * zoom, w = Math.floor(16 * k), h = Math.floor(9 * k);
+  size.style.width = (rot ? h : w) + 'px'; size.style.height = (rot ? w : h) + 'px';
+  for (const e of [frame, still]) if (e) { e.style.width = w + 'px'; e.style.height = h + 'px'; e.style.transform = rot ? `translateX(${h}px) rotate(90deg)` : 'none'; }
+};
+const marks = () => { $('#name').textContent = INFO[key]; document.querySelectorAll('#tabs [data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === view)); $('#late').hidden = !LATE.includes(key); $('#zoom').textContent = zoom === 1 ? '放大' : zoom + ' 倍'; };
+const setHash = () => { try { history.replaceState(null, '', '#' + key + '-' + view); } catch (e) {} };
+const load = () => {
+  frame = null;
+  size.replaceChildren(); msg.hidden = false; msg.textContent = '载入中';
+  still = new Image(); still.src = `shots/${key}-${view}.jpg`; still.alt = ''; size.append(still);
+  if (view === 'late') { msg.hidden = true; layout(); return; }   // 后期画面只有截图
+  const f = frame = document.createElement('iframe'); f.title = INFO[key]; f.src = `${key}.html#${view}`;
+  f.onload = () => { if (f === frame) { msg.hidden = true; if (still) still.remove(); still = null; } };
+  size.append(f); layout();
+};
+const show = () => {
+  const [k, w] = location.hash.slice(1).split('-');
+  if (!INFO[k] || !(VIEWS.includes(w) || w === 'late' && LATE.includes(k))) { v.hidden = true; document.body.style.overflow = ''; size.replaceChildren(); key = frame = still = null; return; }
+  const same = k === key, sameView = w === view; v.hidden = false; document.body.style.overflow = 'hidden'; key = k; view = w; marks();
+  if (!same) { zoom = 1; marks(); load(); } else if (!sameView) go(w);
+};
+const go = w => { const live = frame && w !== 'late'; view = w; marks(); setHash(); if (!live) return load(); frame.contentWindow.postMessage({ tenkaGo: w }, '*'); };
+const step = d => { key = KEYS[(KEYS.indexOf(key) + d + KEYS.length) % KEYS.length]; if (view === 'late' && !LATE.includes(key)) view = 'tenka'; marks(); setHash(); load(); };
+$('#back').onclick = () => { location.hash = key; };
+$('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
+$('#tabs').onclick = e => { const w = e.target.dataset.v; if (w) go(w); };
+$('#rot').onclick = () => { turned = !turned; layout(); };
+$('#zoom').onclick = () => {
+  const x = (area.scrollLeft + area.clientWidth / 2) / area.scrollWidth, y = (area.scrollTop + area.clientHeight / 2) / area.scrollHeight;
+  zoom = zoom === 1 ? 1.6 : zoom === 1.6 ? 2.4 : 1; marks(); layout();
+  area.scrollLeft = x * area.scrollWidth - area.clientWidth / 2; area.scrollTop = y * area.scrollHeight - area.clientHeight / 2;
+};
+addEventListener('message', e => { if (frame && e.source === frame.contentWindow && e.data && VIEWS.includes(e.data.tenkaView) && e.data.tenkaView !== view) { view = e.data.tenkaView; marks(); setHash(); } });
+addEventListener('hashchange', show); new ResizeObserver(layout).observe(area); show();
+}
+</script>
+</body></html>

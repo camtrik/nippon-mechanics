@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>四神弈局</title>
+<script src="fonts/sans.js"></script>
+<script src="a/pack_img.js"></script>
+<script src="shim2.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <section id="pg-campaign">
+    <img class="full" data-pack="img/stage.jpg" alt="">
+    <div id="cities"></div>
+
+    <div id="tl"></div>
+    <div id="tc"><img data-pack="img/v_topc_l.png" alt=""><div class="mid"></div><img data-pack="img/v_topc_r.png" alt=""><div id="tcbody"></div></div>
+    <div id="tr"></div>
+
+    <div id="minimap" class="nf"><img data-pack="img/minimap.jpg" alt=""></div>
+    <div id="events" class="nf"><div class="tile"></div><div class="sec_t" style="left:28px;top:2px"><span>事件信息</span></div><div id="evlist"></div></div>
+
+    <div id="left" class="nf"><div class="tile"></div><div id="leftbody"></div></div>
+    <div id="prov"></div>
+    <div id="turn"></div>
+  </section>
+
+  <section id="panel">
+    <div class="full dim"></div>
+    <div id="pbox">
+      <img id="hall" data-pack="img/hall.jpg" alt="">
+      <div class="nf edge"></div>
+      <div id="ptitle"><span>四神弈局</span></div>
+      <button class="tab" id="tab-tenka" data-go="tenka"><span>天下布武</span></button>
+      <button class="tab" id="tab-upgrade" data-go="upgrade"><span>兵种升级</span></button>
+      <div id="ptools"></div>
+      <div id="gods"></div>
+      <div id="pg-tenka"></div>
+      <div id="pg-upgrade"></div>
+      <button class="rbtn rl" id="close" data-tip="close"><img data-pack="img/v_check.png" alt=""></button>
+    </div>
+  </section>
+
+  <div id="modal"></div>
+  <div id="tip"></div>
+</div>
+<script src="a/board.js"></script>
+<script src="a/data.js"></script>
+<script src="a/app.js"></script>
+</body>
+</html>

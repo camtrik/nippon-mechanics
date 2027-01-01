@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>逆燃五重塔</title>
+<script src="fonts/sans.js"></script>
+<script src="d/pack_img.js"></script>
+<script src="shim2.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 战役界面 -->
+  <section id="campaign">
+    <img class="abs" id="map" data-pack="img/map.jpg" alt="">
+    <div id="cities"></div>
+
+    <div id="bar-left">
+      <img class="abs" style="left:-6px;top:0;width:512px;height:46px" data-pack="img/bar_top_left.png" alt="">
+      <img class="abs" style="left:474px;top:0" data-pack="img/bar_top_left_corner.png" alt="">
+      <div id="menu"></div>
+    </div>
+    <div id="bar-mid"><div id="treasury"></div><div id="ratio-top" class="ratio"></div></div>
+    <div id="bar-right">
+      <img class="abs" style="left:0;top:0" data-pack="img/bar_top_right.png" alt="">
+      <div id="top-tabs"></div>
+      <div class="abs f-tile" style="left:36px;top:46px;width:276px;height:212px"></div>
+      <img class="abs" style="left:42px;top:52px;width:264px;height:200px;object-fit:cover" data-pack="img/minimap.jpg" alt="">
+      <img class="abs" style="left:168px;top:118px" data-pack="img/radar_camera.png" alt="">
+      <div class="abs f-frame" style="left:30px;top:42px;width:288px;height:220px"></div>
+      <div class="abs f-tile" style="left:36px;top:262px;width:276px;height:300px"></div>
+      <div class="abs f-smoke" style="left:36px;top:262px;width:276px;height:110px"></div>
+      <div class="abs f-frame" style="left:30px;top:256px;width:288px;height:312px"></div>
+      <div class="abs ttl" style="left:42px;top:272px;width:264px">事件信息</div>
+      <div id="events"></div>
+    </div>
+
+    <div id="prov">
+      <div class="abs f-tile" style="left:6px;top:6px;right:6px;bottom:6px"></div>
+      <div class="abs f-smoke" style="left:6px;top:6px;right:6px;height:150px"></div>
+      <div class="abs f-frame" style="inset:0"></div>
+      <div id="prov-body"></div>
+    </div>
+
+    <div id="bottom">
+      <img class="abs" style="left:176px;top:10px" data-pack="img/bar_small_buttons.png" alt="">
+      <div id="tabs-prov"></div>
+    </div>
+
+    <div id="dial">
+      <img class="abs" style="left:38px;top:0" data-pack="img/end_turn_dial.png" alt="">
+      <div id="dial-btns"></div>
+      <button id="end" class="b-xl"><img data-pack="img/icon_end_turn.png" alt=""></button>
+      <div id="turn"><img data-pack="img/icon_hourglass.png" alt=""><b></b></div>
+      <button id="skip" data-end="1"><img data-pack="img/icon_skip_notification.png" alt=""></button>
+      <button class="b-arrow" id="n-l" data-next="-1"></button><div id="notif" data-next="1"></div><button class="b-arrow r" id="n-r" data-next="1"></button>
+    </div>
+
+    <div id="side">
+      <div class="abs f-tile" style="left:6px;top:6px;right:6px;bottom:6px"></div>
+      <div class="abs f-smoke" style="left:6px;top:6px;right:6px;height:130px"></div>
+      <div class="abs f-frame" style="inset:0"></div>
+      <div id="side-body"></div>
+    </div>
+  </section>
+
+  <!-- 派系大界面 -->
+  <section id="panel" hidden>
+    <div class="abs dim"></div>
+    <div id="pbody">
+      <div id="pg-tenka" class="page"><img class="abs bgp" data-pack="img/bg_ruins.jpg" alt=""><div id="tk"></div></div>
+      <div id="pg-upgrade" class="page"><img class="abs bgc" data-pack="img/bg_court.jpg" alt=""><div id="up"></div></div>
+      <div id="ptitle">灭法魔王</div>
+      <div id="ptabs">
+        <button class="b-tab" data-go="tenka">天下布武</button>
+        <button class="b-tab" data-go="upgrade">兵种升级</button>
+      </div>
+      <div id="ribbon"><div id="ratio-panel" class="ratio"></div></div>
+      <div id="ptools"></div>
+      <button id="pclose" class="b-rl"><img data-pack="img/icon_check.png" alt=""></button>
+    </div>
+    <div class="abs f-frame" id="pframe"></div>
+  </section>
+
+  <div id="modal" hidden></div>
+  <div id="tip" hidden></div>
+</div>
+<script src="d/data.js"></script>
+<script src="d/app.js"></script>
+</body>
+</html>

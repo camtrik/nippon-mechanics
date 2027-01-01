@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<title>四神金屏</title>
+<meta name="viewport" content="width=device-width">
+<script src="fonts/sans.js"></script>
+<script src="c3/assets.js"></script>
+<script src="shim2.js"></script>
+</head>
+<body>
+<div id="stage">
+  <section id="campaign">
+    <div id="view"></div>
+    <div id="labels"></div>
+    <div id="rite"></div>
+
+    <div id="hud-tl"><i class="cap"></i><div class="row"></div></div>
+    <div id="hud-tc">
+      <div class="plank"></div>
+      <div class="gold" data-tip="gold"><span class="rnd"><i class="ico" style="background-image:url(img/v/icon_treasury.png)"></i></span><b id="gold"></b><span>(<i class="ico s" style="background-image:url(img/v/icon_income_plus.png)"></i><em id="income"></em>)</span></div>
+      <div id="tally"></div>
+      <div id="stock"></div>
+    </div>
+    <div id="hud-tr"><i class="bar"></i><div class="row"></div></div>
+    <div id="radar"><div class="map"></div><i class="frame"></i></div>
+    <div id="feed"><h4>事件信息</h4><div class="head"><i class="ico" style="background-image:url(img/v/parchment_header_max.png)"></i>世界事件</div><div class="list"></div><i class="frame"></i></div>
+
+    <aside id="province"><i class="frame"></i><div class="body"></div></aside>
+    <div id="settle"></div>
+    <div id="dial"></div>
+  </section>
+
+  <section id="panel">
+    <div class="veil"></div>
+    <div class="sheet">
+      <div class="bg" id="bg-tenka"></div><div class="bg" id="bg-upgrade"></div>
+      <div class="band"></div>
+      <div id="p-title"><span>四神金屏</span></div>
+      <div id="p-stock"></div>
+      <div id="p-tools"></div>
+      <nav id="tabs"><button data-go="tenka">天下布武</button><button data-go="upgrade">兵种升级</button></nav>
+      <div id="tenka"><div id="heads"></div><div id="hall"></div><div id="nodes"></div><div id="oath"></div></div>
+      <div id="upgrade"><div id="who"></div><div id="folds"></div><div id="gods"></div><div id="cards"></div><div id="army"></div></div>
+      <button id="p-close" class="rb L" data-tip="close"><i style="background-image:url(img/v/icon_check.png)"></i></button>
+      <i class="frame"></i>
+    </div>
+  </section>
+
+  <div id="dialog"></div>
+  <div id="event"></div>
+  <div id="tip"></div>
+</div>
+<script src="c3/data.js"></script>
+<script src="c3/app.js"></script>
+</body>
+</html>
