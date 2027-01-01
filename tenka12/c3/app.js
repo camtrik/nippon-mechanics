@@ -246,7 +246,7 @@ document.addEventListener('mousemove', e => {
   const t = e.target.closest && e.target.closest('[data-tip]'); tip(t && t.dataset.tip, e);
   const b = e.target.closest && e.target.closest('.bc'), gh = document.querySelectorAll('#folds .fold')[S.army[S.unit].b.length], i = gh && gh.querySelector('.gh');
   document.querySelectorAll('.gh.on').forEach(x => (x !== i || !b || b.disabled) && x.classList.remove('on'));
-  if (b && !b.disabled && i) { i.style.backgroundImage = `url(img/fold/${S.tab}_${S.army[S.unit].b.length}.webp)`; i.classList.add('on'); }
+  if (b && !b.disabled && i) { i.style.backgroundImage = fixUrl(`url(img/fold/${S.tab}_${S.army[S.unit].b.length}.webp)`); i.classList.add('on'); }
 });
 let busy = false;
 document.addEventListener('click', e => {
